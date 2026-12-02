@@ -1,6 +1,21 @@
 {
-  "actualizat": "2026-11-30",
+  "actualizat": "2026-12-02",
   "noutati": [
+    {
+      "id": "2026-12-02-campanie-oporelu-3-decembrie",
+      "data": "2026-12-02",
+      "categorie": "Campanii de sterilizare",
+      "localitate": "Oporelu",
+      "principal": true,
+      "titlu": "Campanie de sterilizare la Oporelu, joi 3 decembrie",
+      "subtitlu": "Mai sunt câteva locuri libere. Se pot înscrie și cei fără programare, cu un telefon sau un mesaj.",
+      "rezumat": [
+        "Joi, 3 decembrie, are loc o campanie de sterilizare în Oporelu. Mai sunt câteva locuri libere și ne dorim să fie folosite toate.",
+        "Pentru înscriere sunați sau trimiteți un mesaj la 0766 546 984 și spuneți că nu aveți programare. Locația exactă o primiți la înscriere.",
+        "Afară este foarte frig. După operație, animalul trebuie ținut la loc cald cel puțin 3 zile, cât ia antibioticul. Nu trebuie neapărat în casă: un șopron cu paie sau camera centralei, unde temperatura e peste 0 grade, pot fi suficiente."
+      ],
+      "link": "https://www.facebook.com/profile.php?id=61585520395277"
+    },
     {
       "id": "2026-11-30-sterilizari-finantate",
       "data": "2026-11-30",
@@ -33,7 +48,6 @@
       "data": "2026-11-17",
       "categorie": "Campanii de sterilizare",
       "localitate": "Slatina",
-      "principal": true,
       "titlu": "Listele de la Slatina s-au umplut în câteva zile",
       "subtitlu": "Medicii de la Smeura pot opera 120 de animale la o campanie. Pentru 27 noiembrie și pentru campania din 7–11 decembrie nu mai sunt locuri.",
       "rezumat": [
@@ -94,6 +108,7 @@
     { "data": "2026-11-25", "loc": "Călărași (Dolj)" },
     { "data": "2026-11-26", "loc": "Drăgănești-Olt" },
     { "data": "2026-11-27", "loc": "Slatina", "plina": true },
+    { "data": "2026-12-03", "loc": "Oporelu" },
     { "data": "2026-12-07", "pana": "2026-12-11", "loc": "Slatina", "plina": true },
     { "data": "2026-12-16", "loc": "Călărași (Dolj)" }
   ]
