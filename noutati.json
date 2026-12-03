@@ -1,12 +1,27 @@
 {
-  "actualizat": "2026-12-02",
+  "actualizat": "2026-12-03",
   "noutati": [
+    {
+      "id": "2026-12-03-campanie-beria-oporelu",
+      "data": "2026-12-03",
+      "categorie": "Campanii de sterilizare",
+      "localitate": "Beria, comuna Oporelu",
+      "principal": true,
+      "titlu": "Campanie încheiată la Beria, în ciuda frigului",
+      "subtitlu": "Cei mai mulți dintre cei programați au venit cu animalele. Campaniile se reiau, cel mai probabil, la primăvară.",
+      "rezumat": [
+        "Pe 3 decembrie a avut loc campania de sterilizare din satul Beria, comuna Oporelu. Deși a fost foarte frig, cei mai mulți dintre cei care aveau programare au venit cu animalele și au promis că le vor ține la căldură până se refac după operație. Îi felicităm pe toți acești proprietari.",
+        "Ne-a întristat însă că mulți dintre oamenii din satul nostru au tratat campania cu indiferență, în timp ce alții au venit de la zeci de kilometri. Data viitoare vom anunța mai larg. Ne-au întristat și cei care au adus la sterilizat animale prinse, care nu erau ale lor.",
+        "Sterilizarea este singura metodă eficientă de a opri înmulțirea necontrolată a câinilor și pisicilor și suferința care vine cu ea.",
+        "Ne revedem la primăvară, când vom relua, cel mai probabil, campaniile de sterilizare."
+      ],
+      "link": "https://www.facebook.com/profile.php?id=61585520395277"
+    },
     {
       "id": "2026-12-02-campanie-oporelu-3-decembrie",
       "data": "2026-12-02",
       "categorie": "Campanii de sterilizare",
       "localitate": "Oporelu",
-      "principal": true,
       "titlu": "Campanie de sterilizare la Oporelu, joi 3 decembrie",
       "subtitlu": "Mai sunt câteva locuri libere. Se pot înscrie și cei fără programare, cu un telefon sau un mesaj.",
       "rezumat": [
