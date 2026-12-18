@@ -88,7 +88,7 @@ a{color:inherit}
 .teaser p{margin:4px 0 0;font:700 15px/1.3 var(--display);letter-spacing:-.01em}
 .teaser__go{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px}
 @media(max-width:767px){
-  .hero__wash{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.82) 34%,rgba(255,255,255,0) 58%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,.93) 38%,rgba(255,255,255,0) 58%)}
+  .hero__wash{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 27%,rgba(255,255,255,0) 42%),linear-gradient(0deg,#fff 0%,rgba(255,255,255,.94) 33%,rgba(255,255,255,0) 47%)}
   .hero__top{padding-top:104px}
   .hero h1{font-size:clamp(38px,11vw,56px)}
   .hero__bottom .wrap{flex-direction:column;align-items:stretch;gap:14px}
@@ -140,7 +140,7 @@ a{color:inherit}
 @media(max-width:767px){.rail{display:none}}
 
 /* ---------- sheet that rises over the last frame ---------- */
-.sheet{position:relative;z-index:5;margin-top:-12svh;border-radius:clamp(28px,4vw,64px) clamp(28px,4vw,64px) 0 0;background:#fff;padding:clamp(88px,12vh,120px) 0 clamp(56px,8vh,96px);box-shadow:0 -30px 60px -40px rgba(0,0,0,.35)}
+.sheet{position:relative;z-index:5;margin-top:-5svh;border-radius:clamp(28px,4vw,64px) clamp(28px,4vw,64px) 0 0;background:#fff;padding:clamp(88px,12vh,120px) 0 clamp(56px,8vh,96px);box-shadow:0 -30px 60px -40px rgba(0,0,0,.35)}
 .head{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:28px;align-items:end}
 .head h2{font-size:clamp(36px,4.4vw,68px)}
 .head>p{margin:0;color:var(--soft);max-width:42ch;justify-self:end}
@@ -234,6 +234,38 @@ a{color:inherit}
 .adopt__img img{width:100%;height:100%;object-fit:cover}
 .notes.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,5vh,48px)}
 @media(max-width:860px){.notes.three{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Acasă: the photos play by themselves, no scroll needed */
+.stage{height:100svh!important}
+.slides{position:absolute;inset:0;overflow:hidden;background:#fff}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s cubic-bezier(.65,0,.35,1)}
+.sl.on{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:70% 50%}
+.sl.on img{animation:kb 7.5s linear both}
+.sl[data-flip] img{transform:scaleX(-1);transform-origin:50% 50%}
+.sl[data-flip].on img{animation-name:kbf}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes kbf{from{transform:scale(-1,1)}to{transform:scale(-1.08,1.08)}}
+.rail{opacity:1!important;pointer-events:auto!important;top:auto!important;bottom:clamp(110px,16vh,170px);transform:none!important}
+.rail__in,.rail{display:flex;flex-direction:column;gap:10px}
+.rail__ch{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--ink);min-height:36px}
+.rail__ch .nm{opacity:1!important;transform:none!important;background:rgba(255,255,255,.9);padding:6px 12px;border-radius:999px;transition:background .3s,color .3s}
+.rail__ch .ix{background:rgba(255,255,255,.9);color:var(--mist);padding:6px 9px;border-radius:999px}
+.rail__ch[data-on] .nm{background:var(--red);color:#fff}
+.rail__ch[data-on] .ix{color:var(--red)}
+.rail__ch:hover .nm{background:#fff;color:var(--red)}
+@media(min-width:768px){.hero__bottom .teaser{margin-right:clamp(150px,14vw,210px)}}
+@media(max-width:767px){
+  .rail,.falloff,.hero__wash{display:none!important}
+  .stage{height:auto!important}
+  .stage__pin{position:relative;height:auto;display:flex;flex-direction:column;overflow:visible;padding-bottom:8svh}
+  .hero{display:contents}
+  .hero__top{position:static;order:1;padding-top:96px}
+  .slides{position:relative;order:2;inset:auto;aspect-ratio:4/3;margin:18px clamp(18px,4vw,48px) 0;border-radius:24px}
+  .hero__bottom{position:static;order:3;padding:20px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.sl.on img{animation:none}.sl{transition:none}}
 
 /* short white veil for jumps from the menu, so a jump never plays the film */
 .veil{position:fixed;inset:0;z-index:45;background:#fff;opacity:0;pointer-events:none;transition:opacity .22s cubic-bezier(.65,0,.35,1)}
@@ -332,9 +364,13 @@ a{color:inherit}
 <!-- ============ the film: one camera move on the scrollbar ============ -->
 <section class="stage" id="acasa" aria-label="Sara 4 life: sterilizări, foster și donații">
   <div class="stage__pin">
-    <canvas class="film" id="film" aria-hidden="true"></canvas>
+    <div class="slides" id="slides" aria-hidden="true">
+      <div class="sl on" data-img="ph-hero" data-pos="62% 50%"></div>
+      <div class="sl" data-img="ph-steril" data-pos="24% 45%" data-flip="1"></div>
+      <div class="sl" data-img="ph-foster" data-pos="50% 62%"></div>
+      <div class="sl" data-img="ph-don" data-pos="74% 45%"></div>
+    </div>
     <div class="falloff" aria-hidden="true"></div>
-
     <div class="hero" id="hero">
       <div class="hero__wash" data-out aria-hidden="true"></div>
       <div class="hero__top"><div class="wrap">
@@ -353,57 +389,11 @@ a{color:inherit}
         </a>
       </div></div>
     </div>
-
-    <div class="outro" id="outro" aria-hidden="true">
-      <p class="display"><span class="mask"><span data-line>Un mic bine</span></span><span class="mask"><span data-line class="r">într-o mare de lume.</span></span></p>
-    </div>
-
-    <article class="card" data-side="right" aria-labelledby="c1">
-      <div class="card__top" data-k><span class="label">N°01 · Ce facem</span><span class="label">Câini și pisici</span></div>
-      <h2 class="display" id="c1" data-k><span>Sterilizări</span><span class="r">fără costuri</span></h2>
-      <p class="card__lead" data-k>Caravana medicală a adăpostului Smeura vine în localitate și operează pe loc.</p>
-      <p class="card__desc" data-k>Pentru animale cu sau fără stăpân, de rasă comună. Stăpânul nu plătește nimic: costurile le acoperă donatorii, asociațiile, primăriile și medicii.</p>
-      <dl class="specs" data-k>
-        <div><dt>Animale la o campanie</dt><dd>120</dd></div>
-        <div><dt>Femele</dt><dd>peste 6 luni, să nu alăpteze</dd></div>
-        <div><dt>Masculi</dt><dd>cel puțin 12 luni</dd></div>
-      </dl>
-      <div class="card__foot" data-k><p class="card__price">0 lei<small>pentru stăpânul animalului</small></p><a class="pill red" href="#campanii">Cum mă înscriu</a></div>
-    </article>
-
-    <article class="card" data-side="left" aria-labelledby="c2">
-      <div class="card__top" data-k><span class="label">N°02 · Ce facem</span><span class="label">Grijă temporară</span></div>
-      <h2 class="display" id="c2" data-k><span>Foster</span><span class="r">și adopții</span></h2>
-      <p class="card__lead" data-k>Nu avem adăpost. Din când în când luăm în grijă câte un animal găsit rănit sau abandonat.</p>
-      <p class="card__desc" data-k>Îl ținem la căldură până se reface și îi căutăm o familie. Fiecare loc de foster înseamnă încă un animal pe care îl putem salva.</p>
-      <dl class="specs" data-k>
-        <div><dt>Animalele de adoptat</dt><dd>anunțate pe Facebook</dd></div>
-        <div><dt>Poți oferi foster</dt><dd>scrie-ne pe Facebook</dd></div>
-      </dl>
-      <div class="card__foot" data-k><p class="card__price">1 casă<small>pentru fiecare animal</small></p><a class="pill red" href="#adoptii">Află mai mult</a></div>
-    </article>
-
-    <article class="card" data-side="right" aria-labelledby="c3">
-      <div class="card__top" data-k><span class="label">N°03 · Cum ajuți</span><span class="label">Prin WhyDonate</span></div>
-      <h2 class="display" id="c3" data-k><span>Donează</span><span class="r">pentru o campanie</span></h2>
-      <p class="card__lead" data-k>Sterilizările sunt fără costuri pentru oameni pentru că le plătește cineva. Poți fi tu.</p>
-      <p class="card__desc" data-k>Anestezia, medicamentele, materialele și munca medicilor costă. Donațiile merg la campaniile de sterilizare din Olt.</p>
-      <dl class="specs" data-k>
-        <div><dt>Plata</dt><dd>cu cardul, în siguranță</dd></div>
-        <div><dt>Formularul WhyDonate</dt><dd>gratuit</dd></div>
-        <div><dt>3,5% din impozit</dt><dd>în curând</dd></div>
-      </dl>
-      <div class="card__foot" data-k><p class="card__price">Orice sumă<small>contează</small></p><a class="pill red" href="#ajuta">Donează acum</a></div>
-    </article>
-
-    <div class="rail" id="rail" aria-hidden="true">
-      <div class="rail__in">
-        <span class="rail__track"></span><span class="rail__fill"></span>
-        <div class="rail__ch" data-ch><span class="label nm">Sterilizări</span><span class="label ix">01</span></div>
-        <div class="rail__ch" data-ch><span class="label nm">Foster</span><span class="label ix">02</span></div>
-        <div class="rail__ch" data-ch><span class="label nm">Donații</span><span class="label ix">03</span></div>
-      </div>
-    </div>
+    <nav class="rail" id="rail" aria-label="Ce facem">
+      <a class="rail__ch" href="#campanii" data-ch="1"><span class="label nm">Sterilizări</span><span class="label ix">01</span></a>
+      <a class="rail__ch" href="#adoptii" data-ch="2"><span class="label nm">Foster</span><span class="label ix">02</span></a>
+      <a class="rail__ch" href="#ajuta" data-ch="3"><span class="label nm">Donații</span><span class="label ix">03</span></a>
+    </nav>
   </div>
 </section>
 
@@ -827,193 +817,25 @@ a{color:inherit}
   const fit = () => { wm.style.fontSize = '100px'; const p = wm.parentElement; const w = wm.offsetWidth; if (w) wm.style.fontSize = (100 * p.clientWidth / w * 0.995) + 'px'; };
   fit(); document.fonts && document.fonts.ready.then(fit); new ResizeObserver(fit).observe(wm.parentElement);
 
-  // =====================================================================
-  // The film. One camera move in "film seconds" (0–20), drawn from the
-  // site's photos: wide shot → push in → dissolve to each subject.
-  // 0–5 push in on the porch · 5–10 → the dog on the road (card 01)
-  // 10–15 → puppy and kitten (card 02) · 15–20 → kitten in hand (card 03)
-  // =====================================================================
-  const DUR = 20;
-  const BEATS = [
-    [0, 0],
-    [0.055, 0],   // the hero holds while its type blurs away
-    [0.17, 5],    // push in on the porch
-    [0.25, 10],   // travel to the first subject
-    [0.39, 10],   // hold — card 01
-    [0.49, 15],   // travel
-    [0.63, 15],   // hold — card 02
-    [0.73, DUR],  // travel
-    [0.87, DUR],  // hold — card 03
-    [0.955, 0],   // fast rewind to the wide shot
-    [1, 0],
-  ];
-  const CARDS = [
-    { inA: 0.262, inB: 0.296, outA: 0.362, outB: 0.388 },
-    { inA: 0.502, inB: 0.536, outA: 0.602, outB: 0.628 },
-    { inA: 0.742, inB: 0.776, outA: 0.842, outB: 0.868 },
-  ];
-  const HERO_OUT = [0.006, 0.07], OUTRO_IN = [0.93, 0.975];
-  // Shots: film second, photo, zoom, where the subject sits (0–1 of the photo).
-  const SHOTS = [
-    { t: 0, img: 'ph-hero', z: 1.0, fx: 0.62, fy: 0.5 },
-    { t: 5, img: 'ph-hero', z: 1.25, fx: 0.72, fy: 0.55 },
-    { t: 10, img: 'ph-steril', z: 1.12, fx: 0.25, fy: 0.42 },
-    { t: 15, img: 'ph-foster', z: 1.12, fx: 0.48, fy: 0.62 },
-    { t: 20, img: 'ph-don', z: 1.12, fx: 0.74, fy: 0.44 },
-  ];
-
-  // monotone cubic remap (Fritsch–Carlson): holds where pairs are flat, never runs backwards
-  const remap = (() => {
-    const xs = BEATS.map((b) => b[0]), ys = BEATS.map((b) => b[1]), n = xs.length, d = [], m = new Array(n);
-    for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
-    m[0] = d[0]; m[n - 1] = d[n - 2];
-    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
-    for (let i = 0; i < n - 1; i++) {
-      if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; }
-      const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
-      if (s > 9) { const t = 3 / Math.sqrt(s); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
-    }
-    return (u) => {
-      const x = clamp(u, xs[0], xs[n - 1]); let i = 0;
-      while (i < n - 2 && x > xs[i + 1]) i++;
-      const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t;
-      return clamp((2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1], 0, DUR);
-    };
-  })();
-  const cardAmount = (u, w) => {
-    if (u <= w.inA || u >= w.outB) return 0;
-    if (u < w.inB) return easeOutCubic(range(u, w.inA, w.inB));
-    if (u <= w.outA) return 1;
-    const t = range(u, w.outA, w.outB); return 1 - t * t * t;
-  };
-
-  const stage = document.getElementById('acasa');
-  const canvas = document.getElementById('film');
-  const ctx = canvas.getContext('2d', { alpha: false });
-  const hero = document.getElementById('hero');
-  const heroNodes = [...hero.querySelectorAll('[data-out]')];
-  const outro = document.getElementById('outro');
-  const outroLines = [...outro.querySelectorAll('[data-line]')];
-  const cards = [...stage.querySelectorAll('.card')];
-  const rail = document.getElementById('rail');
-  const chs = [...rail.querySelectorAll('[data-ch]')];
-  const imgs = {};
-  SHOTS.forEach((s) => { const el = document.getElementById(s.img); if (!imgs[s.img]) { imgs[s.img] = el; (el.decode ? el.decode() : Promise.resolve()).then(() => (dirty = true), () => (dirty = true)); } });
-  const mobile = () => innerWidth < 768;
-
-  let W = 0, H = 0, dirty = true;
-  const resize = () => {
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingQuality = 'high'; dirty = true;
-  };
-  new ResizeObserver(resize).observe(canvas);
-  addEventListener('resize', () => { cardE.fill(-1); dirty = true; });
-
-  // Cover-fit a photo into a rect, cropping around the subject rather than the centre.
-  const draw = (img, rx, ry, rw, rh, fx, fy, zoom) => {
-    const iw = img.naturalWidth, ih = img.naturalHeight; if (!iw) return false;
-    const s = Math.max(rw / iw, rh / ih) * zoom, vw = rw / s, vh = rh / s;
-    const sx = clamp(fx * iw - vw / 2, 0, iw - vw), sy = clamp(fy * ih - vh / 2, 0, ih - vh);
-    ctx.drawImage(img, sx, sy, vw, vh, rx, ry, rw, rh); return true;
-  };
-  // Paint film-second t: inside one photo the camera glides; between photos it pushes through a dissolve.
-  const paintAt = (t, rx, ry, rw, rh, extraZoom) => {
-    let i = 0; while (i < SHOTS.length - 2 && t > SHOTS[i + 1].t) i++;
-    const a = SHOTS[i], b = SHOTS[i + 1], k = smooth(clamp((t - a.t) / (b.t - a.t)));
-    if (a.img === b.img) {
-      draw(imgs[a.img], rx, ry, rw, rh, a.fx + (b.fx - a.fx) * k, a.fy + (b.fy - a.fy) * k, (a.z + (b.z - a.z) * k) * extraZoom);
-      return;
-    }
-    const mix = smooth(range(k, 0.2, 0.8));
-    ctx.globalAlpha = 1;
-    draw(imgs[a.img], rx, ry, rw, rh, a.fx, a.fy, a.z * (1 + 0.1 * k) * extraZoom);
-    if (mix > 0) { ctx.globalAlpha = mix; draw(imgs[b.img], rx, ry, rw, rh, b.fx, b.fy, b.z * (1.08 - 0.08 * k) * extraZoom); ctx.globalAlpha = 1; }
-  };
-
-  const cardE = [0, 0, 0];
-  const styleCard = (el, e, side, isMobile) => {
-    const off = (1 - e) * 100;
-    el.style.transform = isMobile ? `translate3d(0,${off}%,0)` : `translate3d(${side === 'left' ? -off : off}%,0,0)`;
-    el.style.visibility = e < 0.002 ? 'hidden' : 'visible';
-    el.style.pointerEvents = e > 0.6 ? 'auto' : 'none';
-    el.querySelectorAll('[data-k]').forEach((n, i) => {
-      const t = reduced ? (e > 0.5 ? 1 : 0) : clamp((e - 0.3 - i * 0.06) / 0.45);
-      n.style.opacity = String(t);
-      n.style.transform = `translate3d(0,${(1 - t) * 22}px,0)`;
-    });
-  };
-
-  let playhead = 0, last = performance.now(), lastKey = '', heroK = -1, outroK = -1, railState = '';
-  subs.add((now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    const { p: u, rect } = pinProgress(stage);
-    const onScreen = rect.bottom > 0 && rect.top < innerHeight;
-    const isMobile = mobile();
-
-    // The playhead chases the remapped target, never slower than real time.
-    const target = remap(u), diff = target - playhead;
-    const step = reduced || snapFilm ? Infinity : Math.max(1.25, Math.abs(diff) * 3.2) * dt;
-    snapFilm = false;
-    playhead = Math.abs(diff) <= step ? target : playhead + Math.sign(diff) * step;
-
-    let active = -1, activeE = 0;
-    CARDS.forEach((w, i) => {
-      const e = cardAmount(u, w);
-      if (e !== cardE[i]) { cardE[i] = e; styleCard(cards[i], e, cards[i].dataset.side, isMobile); dirty = true; }
-      if (e > activeE) { activeE = e; active = i; }
-    });
-
-    const hk = range(u, HERO_OUT[0], HERO_OUT[1]);
-    if (hk !== heroK) {
-      heroK = hk;
-      const stagger = 0.4 / Math.max(1, heroNodes.length - 1);
-      heroNodes.forEach((n, i) => {
-        const k = clamp((hk - i * stagger) / 0.6);
-        n.style.opacity = String(1 - k);
-        n.style.filter = k > 0.001 && !reduced ? `blur(${(k * 12).toFixed(2)}px)` : '';
-        n.style.transform = k > 0 ? `translate3d(0,${(-k * 26).toFixed(1)}px,0)` : '';
-      });
-      hero.style.visibility = hk >= 1 ? 'hidden' : 'visible';
-    }
-
-    const ok = range(u, OUTRO_IN[0], OUTRO_IN[1]);
-    if (ok !== outroK) {
-      outroK = ok;
-      outro.style.visibility = ok <= 0 ? 'hidden' : 'visible';
-      outroLines.forEach((n, i) => { const t = clamp((ok - i * 0.18) / 0.7); n.style.transform = `translate3d(0,${(1 - easeOutCubic(t)) * 110}%,0)`; });
-      dirty = true;
-    }
-
-    const chapter = u < 0.12 || u > 0.9 ? -1 : u < 0.39 ? 0 : u < 0.63 ? 1 : 2;
-    const railOn = chapter >= 0 && activeE < 0.05;
-    const rs = chapter + '|' + railOn + '|' + range(u, 0.12, 0.88).toFixed(3);
-    if (rs !== railState) {
-      railState = rs;
-      rail.style.opacity = railOn ? '1' : '0';
-      rail.style.setProperty('--fill', range(u, 0.12, 0.88).toFixed(4));
-      chs.forEach((n, i) => n.toggleAttribute('data-on', i === chapter));
-    }
-
-    if (!onScreen || !W) return;
-    const key = `${playhead.toFixed(3)}|${active}|${activeE.toFixed(4)}|${ok.toFixed(3)}|${u.toFixed(4)}`;
-    if (!dirty && key === lastKey) return;
-    lastKey = key; dirty = false;
-
-    // The film gives up the side (or the bottom, on phones) a card takes.
-    let rx = 0, ry = 0, rw = W, rh = H;
-    if (active >= 0) {
-      const card = cards[active];
-      if (isMobile) rh = H - card.offsetHeight * activeE + 28 * activeE;
-      else { const cw = card.offsetWidth * activeE; rw = W - cw; if (card.dataset.side === 'left') rx = cw; }
-    }
-    const hold = active >= 0 ? clamp((u - CARDS[active].inA) / (CARDS[active].outB - CARDS[active].inA)) : 0;
-    const zoom = 1 + 0.06 * activeE + (reduced ? 0 : 0.035 * hold * activeE);
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-    paintAt(playhead, rx, ry, rw, rh, zoom);
-    if (ok > 0) { ctx.fillStyle = `rgba(255,255,255,${(ok * 0.72).toFixed(3)})`; ctx.fillRect(0, 0, W, H); }
+  // ---------- Acasă: photos that play by themselves ----------
+  const slides = [...document.querySelectorAll('#slides .sl')];
+  const chs = [...document.querySelectorAll('#rail [data-ch]')];
+  slides.forEach((sl) => {
+    const src = document.getElementById(sl.dataset.img);
+    const im = document.createElement('img');
+    im.alt = ''; im.decoding = 'async'; im.src = src ? src.src : '';
+    im.style.objectPosition = sl.dataset.pos;
+    sl.appendChild(im);
   });
+  let cur = 0, timer = null;
+  const showSlide = (i) => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((sl, k) => sl.classList.toggle('on', k === cur));
+    chs.forEach((c) => c.toggleAttribute('data-on', +c.dataset.ch === cur));
+  };
+  const play = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => { if (!document.hidden && current === 'acasa') showSlide(cur + 1); }, 6000); };
+  chs.forEach((c) => c.addEventListener('mouseenter', () => { showSlide(+c.dataset.ch); play(); }));
+  showSlide(0); play();
 
   // ---------- WhyDonate: only on the association's own domain ----------
   const own = (h) => h && !/claude|anthropic|localhost|^127\./.test(h);
