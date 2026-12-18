@@ -815,7 +815,8 @@ a{color:inherit}
   // ---------- fit the wordmark to the footer width ----------
   const wm = document.getElementById('wordmark');
   const fit = () => { wm.style.fontSize = '100px'; const p = wm.parentElement; const w = wm.offsetWidth; if (w) wm.style.fontSize = (100 * p.clientWidth / w * 0.995) + 'px'; };
-  fit(); document.fonts && document.fonts.ready.then(fit); new ResizeObserver(fit).observe(wm.parentElement);
+  fit(); document.fonts && document.fonts.ready.then(fit);
+  let fitW = 0; addEventListener('resize', () => { const w = wm.parentElement.clientWidth; if (w !== fitW) { fitW = w; requestAnimationFrame(fit); } });
 
   // ---------- Acasă: photos that play by themselves ----------
   const slides = [...document.querySelectorAll('#slides .sl')];
