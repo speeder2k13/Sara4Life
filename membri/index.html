@@ -95,10 +95,12 @@ td .b{min-height:32px;padding:2px 12px;font-size:13px}
 @media print{
  @page{size:A4 landscape;margin:10mm}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body{background:#fff;font-size:11pt}header,.tabs,.sum,.tools,.warn,#net,.c8,#trecute,dialog{display:none!important}
+ body{background:#fff;font-size:11pt}header,.tabs,.sum,.tools,.warn,#net,.c7,.c8,#trecute,dialog{display:none!important}
  #phead{display:block;margin-bottom:8px}#phead h1{font-size:18pt}#phead p{margin:3px 0;font-weight:700}
  .wrap{max-width:none;padding:0}table{border-collapse:collapse;border-spacing:0}
  th,td,tr.r td:first-child,tr.r td:last-child{border:1px solid #999!important;border-radius:0!important;padding:4px 6px;color:#000}
+ tr.r td{background:none!important;color:#000}tr.r.x td{color:#c00!important;font-weight:700}.peste{color:#c00!important;font-weight:700}
+ .fara-renuntati tr.o{display:none}
  tr{break-inside:avoid}.dots{display:none}td a{text-decoration:none}
 }
 </style>
@@ -251,7 +253,8 @@ function calc(c, skip) {
     const k = r.caini + r.pisici; if (r.stare === 'renuntat') return { ...r, k, ok:0, peste:0 };
     const ok = Math.max(0, Math.min(k, c.tinta - n)); n += k; caini += r.caini; pisici += r.pisici; pers++; if (r.stare === 'confirmat') conf += k;
     return { ...r, k, ok, peste:k - ok };
-  }).map((r, i) => ({ ...r, nr:i + 1 }));
+  });
+  let nr = 0; list.forEach(r => { r.nr = r.stare === 'renuntat' ? '–' : ++nr; });
   return { list, n, caini, pisici, pers, conf, rest:c.tinta - n };
 }
 
@@ -285,7 +288,7 @@ function vis(x) {
 function drawList(c, x) {
   const v = vis(x);
   $('list').innerHTML = !rows[c.id] ? '<div class="gol">Se încarcă…</div>' : !v.length ? `<div class="gol">${x.list.length ? 'Nimeni nu se potrivește cu căutarea.' : 'Încă nu e nimeni înscris. Apasă „+ Adaugă înscriere” când sună prima persoană.'}</div>` :
-  `<table><thead><tr><th>Nr.</th><th>Nume</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th><th>Stare</th><th class="c8"></th></tr></thead><tbody>${v.map(r => `<tr class="r ${r.stare === 'renuntat' ? 'o' : r.peste && r.ok ? 'm' : r.peste ? 'x' : ''}">
+  `<table class="${$('flt').value === 'renuntat' ? '' : 'fara-renuntati'}"><thead><tr><th>Nr.</th><th>Nume</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th><th class="c7">Stare</th><th class="c8"></th></tr></thead><tbody>${v.map(r => `<tr class="r ${r.stare === 'renuntat' ? 'o' : r.peste && r.ok ? 'm' : r.peste ? 'x' : ''}">
     <td class="c0">${r.nr}</td><td class="c1 nm">${esc(r.nume)}</td>
     <td class="c2"><span class="an">${r.k}</span> (${tip(r)})${r.stare === 'renuntat' ? '' : `<span class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(r.ok, 20))}${'<i class="x"></i>'.repeat(Math.min(r.peste, 20))}</span>`}${r.peste ? `<div class="peste">${r.ok ? r.ok + (r.ok === 1 ? ' are loc, ' : ' au loc, ') : ''}${r.peste} peste țintă</div>` : ''}</td>
     <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(r.telefon.replace(/[^\d+]/g, ''))}">${esc(r.telefon)}</a>${telGresit(r.telefon) ? '<span class="peste">verifică nr.</span>' : ''}</td><td class="c5">${esc(r.de)}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${STARE[r.stare]}</td>
@@ -366,7 +369,11 @@ $('bxls').onclick = () => {
   const c = cur(), x = calc(c); $('q').value = ''; draw(); const v = vis(x);
   const t = [[`Sara 4 life · ${c.loc}, ${zi(c.data)}`], [`Total animale: ${x.n} din ${c.tinta}${x.rest < 0 ? ` (peste țintă cu ${-x.rest})` : ''}`], [], ['Nr.', 'Nume', 'Total animale', 'Câini', 'Pisici', 'Localitate', 'Telefon', 'Programat de', 'Comentarii', 'Stare', 'Au loc', 'Peste țintă'],
     ...v.map(r => [r.nr, r.nume, r.k, r.caini, r.pisici, r.localitate, r.telefon, r.de, r.comentarii, STARE[r.stare], r.ok, r.peste])];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(t, i => i < 2 ? 1 : i === 3 ? 1 : i < 4 ? 0 : v[i - 4].stare === 'renuntat' ? 0 : v[i - 4].peste ? 3 : 2));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(t, (i, j) => {
+    if (i < 2) return 'titlu'; if (i === 3) return 'cap'; if (i < 4) return '';
+    const r = v[i - 4], c = j < 9 && j !== 1 && j !== 8 || j > 9 ? 'c' : 's';
+    return c + (r.stare === 'renuntat' ? 'Taiat' : r.peste && (!r.ok || j === 2 || j === 11) ? 'Rosu' : 'Negru');
+  }));
   a.download = `Inscrieri ${c.data} ${plain(c.loc).replace(/[^a-z0-9]+/g, '-')}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
 };
 const net = () => { $('net').hidden = navigator.onLine; }; addEventListener('online', net); addEventListener('offline', net); net();
