@@ -226,7 +226,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <label for="fpri">Primăria (dacă e campanie cu o primărie)</label><input id="fpri" maxlength="90" list="fpl" autocomplete="off" placeholder="Primăria Municipiului Slatina"><datalist id="fpl"></datalist>
   <div class="info" id="fst" style="margin-top:8px"></div><input type="file" id="ffis" accept="image/*" hidden>
   <label>Telefoane pentru programări</label><div id="ftel"></div>
-  <label for="forar">Când se poate suna (nu e obligatoriu)</label><input id="forar" maxlength="50" autocomplete="off" placeholder="luni–vineri, 9:00–18:00">
+  <label for="forar">Când se poate suna (nu e obligatoriu)</label><input id="forar" maxlength="50" autocomplete="off" placeholder="gol = nu apare pe afiș">
   <label>Animalele de jos</label><div class="alege" id="fpz" role="group" aria-label="Animalele de jos"></div>
   <div class="cap"><label>Lăbuțele și culoarea</label><button type="button" class="lnk" id="flinapoi" hidden>Lăbuțele dinainte</button></div><div class="sir"><button type="button" id="flb" title="Alte lăbuțe" aria-label="Alte lăbuțe"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 11c3 0 6 3.6 6 6.3 0 2.7-3 2.7-6 2.1-3 .6-6 .6-6-2.1C6 14.6 9 11 12 11Z"/><ellipse cx="5" cy="11" rx="2" ry="2.7"/><ellipse cx="9.3" cy="6.4" rx="2.1" ry="3"/><ellipse cx="14.7" cy="6.4" rx="2.1" ry="3"/><ellipse cx="19" cy="11" rx="2" ry="2.7"/></svg></button><button type="button" id="fst1" aria-label="Culorile dinainte">‹</button><div class="alege" id="fcu" role="group" aria-label="Culoarea"></div><button type="button" id="fst2" aria-label="Mai multe culori">›</button></div>
   <div class="doua" id="fdoua" hidden><label>De sus<input type="color" id="fc1"></label><button type="button" class="b" id="fintoarce" title="Schimbă între ele" aria-label="Schimbă culorile între ele">⇄</button><label>De jos<input type="color" id="fc2"></label></div><p class="info" id="fcn" role="status" style="margin-top:8px" hidden></p></div>
@@ -722,6 +722,7 @@ const frumos = t => { const d = normTel(t); return /^0\d{9}$/.test(d) ? d.replac
 const ziua = c => new Date(c.data + 'T12:00').toLocaleDateString('ro-RO', { weekday:'long', day:'numeric', month:'long' });
 /* de unde e afișul: campania (editA.c) sau un afiș liber (editA.l), cu ziua scrisă de mână */
 const campA = () => camps.find(c => c.id === editA?.c), liberA = () => liberi.find(l => l.id === editA?.l), ziA = () => editA.c ? campA()?.data : $('fzi').value;
+const PROGRAM = 'luni–vineri, 09:00–16:00'; // la afișele noi; dacă omul îl șterge, rămâne șters
 const AFIS_REGULI = 'Administratorul trebuie să publice întâi regulile noi în Firebase.';
 const vezi = da => { $('daf').classList.toggle('vezi', da); $('daf').scrollTop = 0; };
 async function openAfis(cId, lId) {
@@ -732,7 +733,7 @@ async function openAfis(cId, lId) {
   $('daft').textContent = c ? `Afiș: ${c.loc}, ${zi(c.data)}` : l ? `Afiș: ${l.afis.loc}, ${zi(l.data)}` : 'Afiș nou'; $('fziw').hidden = !!c; $('fzi').value = l?.data || ''; $('fdel').hidden = $('flegw').hidden = !l;
   $('fdata').textContent = c ? `Ziua vine din campanie: ${ziua(c)}. Se schimbă de la „Modifică”.` : 'Afișul nu e pus la o campanie din aplicație. După ce îl salvezi, poți alege campania.';
   $('fleg').innerHTML = '<option value="">Fără campanie. Alege una…</option>' + camps.filter(k => k.data >= azi()).map(k => `<option value="${esc(k.id)}">${esc(k.loc)}, ${zi(k.data)}${k.afis ? ' (are deja afiș)' : ''}</option>`).join('');
-  $('floc').value = !v ? c?.loc || '' : !c || v.locC === c.loc ? v.loc : c.loc; $('fpri').value = v?.primarie || ''; $('forar').value = v ? v.orar : u.orar || ''; $('fmsg').textContent = '';
+  $('floc').value = !v ? c?.loc || '' : !c || v.locC === c.loc ? v.loc : c.loc; $('fpri').value = v?.primarie || ''; $('forar').value = are ? v.orar : v?.orar || PROGRAM; $('fmsg').textContent = '';
   const tel = v?.tel || u.tel || [{ nr:'', nume:me.nume }];
   $('ftel').innerHTML = [0, 1, 2].map(i => `<div class="tl"><input type="tel" maxlength="20" autocomplete="off" placeholder="Telefon ${i + 1}" aria-label="Telefonul ${i + 1}" value="${esc(tel[i]?.nr)}"><input maxlength="30" autocomplete="off" autocapitalize="words" placeholder="Numele" aria-label="Numele de lângă telefonul ${i + 1}" value="${esc(tel[i]?.nume)}"></div>`).join('');
   $('fst').innerHTML = $('fpz').innerHTML = $('fcu').innerHTML = ''; $('fcv').textContent = 'Se pregătește afișul…'; $('fjpg').disabled = $('fpdf').disabled = true;
