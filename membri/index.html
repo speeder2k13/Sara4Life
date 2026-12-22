@@ -730,7 +730,7 @@ $('bprint').onclick = () => scoate('Ce printezi?', () => faraPrint() ? printTele
 async function printTelefon() {
   const c = cur(), nr = ++foaieNr, b = $('tda'); foaieT = null; b.disabled = true; b.textContent = 'Se pregătește lista…'; $('tm').textContent = ''; $('dt').showModal();
   try {
-    const f = await (await import('./lista.js?v=1')).pdf($('pr')); if (nr !== foaieNr) return;
+    const f = await (await import('./lista.js?v=2')).pdf($('pr')); if (nr !== foaieNr) return;
     foaieT = new File([f], `Lista ${c.data} ${plain(c.loc).replace(/[^a-z0-9]+/g, '-')}.pdf`, { type:f.type }); b.disabled = false; b.textContent = 'Deschide meniul de printare'; b.focus();
   } catch (e) { console.error(e); if (nr === foaieNr) { b.textContent = 'Deschide meniul de printare'; $('tm').textContent = 'Lista nu s-a putut pregăti. Verifică internetul, închide și încearcă din nou.'; } }
 }

@@ -1,7 +1,7 @@
-/* Lista de print ca PDF (A4 pe lat), făcută pe telefon, din tabelul pregătit pentru print (#pr), deci cu același conținut.
+/* Lista de print ca PDF (A4 în picioare), făcută pe telefon, din tabelul pregătit pentru print (#pr), deci cu același conținut.
    E pentru aplicația de pe ecranul iPhone-ului și iPad-ului: acolo window.print() nu face nimic, dar meniul de partajare știe să printeze un PDF. */
-const L = 2339, H = 1654, PT = L / 841.89, M = 79, JOS = H - M - 34, FONT = '"Open Sans",Arial,sans-serif';
-const T = 11 * PT, RAND = 15 * PT, PX = 12, PY = 9; // mărimea textului, înălțimea unui rând, marginile celulei
+const L = 1654, H = 2339, PT = L / 595.28, M = 60, JOS = H - M - 34, FONT = '"Open Sans",Arial,sans-serif';
+const T = 10 * PT, RAND = 13.5 * PT, PX = 9, PY = 8; // mărimea textului, înălțimea unui rând, marginile celulei
 
 export async function pdf(pr) {
   await Promise.all([400, 700].map(g => document.fonts?.load(`${g} 20px "Open Sans"`, 'aăîșț'))).catch(() => {});
@@ -13,7 +13,7 @@ export async function pdf(pr) {
   /* celulele din tabel */
   const celula = (td, cap) => {
     const tip = [...td.querySelectorAll('.tipuri span')].map(s => s.textContent.trim()), inc = td.querySelector('.inc');
-    return { linii:tip.length ? tip : [td.textContent.replace(/\s+/g, ' ').trim()], gros:cap || td.matches('.n') || !!td.querySelector('b'), m:cap ? 10 * PT : td.querySelector('b') ? 13 * PT : T,
+    return { linii:tip.length ? tip : [td.textContent.replace(/\s+/g, ' ').trim().replace(/ (?=\u25C6$)|(?<=\bora) (?=\d)/g, '\u00A0')], gros:cap || td.matches('.n') || !!td.querySelector('b'), m:cap ? 9 * PT : td.querySelector('b') ? 12 * PT : T,
       mijloc:cap || td.matches('.m'), inc:inc ? inc.textContent.trim() : '' };
   };
   const cap = [...pr.querySelectorAll('thead th')].map(c => celula(c, true));
@@ -21,17 +21,16 @@ export async function pdf(pr) {
 
   /* lățimea coloanelor: întâi cât le trebuie; dacă nu încap, se strâng doar cele cu text lung */
   const masoara = (c, bucati) => { font(c.gros, c.m); return Math.max(0, ...bucati.map(lat)) + 2 * PX + (c.inc ? 12 : 0); };
-  const coloana = j => [cap[j], ...rand.map(r => r[j])];
-  const vrea = cap.map((_, j) => Math.max(...coloana(j).map(c => masoara(c, c.linii))) + 2);
+  const vrea = cap.map((_, j) => Math.max(masoara(cap[j], cap[j].linii[0].split(' ')), ...rand.map(r => masoara(r[j], r[j].linii))) + 2);
   const latime = L - 2 * M, suma = a => a.reduce((n, x) => n + x, 0), w = [...vrea];
   /* întâi comentariile, apoi numele, localitatea și „programat de”, apoi iar comentariile */
-  for (const [col, minim] of [[[7], 620], [[1, 4, 6], 250], [[7], 300]]) {
+  for (const [col, minim] of [[[7], 380], [[6], 170], [[1, 4], 230], [[7], 260]]) {
     const prea = suma(w) - latime, loc = col.map(j => Math.max(0, w[j] - minim)), tot = suma(loc); if (prea <= 0 || !tot) continue;
     col.forEach((j, i) => { w[j] -= loc[i] * Math.min(1, prea / tot); });
   }
   if (suma(w) > latime) { const k = latime / suma(w); w.forEach((_, j) => { w[j] *= k; }); }
 
-  /* textul lung trece pe rândul următor; un cuvânt mai lat decât coloana se taie în bucăți */
+  /* textul lung trece pe rândul următor (ora și semnul ◆ rămân lipite de ce au lângă); un cuvânt mai lat decât coloana se taie în bucăți */
   const rupe = (c, max) => {
     font(c.gros, c.m); const out = [];
     for (const l of c.linii) {
@@ -88,12 +87,12 @@ export async function pdf(pr) {
 function leaga(poze) {
   const e = new TextEncoder(), buc = [], loc = []; let n = 0;
   const pune = x => { const b = typeof x === 'string' ? e.encode(x) : x; buc.push(b); n += b.length; }, ob = (i, ...x) => { loc[i] = n; pune(`${i} 0 obj\n`); x.forEach(pune); pune('\nendobj\n'); };
-  const desen = 'q 841.89 0 0 595.28 0 0 cm /I Do Q';
+  const desen = 'q 595.28 0 0 841.89 0 0 cm /I Do Q';
   pune('%PDF-1.4\n');
   ob(1, '<</Type/Catalog/Pages 2 0 R>>'); ob(2, `<</Type/Pages/Kids[${poze.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}]/Count ${poze.length}>>`);
   poze.forEach((p, i) => {
     const k = 3 + i * 3;
-    ob(k, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 841.89 595.28]/Resources<</XObject<</I ${k + 2} 0 R>>>>/Contents ${k + 1} 0 R>>`);
+    ob(k, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k + 2} 0 R>>>>/Contents ${k + 1} 0 R>>`);
     ob(k + 1, `<</Length ${desen.length}>>stream\n${desen}\nendstream`);
     ob(k + 2, `<</Type/XObject/Subtype/Image/Width ${L}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.length}>>stream\n`, p, '\nendstream');
   });
