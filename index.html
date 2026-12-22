@@ -491,6 +491,10 @@ a{color:inherit}
 .poster .stamp{position:absolute;left:4%;top:25.7%;width:92%;height:auto;aspect-ratio:1000/166;flex:none;object-fit:fill;background:none;border-radius:0;box-shadow:none;transform:rotate(-3.2deg);filter:drop-shadow(0 1cqw 1.6cqw rgba(0,0,0,.38))}
 .news__poster{flex:none;border-radius:16px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5);width:clamp(110px,13vw,180px)}
 .news__poster .news__img{width:100%;border-radius:0;box-shadow:none}
+/* „Programări din 4 ianuarie”: campania e anunțată mai devreme, dar se sună abia de atunci */
+.camp__din{width:fit-content;margin:12px 0 0;padding:8px 14px;border-radius:12px;background:var(--red);color:#fff;font:800 16px/1.25 var(--display);text-wrap:balance}
+.multe .camp__din{margin-top:8px;padding:6px 11px;font-size:14.5px}.camp__din+.camp__tel{margin-top:8px}
+.news__lead .news__deck b,.nc__t .nc__din{color:var(--red);font-weight:700}
 .camp__tel{margin:10px 0 0;font-size:14.5px;color:var(--ink2)}
 /* numele stau unele sub altele: ori toate lângă număr, pe coloana lor, ori toate sub număr, unde nu e loc */
 .camp__nr{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:10px}
@@ -1456,18 +1460,19 @@ a{color:inherit}
       if(multe){
         const c3=cal.slice(0,3), rest=cal.length-3; nlEl.setAttribute('href','#campanii');
         nlEl.innerHTML=`<p class="news__kick"><b>Campanii noi</b></p><div class="nc" style="--n:${c3.length};--l:${c3.length>2?220:250}px">${c3.map(c=>{const im=c.afis?`<img class="news__img" src="${esc(c.afis)}" alt="">`:`<span class="nc__gol">${esc(sd(c.data,c.pana))}</span>`;
-          return `<div class="nc__c">${c.afis&&c.plina?`<span class="news__poster poster">${im}${STAMP}</span>`:im}<span class="nc__t"><b>${esc(sd(c.data,c.pana))}</b><strong>${esc(c.loc)}</strong>${c.plina||c.nota?`<small>${c.plina?'Toate locurile sunt ocupate':esc(c.nota)}</small>`:''}</span></div>`}).join('')}</div><span class="pill red">${rest>0?'Vezi toate campaniile':'Vezi campaniile'}</span>`;
+          return `<div class="nc__c">${c.afis&&c.plina?`<span class="news__poster poster">${im}${STAMP}</span>`:im}<span class="nc__t"><b>${esc(sd(c.data,c.pana))}</b><strong>${esc(c.loc)}</strong>${c.plina||c.nota?`<small>${c.plina?'Toate locurile sunt ocupate':esc(c.nota)}</small>`:''}${c.din&&!c.plina?`<small class="nc__din">Programări din ${esc(c.din)}</small>`:''}</span></div>`}).join('')}</div><span class="pill red">${rest>0?'Vezi toate campaniile':'Vezi campaniile'}</span>`;
       }
       else if(next) nl('#campanii','Campanie nouă',next.plina?'Listă plină':'',sd(next.data,next.pana)+' · '+next.loc,
         (next.nota?String(next.nota).replace(/[.\s]*$/,'. '):'')+(next.plina?'Toate locurile sunt ocupate.':'Programările se fac la numerele din anunțul campaniei.'),'Vezi campania',next.afis,next.plina);
       else nl(nh(tz),'Ultima noutate',fd(tz.data),tz.titlu,tz.subtitlu||'','Citește știrea');
+      if(next&&!multe&&next.din&&!next.plina) nlEl.querySelector('.news__deck').innerHTML=`<b>Programările încep din ${esc(next.din)}</b>, la numerele din anunțul campaniei.`;
       document.getElementById('newsMore').innerHTML=`<h3>${next?'Ultimele noutăți':'Noutăți recente'}</h3><ul>${all.slice(next?0:1,next?3:4).map(n=>`<li><a href="${nh(n)}"><small>${fd(n.data)}</small>${tt(n.titlu)}</a></li>`).join('')}</ul><a class="news__all" href="#noutati">Toate noutățile →</a>`;
       const cg=document.getElementById('campsGrid');
       document.getElementById('campwrap').classList.toggle('nocamp',!cal.length);
       cg.classList.toggle('multe',multe);cg.classList.toggle('trei',cal.length>2);
       cg.innerHTML=cal.length?cal.map(c=>{
         const tel=!c.plina&&c.tel||[];
-        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${tel.length?`<div class="camp__tel">Programări${c.orar?' '+esc(c.orar).replace(/–/g,'\u2060–\u2060'):''}<div class="camp__nr">${tel.map(t=>`<a href="tel:${esc(t.nr.replace(/[^+\d]/g,''))}">${esc(t.nr)}${t.nume?`<span>${esc(t.nume)}</span>`:''}</a>`).join('')}</div></div>`:''}${c.plina?'<span class="full">listă plină</span>':''}</div>`;
+        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${c.din&&!c.plina?`<p class="camp__din">Programări din ${esc(c.din)}</p>`:''}${tel.length?`<div class="camp__tel">${!c.din?'Programări':c.orar?'Se sună':''}${c.orar?' '+esc(c.orar).replace(/–/g,'\u2060–\u2060'):''}<div class="camp__nr">${tel.map(t=>`<a href="tel:${esc(t.nr.replace(/[^+\d]/g,''))}">${esc(t.nr)}${t.nume?`<span>${esc(t.nume)}</span>`:''}</a>`).join('')}</div></div>`:''}${c.plina?'<span class="full">listă plină</span>':''}</div>`;
         if(!c.afis) return `<div class="camp">${body}</div>`;
         const img=`<img src="${esc(c.afis)}" alt="${esc((c.afis_alt||('Afișul campaniei de sterilizare din '+c.loc))+(c.plina?'. Nu mai sunt locuri.':''))}" loading="lazy">`, poster=c.plina?`<span class="poster">${img}${STAMP}</span>`:img;
         // cu numere de telefon, doar afișul e link: numerele se apasă separat
@@ -1484,6 +1489,10 @@ a{color:inherit}
       fetch('noutati.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.noutati){stiri=d;arata()}}).catch(()=>{});
       const BD='https://firestore.googleapis.com/v1/projects/sara4life-inscrieri/databases/(default)/documents';
       const cere=(u,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);return fetch(u,{...o,signal:c.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()}).finally(()=>clearTimeout(t))};
+      // data de la care se poate suna stă la începutul programului: „din 4 ianuarie, luni–vineri, 09:00–16:00”; după ce trece, rămâne doar programul
+      const LL=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+      const program=(t,data)=>{const m=/^din (\d{1,2}) ([a-zăâîșț]+)(?:, (.+))?$/.exec(t), l=m?LL.indexOf(m[2])+1:0; if(!l) return {orar:t};
+        const z='-'+String(l).padStart(2,'0')+'-'+m[1].padStart(2,'0'), a=+data.slice(0,4); return {orar:m[3]||'',din:(a+z>data?a-1:a)+z>today?m[1]+' '+m[2]:''}};
       // afișul se descarcă o singură dată; „ver” se schimbă când e publicat din nou
       const afisul=async(id,ver)=>{
         const k='/afis-site/'+id+'-'+ver; let cache=null, r=null;
@@ -1498,7 +1507,7 @@ a{color:inherit}
       };
       cere(BD+':runQuery',{method:'POST',body:JSON.stringify({structuredQuery:{from:[{collectionId:'site'}],where:{fieldFilter:{field:{fieldPath:'data'},op:'GREATER_THAN_OR_EQUAL',value:{stringValue:today}}},orderBy:[{field:{fieldPath:'data'}}],limit:6}})})
         .then(l=>Promise.all(l.filter(x=>x.document).map(async({document:{name,fields:f}})=>({
-          data:f.data.stringValue, loc:f.loc.stringValue, orar:f.orar.stringValue, plina:f.plin.booleanValue,
+          data:f.data.stringValue, loc:f.loc.stringValue, ...program(f.orar.stringValue,f.data.stringValue), plina:f.plin.booleanValue,
           tel:(f.tel.arrayValue.values||[]).map(t=>t.mapValue.fields).map(t=>({nr:t.nr.stringValue,nume:t.nume?t.nume.stringValue:''})),
           afis:await afisul(name.split('/').pop(),f.ver.integerValue).catch(()=>'')
         })))).then(l=>{if(l.length){dinApp=l;arata()}}).catch(()=>{});
