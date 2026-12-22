@@ -10,72 +10,139 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#d0202e;--ink:#1a1a1a;--bg:#f1f1f3;--line:#d9d9de;--ok:#17713a;--h:Montserrat,Arial,sans-serif;color-scheme:light only}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 "Open Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header.wrap{padding-top:26px;padding-bottom:34px}.nb{white-space:nowrap}section>.note{margin-top:20px}
-header img{height:120px;display:block;margin-bottom:18px}
-h1,h2,h3{font-family:var(--h);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(27px,4.4vw,36px);margin-bottom:22px}h3{font-size:21px;margin:30px 0 14px}
-.row h3{margin-top:0}
-p{margin:0 0 16px;max-width:62ch}header p{margin:14px 0 0}header .inapoi{margin:0 0 16px;font-weight:700}
-a{color:var(--red);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-nav{background:var(--bg);border-radius:18px;padding:10px 22px;margin-top:26px}
-nav a{display:block;padding:10px 0;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}nav a:last-child{border:0}
-section{border-top:5px solid var(--red);padding:30px 0 34px;scroll-margin-top:8px}
-ol{list-style:none;margin:0 0 18px;padding:0;counter-reset:p;max-width:62ch}
-ol>li{counter-increment:p;position:relative;padding:3px 0 0 50px;margin-bottom:16px;min-height:36px}
-ol>li::before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font:800 17px/36px var(--h);text-align:center}
-ul{margin:8px 0 0;padding-left:22px}li>ul li{margin-bottom:4px}
-.reg{list-style:none;padding:0;margin:0;max-width:66ch}.reg li{padding:14px 0;border-bottom:1px solid var(--line)}.reg li:last-child{border:0}
+:root{--red:#d0202e;--ink:#1a1a1a;--soft:#4c4c52;--bg:#f1f1f3;--line:#d9d9de;--ok:#17713a;--h:Montserrat,Arial,sans-serif;color-scheme:light only}
+*{box-sizing:border-box}[hidden]{display:none}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Open Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+a{color:var(--red);text-underline-offset:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2{font-family:var(--h);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(19px,3.4vw,30px)}h2{font-size:clamp(23px,3.6vw,31px)}
+p{margin:0 0 12px;max-width:60ch}.nb{white-space:nowrap}
+.sus{display:flex;align-items:center;gap:12px;padding:8px 0}.sus img{height:52px;display:block}.sus h1{margin-right:auto}.sus a{font-weight:700;padding:10px 0;white-space:nowrap}
+/* pașii */
+.pasi{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.pasi .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-top:8px;padding-bottom:8px}
+.pasi a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;font-size:clamp(11px,3.3vw,13px);line-height:1.2;text-align:center}
+.pasi i{width:28px;height:28px;border-radius:50%;background:#fff;font:800 15px/28px var(--h);text-align:center}
+.pasi a[aria-selected=true]{background:var(--red);color:#fff}.pasi a[aria-selected=true] i{color:var(--red)}
+section{padding:24px 0 8px;scroll-margin-top:90px}section[tabindex]:focus{outline:0}.cand,.asa{font-weight:700;font-size:14px;line-height:1.35;color:var(--red);margin:0 0 5px}.asa{color:var(--soft);margin-bottom:9px}section h2{margin-bottom:18px}
+ol{list-style:none;margin:0 0 20px;padding:0;counter-reset:p;max-width:60ch}
+ol>li{counter-increment:p;position:relative;padding:3px 0 0 46px;margin-bottom:16px;min-height:34px}
+ol>li::before{content:counter(p);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:800 16px/34px var(--h);text-align:center}
+ul{margin:6px 0 0;padding-left:20px}ul li{margin-bottom:4px}
 .bt{display:inline-block;border:1.5px solid #8c8c93;border-radius:99px;padding:0 10px;line-height:1.45;background:#fff;font-weight:700}
 .bt.cr{padding:3px 9px;vertical-align:-5px;line-height:0}
-.note{background:var(--bg);border-radius:14px;padding:14px 18px}
-.row{margin-bottom:34px}.row:last-child{margin-bottom:0}
-figure{margin:20px 0 0}figure img{display:block;width:100%;max-width:350px;height:auto;border:1px solid var(--line);border-radius:16px}
-.wide img{max-width:100%;border-radius:6px}figcaption{font-size:17px;line-height:1.45;margin-top:10px;max-width:350px;color:#4c4c52}
-dl{margin:0 0 20px}dt{font-weight:700;padding-left:14px;border-left:7px solid}dd{margin:0 0 16px;padding-left:14px;border-left:7px solid}
-dt.g,.g+dd{border-color:var(--ok)}dt.r,.r+dd{border-color:var(--red)}dt.o,.o+dd{border-color:#9a9aa0}
-footer.wrap{border-top:1px solid var(--line);padding-top:22px;padding-bottom:40px;font-size:17px}
-@media(min-width:800px){.row{display:grid;grid-template-columns:1fr 330px;gap:50px;align-items:start}.figs figure:first-child{margin-top:0}nav{columns:2;column-gap:40px}nav a{break-inside:avoid}}
-@media print{@page{size:A4;margin:14mm}
-body{font-size:11pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0}
-header.wrap{padding:0 0 14px}section>p{break-after:avoid}header img{height:80px;margin-bottom:10px}h1{font-size:25pt}h2{font-size:18pt;margin-bottom:12px}h3{font-size:13pt;margin:14px 0 8px}
-nav,.inapoi{display:none}section{padding:14px 0 12px;border-top-width:3px}p,.note{margin-bottom:9px}
-.row{display:grid;grid-template-columns:1fr 56mm;gap:9mm;margin-bottom:12px;align-items:start}.figs figure:first-child{margin-top:0}figure{margin-top:8px}figure img{max-width:56mm;border-radius:8px}.wide img{max-width:125mm}figcaption{font-size:9.5pt}.wide figcaption{display:none}
-ol>li{padding:1px 0 0 32px;margin-bottom:7px;min-height:24px}ol>li::before{width:23px;height:23px;font-size:10pt;line-height:23px}
-h2,h3{break-after:avoid}li,figure,.note,dt,dd{break-inside:avoid}.row{break-inside:avoid}.reg li{padding:7px 0}footer.wrap{font-size:10pt;padding:8px 0}a{color:inherit}}
+figure{margin:0 0 20px}figure img,details img{display:block;width:100%;max-width:330px;height:auto;border:1px solid var(--line);border-radius:16px}
+figcaption{font-size:15px;color:var(--soft);margin-top:8px;max-width:330px}
+details{scroll-margin-top:100px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
+summary{cursor:pointer;font-weight:700;padding:13px 44px 13px 16px;position:relative;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:17px;top:50%;transform:translateY(-50%);font:700 24px/1 var(--h);color:var(--red)}details[open]>summary::after{content:"−"}
+.in{padding:2px 16px 14px}.in>:last-child{margin-bottom:0}.in img{margin:4px 0 12px}
+.mai{font:800 18px var(--h);margin:4px 0 12px}
+.jos{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.jos .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px;padding-bottom:9px}
+.jos button{font:700 15px/1.2 "Open Sans",Arial,sans-serif;min-height:46px;padding:8px 16px;border-radius:99px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.jos .inainte{background:var(--red);border-color:var(--red);color:#fff}.jos button:disabled{opacity:.35;cursor:default}.jos span{font-size:15px;color:var(--soft);white-space:nowrap}
+footer.wrap{padding-top:14px;padding-bottom:100px;font-size:15px;color:var(--soft)}
+@media(min-width:800px){.sus img{height:70px}.pasi a{flex-direction:row;justify-content:center;gap:10px;font-size:17px;padding:11px 8px}
+.row{display:grid;grid-template-columns:1fr 330px;gap:0 50px;align-items:start}section{padding-top:32px}}
+@media print{@page{size:A4;margin:14mm}body{font-size:11pt;line-height:1.4}.wrap{max-width:none;padding:0}
+.pasi,.sus a,.jos{display:none!important}section[hidden]{display:block!important}section{padding:12px 0 4px}
+.row{display:grid;grid-template-columns:1fr 52mm;gap:8mm;align-items:start}figure img,.in img{max-width:52mm;border-radius:8px}
+ol>li{margin-bottom:7px;break-inside:avoid}ol>li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2,summary{break-after:avoid}figure,.in img{break-inside:avoid}details{border:0;margin:0}summary{padding:4px 0}summary::after{content:none!important}.in{padding:0 0 6px}a{color:inherit}}
 </style>
 </head>
 <body>
-<header class="wrap"><p class="inapoi"><a href="./">← Înapoi la înscrieri</a></p><img src="logo.svg" alt="Sara 4 life">
-<h1>Cum înscrii oamenii la sterilizări</h1>
-<p>Ghid pentru voluntarii care răspund la telefon. Persoanele și numerele din imagini sunt inventate.</p>
-<nav aria-label="Cuprins"><a href="#intri">Intri prima dată</a><a href="#suna">Când sună cineva</a><a href="#culori">Ce înseamnă culorile</a><a href="#sms">Cu 3 zile înainte: trimiți SMS</a><a href="#raspuns">Când răspunde omul</a><a href="#print">Lista de print</a><a href="#reguli">Reguli simple</a></nav></header>
+<header class="wrap"><div class="sus"><img src="logo.svg" alt="Sara 4 life"><h1>Ghid pentru înscrieri</h1><a href="./">← Înapoi</a></div></header>
+<nav class="pasi" aria-label="Pașii"><div class="wrap"><a href="#suna"><i>1</i>Înscrii</a><a href="#sms"><i>2</i>SMS</a><a href="#raspuns"><i>3</i>Confirmi</a><a href="#print"><i>4</i>Printezi</a><a href="#reguli"><i>i</i>Ajutor</a></div></nav>
 <main class="wrap">
-<section id="intri"><h2>Intri prima dată</h2>
-<div class="row"><div><ol><li>Administratorul îți face contul, cu adresa ta de e-mail. Tu nu trebuie să te înregistrezi nicăieri.</li><li>Deschide Safari și intră pe <b>sara4life.ro/membri</b>.</li><li>Scrie adresa de e-mail și apasă <b class="bt">Am uitat parola</b>. Primești un mesaj cu un link de unde îți alegi singur parola. Dacă nu îl găsești, uită-te și în Spam.</li><li>Întoarce-te la pagină, scrie e-mailul și parola nouă și apasă <b class="bt">Intră</b>.</li></ol></div><div class="figs"><figure class=""><img src="ghid/intrare.png" width="764" height="1046" loading="eager" alt="Pagina de intrare, cu câmpurile E-mail și Parolă și butonul Intră"></figure></div></div><h3>Pune aplicația pe ecranul iPhone-ului</h3><ol><li>În Safari, cu pagina deschisă, apasă butonul de partajare (pătratul cu săgeată în sus). Dacă nu îl vezi, apasă întâi pe cele trei puncte.</li><li>Derulează în jos, alege <b>Adaugă pe ecranul principal</b>, apoi confirmă.</li><li>Deschide aplicația de pe ecran și intră încă o dată cu e-mailul și parola. Aplicația de pe ecran nu știe că ai intrat deja în Safari.</li></ol></section>
-<section id="suna"><h2>Când sună cineva</h2>
-<div class="row"><div><ol><li>Sus sunt campaniile. Întreabă omul la care vrea să vină și apasă pe ea. Cea aleasă are chenar negru.</li><li>Uită-te câte locuri mai sunt. Se numără animalele, nu persoanele.</li><li>Pune întrebările înainte de a-l înscrie:<ul><li>Femela are peste 6 luni și nu alăptează?</li><li>Masculul are peste 1 an?</li><li>Este de rasă comună?</li></ul></li><li>Dacă totul e în regulă, apasă <b class="bt">+ Adaugă înscriere</b>.</li></ol></div><div class="figs"><figure class=""><img src="ghid/campanie.png" width="780" height="803" loading="eager" alt="Campaniile, locurile libere și butonul Adaugă înscriere"><figcaption>Aici e aleasă campania din Slatina: 15 animale înscrise din 20, mai sunt 5 locuri.</figcaption></figure></div></div><div class="row"><div><ol start="5" style="counter-reset:p 4"><li>Scrie întâi numele de familie, apoi prenumele. Lista de print se face în ordine alfabetică.</li><li>Scrie numărul de telefon și <span class="nb">citește-i-l</span> înapoi. Trebuie să aibă 10 cifre; aplicația te avertizează dacă nu are.</li><li>Scrie localitatea din care vine.</li><li>Pune câți câini și câte pisici aduce, cu <b class="bt">+</b> și <b class="bt">−</b>.</li><li>La „Comentarii” scrie ce ar trebui să știe colegii, de exemplu că vine cu un vecin.</li><li>Apasă <b class="bt">Salvează</b> <strong>cât ești încă la telefon</strong>, nu mai târziu. Colegii înscriu în aceeași listă, iar locurile se dau în ordinea în care salvați.</li></ol><p class="note">Ai greșit ceva? Apasă creionul <b class="bt cr"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" role="img" aria-label="creion"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></b> din dreptul persoanei, corectează și apasă <b class="bt">Salvează</b>.</p></div><div class="figs"><figure class=""><img src="ghid/inscriere.png" width="688" height="1564" loading="eager" alt="Formularul Înscriere nouă completat cu o persoană inventată"></figure></div></div></section>
-<section id="culori"><h2>Ce înseamnă culorile</h2>
-<div class="row"><div><dl><dt class="g">Verde</dt><dd>Toate animalele persoanei au loc.</dd>
- <dt class="r">Roșu</dt><dd>O parte din animale sau toate nu au loc, pentru că lista s-a umplut.</dd>
- <dt class="r">„2 peste”</dt><dd>Câte animale nu au loc. În imagine, Ene Vasile vine cu 5 pisici: 3 au loc, 2 sunt peste.</dd>
- <dt class="o">Gri, cu numele tăiat</dt><dd>Persoana a renunțat, iar locul ei s-a eliberat.</dd></dl><p>Aplicația te lasă să salvezi și când lista e plină, dar te avertizează. Spune-i omului că deocamdată nu are loc și întreabă administratorul ce faceți.</p><p>Dacă cineva renunță, locul trece singur la următorii din listă, iar culorile se schimbă.</p></div><div class="figs"><figure class=""><img src="ghid/culori.png" width="780" height="983" loading="eager" alt="Trei rânduri din listă: unul verde, unul roșu cu 2 peste și unul roșu cu 1 peste"></figure></div></div></section>
-<section id="sms"><h2>Cu 3 zile înainte: trimiți SMS</h2>
-<p>Fiecare trimite mesaj oamenilor pe care <span class="nb">i-a</span> înscris, de pe telefonul lui.</p><div class="row"><div><h3>Întâi verifică ora și locul</h3><ol><li>La campanie, apasă <b class="bt">Text SMS și ore</b>.</li><li>La „Ora de la care vin oamenii fiecărui programator”, verifică ora din dreptul numelui tău. Oamenii tăi primesc ora ta.</li><li>La „Cum arată” citește mesajul. Dacă locul sau data nu sunt corecte, se schimbă din <b class="bt">Modifică</b>, lângă numele campaniei.</li><li>Dacă ai schimbat ora, apasă <b class="bt">Salvează</b>. Dacă nu, apasă <b class="bt">Renunță</b>.</li></ol><p>Textul mesajului este același pentru toată echipa. Nu îl schimba fără să vorbești cu administratorul.</p></div><div class="figs"><figure class=""><img src="ghid/ore.png" width="664" height="360" loading="eager" alt="Orele programatorilor: Ana de la 09:00, Maria de la 11:00"></figure></div></div><div class="row"><div><h3>Apoi trimite mesajele, pe rând</h3><ol><li>Apasă <b class="bt">Înscriși de mine</b>. Butonul se face negru și rămân în listă doar oamenii tăi.</li><li>Apasă <b class="bt">SMS</b> în dreptul primei persoane. Se deschide aplicația Mesaje, cu numărul și textul gata scrise.</li><li>Dacă ai două SIM-uri, verifică de pe care linie pleacă mesajul.</li><li>Trimite mesajul din Mesaje. <strong>Aplicația nu trimite nimic singură.</strong></li></ol><p class="note">Dacă persoana are animale peste numărul de locuri, aplicația te întreabă dacă trimiți totuși. Nu trimite până nu vorbești cu administratorul.</p></div><div class="figs"><figure class=""><img src="ghid/inscrisi-de-mine.png" width="780" height="944" loading="eager" alt="Butonul Înscriși de mine apăsat și butoanele SMS din dreptul persoanelor"></figure></div></div><div class="row"><div><ol start="5" style="counter-reset:p 4"><li>Întoarce-te în aplicație și apasă <b class="bt">Da, l-am trimis</b>. Dacă te-ai răzgândit, apasă <b class="bt">Nu l-am trimis</b>.</li><li>În listă apare „SMS trimis” și butonul verde <b class="bt">Confirmă</b>. Treci la persoana următoare.</li></ol></div><div class="figs"><figure class=""><img src="ghid/sms-trimis.png" width="688" height="1036" loading="eager" alt="Întrebarea Ai trimis SMS-ul, cu textul mesajului și butonul Da, l-am trimis"></figure><figure class=""><img src="ghid/dupa-sms.png" width="780" height="313" loading="eager" alt="Rândul persoanei după trimitere, cu starea SMS trimis și butonul Confirmă"></figure></div></div><div class="row"><div><h3>Când apare „SMS nou”</h3><p>Dacă se schimbă data, locul sau ora după ce ai trimis mesajele, apare „detalii schimbate” și butonul <b class="bt">SMS nou</b>. Apasă-l și trimite din nou, la fel ca prima dată. Mesajul începe cu „NOU!”, ca omul să observe. Dacă schimbi numărul de telefon, butonul <b class="bt">SMS</b> apare din nou, chiar dacă persoana a confirmat deja.</p></div><div class="figs"><figure class=""><img src="ghid/sms-nou.png" width="780" height="765" loading="eager" alt="Două persoane cu detalii schimbate și butonul SMS nou"></figure></div></div></section>
-<section id="raspuns"><h2>Când răspunde omul</h2>
-<p>Răspunsul îți vine în Mesaje, nu în aplicație. Îl treci tu în listă.</p><div class="row"><div><ol><li>Apasă <b class="bt">Confirmă</b> în dreptul persoanei.</li><li>Verifică numărul de animale. Dacă vine cu mai multe sau mai puține, schimbă-l cu <b class="bt">+</b> și <b class="bt">−</b>.</li><li>Apasă <b class="bt">Vine, confirmă</b>.</li><li>Dacă nu mai poate veni, apasă <b class="bt">Nu mai vine</b> și confirmă. Locul se eliberează.</li></ol><p class="note">Persoana a confirmat, apoi te sună că nu mai vine? Apasă creionul <b class="bt cr"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" role="img" aria-label="creion"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></b>, alege la „Stare” varianta „A renunțat (eliberează locul)”, apoi <b class="bt">Salvează</b>. Nu apăsa <b class="bt">Șterge</b>: înscrierea dispare definitiv.</p><p>Ca să vezi cine nu a răspuns încă, deschide lista în care scrie „Toți” și alege „SMS trimis, așteaptă răspuns”.</p></div><div class="figs"><figure class=""><img src="ghid/confirma.png" width="688" height="924" loading="eager" alt="Fereastra Ce a răspuns, cu numărul de animale și butoanele Nu mai vine și Vine, confirmă"><figcaption>La înscriere erau 3 animale, acum vine cu 2.</figcaption></figure></div></div></section>
-<section id="print"><h2>Lista de print</h2>
-<ol><li>Deschide sara4life.ro/membri pe un calculator și alege campania.</li><li>Pentru lista întreagă, <b class="bt">Înscriși de mine</b> trebuie să fie alb, iar în lista de alături să scrie „Toți”. Altfel se printează doar o parte din oameni.</li><li>Apasă <b class="bt">Printează</b>.</li></ol><p>Lista iese în ordine alfabetică, pe foaie A4 pe lat. Cei care au renunțat nu apar.</p><p class="note">Pe foaie sunt nume și numere de telefon. Nu o lăsa la vedere și distruge-o după campanie.</p><figure class="wide"><img src="ghid/lista-print.png" width="1471" height="555" loading="eager" alt="Lista printată, în ordine alfabetică, cu persoane inventate"><figcaption><a href="ghid/lista-print.png">Vezi imaginea mare</a></figcaption></figure></section>
-<section id="reguli"><h2>Reguli simple</h2>
-<ul class="reg"><li><b>Parola e doar a ta.</b> Nu o da nimănui, nici colegilor. Fiecare are contul lui. O schimbi din aplicație, sus, la <b class="bt">Setări</b>.</li>
- <li><b>Lista rămâne în echipă.</b> Nu trimite altora lista sau poze cu ecranul. Oamenii <span class="nb">ne-au</span> dat numărul doar pentru campanie.</li>
- <li><b>Dacă pică internetul</b> și apare sus „Fără internet”, nu închide pagina. Cât timp lângă o persoană scrie „se salvează…”, datele ei nu au ajuns încă la colegi.</li>
- <li><b>Dacă aplicația nu se deschide deloc</b>, notează pe hârtie numele, telefonul, localitatea și animalele. Treci-le în aplicație imediat ce ai internet.</li>
- <li><b>Dacă ceva nu merge sau nu ești sigur</b>, întreabă administratorul.</li></ul></section>
+<section id="suna" class="pas" aria-labelledby="t1">
+<p class="cand">Cât vorbești cu el la telefon.</p><h2>Înscrii omul care sună</h2>
+<div class="row"><div><ol>
+<li>Alege campania, sus, și vezi câte locuri mai sunt. Se numără animalele, nu persoanele.</li>
+<li>Întreabă:<ul><li>Femela are peste 6 luni și nu alăptează?</li><li>Masculul are peste 1 an?</li><li>E de rasă comună?</li></ul></li>
+<li>Apasă <b class="bt">+ Adaugă înscriere</b> și scrie numele (întâi cel de familie), telefonul, localitatea și câte animale aduce.</li>
+<li>Citește-i numărul înapoi, apoi apasă <b class="bt">Salvează</b> <b>înainte să închizi</b>.</li>
+</ol></div>
+<figure><p class="asa">Așa arată în aplicație</p><img src="ghid/campanie.png" width="780" height="803" alt="Campaniile, locurile libere și butonul Adaugă înscriere"><figcaption>Campania aleasă are chenar negru. Aici mai sunt 5 locuri.</figcaption></figure></div>
+<p class="mai">Dacă ai nevoie</p>
+<details><summary>Vezi formularul completat</summary><div class="in"><img src="ghid/inscriere.png" width="688" height="1564" alt="Formularul Înscriere nouă completat cu o persoană inventată"></div></details>
+<details id="culori"><summary>Ce înseamnă verde și roșu</summary><div class="in"><p><b style="color:var(--ok)">Verde:</b> toate animalele au loc.</p><p><b style="color:var(--red)">Roșu:</b> unele animale sau toate nu mai au loc. „2 peste” înseamnă că 2 animale nu au loc.</p><p><b>Gri, cu numele tăiat:</b> persoana a renunțat și locul s-a eliberat.</p><img src="ghid/culori.png" width="780" height="983" alt="Trei rânduri din listă: unul verde, unul roșu cu 2 peste și unul roșu cu 1 peste"></div></details>
+<details><summary>Lista e plină</summary><div class="in"><p>Poți salva și așa, dar aplicația te avertizează. Spune-i omului că deocamdată nu are loc și întreabă administratorul.</p><p>Dacă cineva renunță, locul trece singur la următorul din listă.</p></div></details>
+<details><summary>Ai greșit ceva la o înscriere</summary><div class="in"><p>Apasă creionul <b class="bt cr"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" role="img" aria-label="creion"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></b> din dreptul persoanei, corectează și apasă <b class="bt">Salvează</b>.</p></div></details>
+</section>
+<section id="sms" class="pas" aria-labelledby="t2">
+<p class="cand">Cu 3 zile înainte de campanie. Fiecare scrie oamenilor pe care i-a înscris.</p><h2>Trimiți SMS</h2>
+<div class="row"><div><ol>
+<li>Apasă <b class="bt">Text SMS și ore</b> și verifică ora din dreptul numelui tău. Dacă o schimbi, apasă <b class="bt">Salvează</b>.</li>
+<li>Apasă <b class="bt">Înscriși de mine</b>. Rămân în listă doar oamenii tăi.</li>
+<li>Apasă <b class="bt">SMS</b> lângă prima persoană. Se deschide Mesaje, cu textul gata scris. <b>Trimite-l tu de acolo.</b></li>
+<li>Întoarce-te în aplicație și apasă <b class="bt">Da, l-am trimis</b>. Treci la persoana următoare.</li>
+</ol></div>
+<figure><p class="asa">Așa arată în aplicație</p><img src="ghid/inscrisi-de-mine.png" width="780" height="944" alt="Butonul Înscriși de mine apăsat și butoanele SMS din dreptul persoanelor"></figure></div>
+<p class="mai">Dacă ai nevoie</p>
+<details><summary>Vezi ce apare după ce trimiți</summary><div class="in"><img src="ghid/sms-trimis.png" width="688" height="1036" alt="Întrebarea Ai trimis SMS-ul, cu butonul Da, l-am trimis"><p>Apoi, în listă, scrie „SMS trimis”:</p><img src="ghid/dupa-sms.png" width="780" height="313" alt="Rândul persoanei, cu starea SMS trimis și butonul Confirmă"></div></details>
+<details><summary>Vezi unde schimbi ora</summary><div class="in"><img src="ghid/ore.png" width="664" height="360" alt="Orele programatorilor: Ana de la 09:00, Maria de la 11:00"><p>Data și locul se schimbă din <b class="bt">Modifică</b>, lângă numele campaniei. Textul mesajului e același pentru toată echipa: vorbește cu administratorul înainte să îl schimbi.</p></div></details>
+<details><summary>A apărut „SMS nou” sau „SMS netrimis”</summary><div class="in"><p><b class="bt">SMS nou</b>: s-a schimbat data, locul sau ora după ce ai trimis mesajul. Apasă-l și trimite din nou.</p><p>„SMS netrimis”: persoana e confirmată, dar nu are mesaj trimis, de exemplu pentru că i-ai schimbat numărul. Apasă <b class="bt">SMS</b>.</p><img src="ghid/sms-nou.png" width="780" height="765" alt="Două persoane cu detalii schimbate și butonul SMS nou"></div></details>
+<details><summary>Aplicația spune că persoana e peste țintă</summary><div class="in"><p>Nu are loc pentru toate animalele. Nu trimite până nu vorbești cu administratorul.</p></div></details>
+<details><summary>Ai două SIM-uri</summary><div class="in"><p>În Mesaje, verifică de pe ce număr pleacă SMS-ul.</p></div></details>
+</section>
+<section id="raspuns" class="pas" aria-labelledby="t3">
+<p class="cand">Când omul îți răspunde. Răspunsul vine în Mesaje, iar tu îl treci în listă.</p><h2>Confirmi cine vine</h2>
+<div class="row"><div><ol>
+<li>Apasă <b class="bt">Confirmă</b> lângă persoană.</li>
+<li>Verifică numărul de animale. Dacă e altul, schimbă-l cu <b class="bt">+</b> și <b class="bt">−</b>.</li>
+<li>Apasă <b class="bt">Vine, confirmă</b>. Dacă nu mai poate, apasă <b class="bt">Nu mai vine</b> și locul se eliberează.</li>
+</ol></div>
+<figure><p class="asa">Așa arată în aplicație</p><img src="ghid/confirma.png" width="688" height="924" alt="Fereastra Ce a răspuns, cu numărul de animale și butoanele Nu mai vine și Vine, confirmă"><figcaption>La înscriere erau 3 animale, acum vine cu 2.</figcaption></figure></div>
+<p class="mai">Dacă ai nevoie</p>
+<details><summary>A confirmat, dar apoi nu mai vine</summary><div class="in"><p>Apasă creionul <b class="bt cr"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" role="img" aria-label="creion"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></b>, alege la „Stare” varianta „A renunțat”, apoi <b class="bt">Salvează</b>.</p><p>Nu apăsa <b class="bt">Șterge</b>: înscrierea dispare definitiv.</p></div></details>
+<details><summary>Cine nu a răspuns încă</summary><div class="in"><p>Deschide lista în care scrie „Toți” și alege „SMS trimis, așteaptă răspuns”.</p></div></details>
+</section>
+<section id="print" class="pas" aria-labelledby="t4">
+<p class="cand">Înainte de campanie, de pe un calculator.</p><h2>Printezi lista</h2>
+<div class="row"><div><ol>
+<li>Deschide <b>sara4life.ro/membri</b> și alege campania.</li>
+<li>Verifică să vezi toată lista: <b class="bt">Înscriși de mine</b> e alb, iar alături scrie „Toți”.</li>
+<li>Apasă <b class="bt">Printează</b>.</li>
+</ol></div>
+<figure><p class="asa">Așa arată în aplicație</p><a href="ghid/lista-print.png"><img src="ghid/lista-print.png" width="1471" height="555" alt="Lista printată, în ordine alfabetică, cu persoane inventate"></a><figcaption>Lista iese în ordine alfabetică. Apasă pe imagine ca să o mărești.</figcaption></figure></div>
+<p class="mai">Dacă ai nevoie</p>
+<details><summary>Ce faci cu foaia după campanie</summary><div class="in"><p>Pe ea sunt nume și numere de telefon. Nu o lăsa la vedere și distruge-o după campanie.</p></div></details>
+<details><summary>Cineva lipsește de pe foaie</summary><div class="in"><p>Cei care au renunțat nu apar. Dacă lipsesc și alții, verifică din nou punctul 2.</p></div></details>
+</section>
+<section id="reguli" class="pas"><p class="cand">Când intri prima dată sau ceva nu merge.</p><h2>Ajutor</h2>
+<details id="intri"><summary>Intri prima dată? Începe aici</summary><div class="in"><ol>
+<li>Administratorul îți face contul, cu <span class="nb">e-mailul</span> tău.</li>
+<li>Deschide în Safari <b>sara4life.ro/membri</b>.</li>
+<li>Scrie <span class="nb">e-mailul</span> și apasă <b class="bt">Am uitat parola</b>. Primești un link de unde îți alegi parola. <span class="nb">Uită-te</span> și în Spam.</li>
+<li>Întoarce-te la pagină, scrie <span class="nb">e-mailul</span> și parola și apasă <b class="bt">Intră</b>.</li>
+</ol><p><b>Ca să o ai pe ecranul iPhone-ului:</b> în Safari apasă butonul de partajare (pătratul cu săgeată în sus; dacă nu îl vezi, apasă întâi pe cele trei puncte), apoi <b>Adaugă pe ecranul principal</b>. Când o deschizi de acolo, mai scrii o dată <span class="nb">e-mailul</span> și parola.</p></div></details>
+<details><summary>Parola și datele oamenilor</summary><div class="in"><p>Parola e doar a ta. O schimbi din aplicație, sus, la <b class="bt">Setări</b>.</p><p>Nu trimite nimănui din afara echipei lista sau poze cu ecranul.</p></div></details>
+<details><summary>Nu merge internetul</summary><div class="in"><p>Dacă scrie „Fără internet” sau „se salvează…”, nu închide pagina: datele nu au ajuns încă la colegi.</p><p>Dacă aplicația nu se deschide deloc, notează pe hârtie și treci datele imediat ce ai internet.</p></div></details>
+<p style="margin-top:16px">Nu ești sigur de ceva? Întreabă administratorul.</p></section>
 </main>
-<footer class="wrap">Asociația Sara 4 life · <a href="./">Deschide aplicația de înscrieri</a></footer>
+<nav class="jos" aria-label="Alt pas" hidden><div class="wrap"><button type="button" class="inapoi">Pasul dinainte</button><span></span><button type="button" class="inainte">Pasul următor</button></div></nav>
+<footer class="wrap">Asociația Sara 4 life. Persoanele și numerele din imagini sunt inventate.</footer>
+<script>
+/* Fără JavaScript, pașii apar toți, unul sub altul, iar butoanele de sus sunt linkuri obișnuite. */
+(() => {
+  const tabs = [...document.querySelectorAll('.pasi a')], pas = [...document.querySelectorAll('.pas')], bara = document.querySelector('.pasi'), jos = document.querySelector('.jos'), [inapoi, inainte] = jos.querySelectorAll('button');
+  let acum = 0; jos.hidden = false;
+  bara.firstElementChild.setAttribute('role', 'tablist');
+  tabs.forEach((t, i) => { t.id = 'tab' + (i + 1); t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', pas[i].id); pas[i].setAttribute('role', 'tabpanel'); pas[i].setAttribute('aria-labelledby', t.id); });
+  const arata = n => { acum = n; inapoi.disabled = n === 0; inainte.disabled = n === pas.length - 1; inainte.textContent = n === 3 ? 'Ajutor' : 'Pasul următor'; jos.querySelector('span').textContent = n < 4 ? `${n + 1} din 4` : 'Ajutor'; pas.forEach((p, i) => p.hidden = i !== n); tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; }); };
+  /* la alt pas, pagina se întoarce la începutul lui */
+  const mergi = n => { arata(n); history.replaceState(null, '', '#' + pas[n].id); const y = bara.previousElementSibling.offsetTop + bara.previousElementSibling.offsetHeight; if (scrollY > y) scrollTo(0, y); };
+  tabs.forEach((t, i) => {
+    t.onclick = e => { e.preventDefault(); mergi(i); };
+    t.onkeydown = e => { const k = { ArrowRight:(i + 1) % 5, ArrowLeft:(i + 4) % 5, Home:0, End:4, ' ':i }[e.key]; if (k === undefined) return; e.preventDefault(); mergi(k); tabs[k].focus({ preventScroll:true }); };
+  });
+  inapoi.onclick = () => mergi(acum - 1); inainte.onclick = () => mergi(acum + 1);
+  /* linkurile directe (de exemplu #culori) deschid pasul și explicația potrivită */
+  const dinLink = () => { const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), n = el ? pas.findIndex(p => p.contains(el)) : 0; arata(n < 0 ? 0 : n); if (el && el.tagName === 'DETAILS') el.open = true; if (el && !pas.includes(el)) el.scrollIntoView(); };
+  addEventListener('hashchange', dinLink); dinLink();
+  /* la print apar toate explicațiile */
+  let inchise = []; addEventListener('beforeprint', () => { inchise = [...document.querySelectorAll('details:not([open])')]; inchise.forEach(d => d.open = true); }); addEventListener('afterprint', () => inchise.forEach(d => d.open = false));
+})();
+</script>
 </body>
 </html>
