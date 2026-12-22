@@ -307,9 +307,38 @@ a{color:inherit}
 /* separate pages: only one view shows at a time */
 .view:not([data-view=acasa]){min-height:100svh}
 .view:not([data-view=acasa])>section:first-child{padding-top:92px}
-.view[data-view=adoptii]>section:first-child{padding-top:clamp(120px,17vh,170px)}
-.adopt__img{border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
-.adopt__img img{width:100%;height:100%;object-fit:cover}
+/* Adopții: poza ține cât textul din stânga, ca să nu rămână spații goale */
+.view[data-view=adoptii] .band{padding:clamp(56px,9vh,104px) 0}
+.view[data-view=adoptii]>#adoptii{padding-top:92px;padding-bottom:clamp(40px,7vh,72px)}
+.ad-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto 1fr;gap:clamp(24px,4vh,36px) clamp(28px,4vw,64px)}
+.adopt__img{grid-column:2;grid-row:1/span 2;position:relative;border-radius:28px;overflow:hidden;background:var(--sand)}
+.adopt__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.ad-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ad-cards .note{display:flex;flex-direction:column;align-items:flex-start;background:var(--sand);border-color:var(--sand)}
+.ad-cards .note p{margin-bottom:20px}
+.ad-cards .pill{margin-top:auto}
+.ad-check{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,5vh,48px)}
+.ad-check a{color:var(--red2);font-weight:700}
+.ad-found{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px clamp(28px,5vw,80px);align-items:center;margin-top:clamp(24px,4vh,36px);background:var(--ink);color:#fff;border-radius:28px;padding:clamp(26px,3.4vw,48px)}
+.ad-found__top h3{font-size:clamp(24px,2.3vw,36px);margin:0}
+.ad-found__top p{margin:14px 0 22px;color:rgba(255,255,255,.82)}
+.ad-found ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;counter-reset:g}
+.ad-found li{counter-increment:g;border-top:1px solid rgba(255,255,255,.22);padding-top:14px}
+.ad-found li::before{content:counter(g);display:block;font:800 22px/1 var(--display);color:#ff5a66;margin-bottom:10px}
+.ad-found li b{display:block;font:800 18px/1.25 var(--display);letter-spacing:-.02em;margin-bottom:4px}
+.ad-found li span{font-size:15px;color:rgba(255,255,255,.82)}
+@media(max-width:1100px){.ad-check{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+  .ad-grid,.ad-found{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .adopt__img{grid-column:1;grid-row:auto;aspect-ratio:4/3}
+}
+@media(max-width:560px){
+  .ad-check,.ad-found ol{grid-template-columns:minmax(0,1fr)}
+  .ad-cards{gap:12px}.ad-check{gap:12px}
+  .ad-found ol{gap:18px}
+  .ad-found li{display:grid;grid-template-columns:30px minmax(0,1fr)}
+  .ad-found li::before{grid-row:1/3;margin:0}
+}
 .notes.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,5vh,48px)}
 @media(max-width:860px){.notes.three{grid-template-columns:minmax(0,1fr)}}
 
@@ -902,20 +931,42 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
 
 <div class="view" data-view="adoptii" hidden>
 <section class="band" id="adoptii" aria-labelledby="adopt-title">
-  <div class="wrap">
-    <div class="two">
-      <div>
-        <p class="label eyebrow" data-reveal>Foster și adopții</p>
-        <h2 class="display" id="adopt-title" data-reveal style="--i:1">Fiecare animal salvat își caută <span class="r">o casă</span></h2>
-        <p class="lead" data-reveal style="--i:2">Nu avem adăpost. Din când în când luăm în grijă temporară câte un animal găsit rănit sau abandonat. Îl ținem la căldură până se reface și îi căutăm o familie.</p>
-        <div class="hero__cta" data-reveal style="--i:3"><a class="pill red" href="https://www.facebook.com/profile.php?id=61585520395277">Vezi anunțurile pe Facebook</a></div>
-      </div>
-      <div class="adopt__img" data-reveal style="--i:2"><img src="poze/foster.webp" loading="lazy" decoding="async" alt="Un cățel și un pisoi dorm pe o pătură (imagine ilustrativă)" width="1200" height="900"></div>
+  <div class="wrap ad-grid">
+    <div class="ad-intro">
+      <p class="label eyebrow" data-reveal>Foster și adopții</p>
+      <h2 class="display" id="adopt-title" data-reveal style="--i:1">Fiecare animal salvat își caută <span class="r">o casă</span></h2>
+      <p class="lead" data-reveal style="--i:2">Nu avem adăpost. Din când în când luăm în grijă temporară câte un animal găsit rănit sau abandonat. Îl ținem la căldură până se reface și îi căutăm o familie.</p>
     </div>
-    <div class="notes three">
-      <div class="note" data-reveal><h3>Vrei să adopți?</h3><p>Animalele care își caută o casă le anunțăm pe pagina noastră de Facebook. Scrie-ne acolo dacă vrei să afli mai multe despre unul dintre ele.</p></div>
-      <div class="note" data-reveal style="--i:1"><h3>Poți oferi un foster?</h3><p>Un loc cald pentru o perioadă, până își găsește familia, poate salva un animal. Fiecare loc de foster înseamnă încă un animal pe care îl putem ajuta.</p></div>
-      <div class="note dark" data-reveal style="--i:2"><h3>Ai găsit un animal care are nevoie de ajutor?</h3><p>Scrie-ne pe pagina de Facebook și vedem împreună ce se poate face.</p></div>
+    <div class="adopt__img" data-reveal style="--i:2"><img src="poze/foster.webp" loading="lazy" decoding="async" alt="Un cățel și un pisoi dorm pe o pătură (imagine ilustrativă)" width="1200" height="900"></div>
+    <div class="ad-cards">
+      <div class="note" data-reveal><h3>Vrei să adopți?</h3><p>Animalele care își caută o casă le anunțăm pe pagina noastră de Facebook. Scrie-ne acolo dacă vrei să afli mai multe despre unul dintre ele.</p><a class="pill red" href="https://www.facebook.com/profile.php?id=61585520395277">Vezi anunțurile</a></div>
+      <div class="note" data-reveal style="--i:1"><h3>Poți oferi un foster?</h3><p>Un loc cald pentru o perioadă, până își găsește familia, poate salva un animal. Fiecare loc de foster înseamnă încă un animal pe care îl putem ajuta.</p><a class="pill line" href="https://www.facebook.com/profile.php?id=61585520395277">Scrie-ne pe Facebook</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" aria-labelledby="inainte-title">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>Înainte să adopți</p>
+    <h2 class="display" id="inainte-title" data-reveal style="--i:1">Un animal rămâne al tău <span class="r">toată viața lui</span></h2>
+    <div class="ad-check">
+      <div class="note" data-reveal><h3>Toți ai casei sunt de acord</h3><p>Vorbiți împreună despre cine îl hrănește, cine îl plimbă și cine are grijă de el când sunteți plecați.</p></div>
+      <div class="note" data-reveal style="--i:1"><h3>Ai loc și timp pentru el</h3><p>Are nevoie de adăpost uscat și cald iarna, de apă proaspătă și de atenție în fiecare zi, nu de un lanț scurt.</p></div>
+      <div class="note" data-reveal style="--i:2"><h3>Te-ai gândit la costuri</h3><p>Hrană, vaccinuri, deparazitare, microcip la câini și un drum la veterinar atunci când se îmbolnăvește.</p></div>
+      <div class="note" data-reveal style="--i:3"><h3>Îl sterilizezi</h3><p>Așa nu mai apar pui fără stăpân. Poți veni cu el la o campanie. <a href="#campanii">Vezi cum ajungi</a></p></div>
+    </div>
+    <div class="ad-found">
+      <div class="ad-found__top" data-reveal>
+        <h3 class="display">Ai găsit un animal care are nevoie de ajutor?</h3>
+        <p>Scrie-ne pe pagina de Facebook și vedem împreună ce se poate face.</p>
+        <a class="pill white" href="https://www.facebook.com/profile.php?id=61585520395277">Scrie-ne pe Facebook</a>
+      </div>
+      <ol>
+        <li data-reveal style="--i:1"><b>Apropie-te cu grijă</b><span>Un animal speriat sau rănit poate mușca. Vorbește-i încet și nu îl fugări.</span></li>
+        <li data-reveal style="--i:2"><b>Pune-l la adăpost</b><span>Un loc liniștit și ferit de frig, cu apă. Nu îi da medicamente pentru oameni.</span></li>
+        <li data-reveal style="--i:3"><b>Dacă e rănit, mergi la veterinar</b><span>Sună înainte la cel mai apropiat cabinet, ca să știe că vii. Tot acolo se poate verifica dacă are microcip.</span></li>
+        <li data-reveal style="--i:4"><b>Caută-i stăpânul</b><span>Întreabă vecinii și pune un anunț cu poza lui și locul unde l-ai găsit. Poate că doar s-a pierdut.</span></li>
+      </ol>
     </div>
   </div>
 </section>
