@@ -395,16 +395,11 @@ a{color:inherit}
   .campwrap:not(.nocamp) .steps li::before{grid-row:1/3;margin:3px 0 0}
   .campwrap:not(.nocamp) .steps b{margin-bottom:4px}
 }
-/* laptop: campania de pe Acasă, bandă roșie pe toată lățimea, cu noutățile dedesubt pe trei coloane */
+/* laptop: campania de pe Acasă, cu afișul în stânga și textul lângă el */
 @media(min-width:1001px){
-  .news__grid:has(.news__lead[href="#campanii"]){grid-template-columns:minmax(0,1fr);gap:36px}
-  .news__lead[href="#campanii"]{align-items:center;gap:clamp(32px,5vw,72px);background:var(--red);color:#fff;border-radius:32px;padding:32px clamp(36px,5vw,72px)}
-  .news__lead[href="#campanii"] :is(h2,.news__deck,.news__kick){color:#fff}
-  .news__lead[href="#campanii"] h2{font-size:clamp(40px,4.4vw,64px)}
-  .news__lead[href="#campanii"] :is(.news__kick b,.pill){background:#fff;color:var(--red2)}
-  .news__lead[href="#campanii"] .news__img{width:clamp(220px,19vw,270px);border-radius:16px}
-  .news__grid:has(.news__lead[href="#campanii"]) .news__more ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
-  .news__grid:has(.news__lead[href="#campanii"]) .news__all{border-top:0}
+  .news__lead[href="#campanii"]{align-items:center;gap:clamp(28px,3vw,44px)}
+  .news__lead[href="#campanii"] .news__img{order:-1;width:clamp(230px,20vw,290px);border-radius:20px}
+  .news__grid:has(.news__lead[href="#campanii"]){align-items:center}
 }
 .teaser__img{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:12px;flex:none}
 .teaser.is-camp .label{color:#fff;background:var(--red);padding:3px 8px;border-radius:6px;display:inline-block}
