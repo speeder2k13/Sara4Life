@@ -715,10 +715,10 @@ async function openAfis(c) {
   if (editA?.c !== c.id || !$('daf').open) return;
   /* fiecare campanie pornește cu altă poză și altă culoare */
   if (!A.POZE.some(p => p.id === editA.poza)) editA.poza = A.POZE[camps.indexOf(campA()) % A.POZE.length].id;
-  editA.culoare ||= A.POZE.find(p => p.id === editA.poza).culoare;
+  if (!A.CULORI.some(k => k.id === editA.culoare)) editA.culoare = A.POZE.find(p => p.id === editA.poza).culoare;
   $('fpl').innerHTML = [...new Set(['Primăria Municipiului Slatina', ...Object.values(tine('s4l-steme')).map(s => s.nume)])].map(n => `<option value="${esc(n)}">`).join('');
   $('fpz').innerHTML = A.POZE.map(p => `<button type="button" data-poza="${p.id}" aria-label="${p.nume}"><img src="afis/${p.id}-mic.webp" alt=""></button>`).join('');
-  $('fcu').innerHTML = A.CULORI.map(k => `<button type="button" data-cul="${k.id}" title="${k.id}" aria-label="${k.id}" style="background:${k.fond}"></button>`).join('');
+  $('fcu').innerHTML = A.CULORI.map(k => `<button type="button" data-cul="${k.id}" title="${k.nume}" aria-label="${k.nume}" style="background:linear-gradient(160deg,${k.sus},${k.jos})"></button>`).join('');
   afis();
 }
 /* stema: cea adăugată pe acest telefon, altfel cea știută de aplicație */

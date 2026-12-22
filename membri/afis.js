@@ -1,21 +1,11 @@
 /* Afișul campaniei, desenat direct în pagină (canvas), ca să iasă la fel pe orice telefon și calculator.
    Șablonul e cel ales de Ionuț: /mnt/project-files/afise-modele/sursa/ (modelul „sablon”). Aici sunt aceleași măsuri, pe 1080 × 1528. */
+import { POZE, CULORI } from './afis/modele.js?v=1';
+export { POZE, CULORI };
+
 const L = 1080, H = 1528, NEGRU = '#1a1a1a';
 const url = f => new URL(`./afis/${f}`, import.meta.url).href;
 
-/* contur: de unde încep animalele, din 20 în 20 de puncte (făcut de contur.py); pata albă le ocolește capetele */
-export const POZE = [
-  { id:'catei-pisoi', nume:'Doi căței și un pisoi', culoare:'turcoaz', contur:[1498,1167,1141,1122,1101,1069,1051,1044,1043,1037,1031,1027,1021,1019,1008,1004,1002,1007,1020,1042,1051,1065,1102,1113,1128,1138,1129,1124,1119,1117,1088,1053,1047,1054,1103,1082,1073,1066,1058,1040,1028,1028,1028,1034,1036,1044,1049,1055,1062,1069,1083,1096,1134,1158,1188] },
-  { id:'caine-batran-pisica-neagra', nume:'Un câine bătrân și o pisică neagră', culoare:'galben', contur:[1511,1464,1447,1194,1162,1128,1106,1085,1054,1028,1014,1007,998,995,987,981,978,971,967,961,952,947,943,944,951,961,968,976,981,986,994,1012,1069,1084,1105,1126,1127,1124,1121,1115,1109,1075,1042,1021,1014,1016,1049,1174,1197,1231,1405,1443,1481,1515,1528] },
-  { id:'caini-pisica-tigrata', nume:'Doi câini și o pisică tigrată', culoare:'albastru deschis', contur:[1164,1139,1115,1103,1090,1070,1060,1058,1052,1044,1039,1031,1025,1014,1008,1007,1011,1022,1028,1028,1031,1052,1104,1107,1119,1136,1145,1140,1135,1129,1089,1069,1069,1095,1169,1106,1093,1082,1075,1064,1049,1042,1040,1042,1043,1046,1054,1057,1065,1072,1085,1112,1138,1159,1190] },
-  { id:'trei-pisici-aproape', nume:'Trei pisici, de aproape', culoare:'vișiniu', contur:[1428,1019,1017,1019,1028,1042,1056,1066,1061,1056,1049,1041,1021,979,952,946,949,1006,998,997,1001,1013,1031,1047,1050,1044,1038,1035,1021,978,950,944,946,985,1071,1107,1005,966,965,969,990,1024,1052,1057,1059,1064,1067,1069,1057,1040,1023,1011,1008,1009,1035] },
-  { id:'trei-pisici', nume:'Trei pisici', culoare:'mov', contur:[1499,1448,1416,1394,1069,1064,1066,1075,1090,1105,1103,1103,1096,1086,1054,1010,1005,1007,1036,1106,1049,1039,1040,1051,1070,1088,1094,1092,1089,1084,1074,1033,1006,1004,1010,1064,1143,1141,1116,1026,986,984,991,1023,1064,1074,1081,1087,1086,1073,1060,1052,1050,1054,1502] }
-];
-/* text: negru pe culorile deschise, alb pe cele închise */
-export const CULORI = [
-  { id:'turcoaz', fond:'#0e8580', text:'#fff' }, { id:'galben', fond:'#f9b81f', text:NEGRU }, { id:'albastru deschis', fond:'#86cdf0', text:NEGRU }, { id:'vișiniu', fond:'#9c2350', text:'#fff' },
-  { id:'mov', fond:'#6a3fa6', text:'#fff' }, { id:'portocaliu', fond:'#f08a00', text:NEGRU }, { id:'albastru', fond:'#2f3fe0', text:'#fff' }, { id:'verde', fond:'#2f6b3a', text:'#fff' }
-];
 /* stemele știute de aplicație, pentru toată echipa; cheia e numele localității, ca în cheie() */
 const STEME = { slatina:url('stema-slatina.webp') };
 /* „Primăria Municipiului Slatina”, „primaria slatina” și „Slatina” sunt aceeași primărie */
@@ -70,18 +60,36 @@ function inCutie(c, i, x, y, w, h) { const a = i.naturalWidth || 1, b = i.natura
 /* ---- petele albe ---- */
 const lin = P => P.slice(0, -1).map((p, i) => { const a = P[i - 1] || p, b = P[i + 1], n = P[i + 2] || b, k = .17, f = v => v.toFixed(1);
   return `C${f(p[0] + (b[0] - a[0]) * k)} ${f(p[1] + (b[1] - a[1]) * k)} ${f(b[0] - (n[0] - p[0]) * k)} ${f(b[1] - (n[1] - p[1]) * k)} ${f(b[0])} ${f(b[1])}`; }).join('');
-const PATA_SUS = 'M508 0C606 2 660 34 680 104 692 146 686 190 700 230 726 312 806 366 898 365 974 364 1016 324 1080 308V0Z';
-function pataJos(C) {
+const PATA_SUS = 'M508 0C598 2 648 32 666 98 678 144 670 184 684 224 710 302 790 350 876 348 952 346 1008 308 1080 292V0Z';
+function pataJos(C, sus = 0) {
   const aer = x => { let m = 1e9; for (let q = x - 70; q <= x + 70; q += 20) m = Math.min(m, C[Math.max(0, Math.min(54, Math.round(q / 20)))]); return m; };
   const neted = x => { let s = 0, g = 0; for (let q = -120; q <= 120; q += 20) { const w = Math.exp(-q * q / 6500); s += w * aer(x + q); g += w; } return s / g; };
-  const jos = x => Math.max(912, Math.min(1000, neted(x) - 26));
-  const P = [[-40, 528], [60, 500], [200, 498], [340, 488], [470, 490], [575, 538], [640, 632], [654, 742], [634, 840]];
-  const colt = Math.min(jos(540) - 14, jos(430) - 22, 945);
-  for (const x of [540, 430, 320, 210, 100, 0, -40]) P.push([x, x === 540 ? colt : jos(Math.max(0, x))]);
+  const jos = x => Math.max(950, Math.min(1010, neted(x) - 26)), colt = Math.min(jos(530) - 10, jos(420) - 12, 956);
+  const P = [[-40, 556 - sus], [60, 534 - sus], [200, 528 - sus * 1.3], [340, 522 - sus], [474, 525 - sus * .4], [580, 560], [642, 640], [656, 752], [640, 864]];
+  for (const x of [556, 430, 310, 200, 100, 0, -40]) P.push([x, x === 556 ? colt : jos(Math.max(0, x))]);
   return `M${P[0].join(' ')}${lin(P)}Z`;
 }
 
-const REGULI = ['Nu hrăniți animalul cu 12 ore înainte de sterilizare', 'Aduceți-l în siguranță: cutie, cușcă, lesă sau ham', 'Femele peste 6 luni, care nu alăptează', 'Masculi de cel puțin 12 luni', 'Rasă comună: sterilizarea e obligatorie prin Legea 258/2013'];
+/* umbră moale din contururi transparente, fără filtre, ca să iasă la fel pe orice telefon */
+function umbra(c, p, dy = 12, k = 1) { c.save(); c.translate(0, dy); c.strokeStyle = 'rgba(0,0,0,.026)'; c.lineJoin = 'round'; for (const w of [4, 9, 14, 20, 26, 33, 40, 48]) { c.lineWidth = w * k; c.stroke(p); } c.restore(); }
+function labuta(c, x, y, s, r) {
+  c.save(); c.translate(x, y); c.rotate(r * Math.PI / 180); c.scale(s, s); c.fill(new Path2D('M0-4C10-4 22 10 22 20 22 30 12 30 0 27-12 30-22 30-22 20-22 10-10-4 0-4Z'));
+  for (const [a, b, rx, ry, g] of [[-25, -4, 7.5, 10.5, -28], [-10, -20, 8, 11.5, -9], [10, -20, 8, 11.5, 9], [25, -4, 7.5, 10.5, 28]]) { c.beginPath(); c.ellipse(a, b, rx, ry, g * Math.PI / 180, 0, 7); c.fill(); }
+  c.restore();
+}
+/* simboluri de 24 × 24: [contur, grosimea liniei]; fără grosime, conturul e umplut */
+const SIMBOL = {
+  loc:[['M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z']],
+  data:[['M7 2v3M17 2v3', 2.4], ['M5.5 4h13A2.5 2.5 0 0 1 21 6.5V9H3V6.5A2.5 2.5 0 0 1 5.5 4ZM3 10.8h18v7.7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5Z']],
+  tel:[['M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z']],
+  hrana:[['M2.5 13h19l-1.7 5.6a2.2 2.2 0 0 1-2.1 1.5H6.3a2.2 2.2 0 0 1-2.1-1.5Z'], ['M8.5 3.5l7 7M15.5 3.5l-7 7', 2.5]],
+  cusca:[['M9 6V4.5A1.5 1.5 0 0 1 10.500 3h3A1.5 1.5 0 0 1 15 4.5V6', 2, 'butt'], ['M5.5 7h13A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-8A2.5 2.5 0 0 1 5.5 7Z', 2.2], ['M8 10.5v6M12 10.5v6M16 10.5v6', 2]],
+  f:[['M12 3a5.5 5.5 0 1 0 0 11 5.5 5.5 0 1 0 0-11Z', 2.4], ['M12 14v8M8.5 18.5h7', 2.4]],
+  m:[['M10 8.2a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 1 0 0-11.6Z', 2.4], ['M14.2 9.8 20.5 3.5M15 3.5h5.5V9', 2.4]],
+  laba:[['M12 11c3 0 6 3.6 6 6.3 0 2.7-3 2.7-6 2.1-3 .6-6 .6-6-2.1C6 14.6 9 11 12 11Z'], ['M5 8.3a2 2.7 0 1 0 0 5.4 2 2.7 0 1 0 0-5.4ZM9.3 3.4a2.1 3 0 1 0 0 6 2.1 3 0 1 0 0-6ZM14.7 3.4a2.1 3 0 1 0 0 6 2.1 3 0 1 0 0-6ZM19 8.3a2 2.7 0 1 0 0 5.4 2 2.7 0 1 0 0-5.4Z']]
+};
+function simbol(c, n, x, y, m) { c.save(); c.translate(x, y); c.scale(m / 24, m / 24); c.lineJoin = 'round'; for (const [d, w, cap] of SIMBOL[n]) { const p = new Path2D(d); if (w) { c.lineWidth = w; c.lineCap = cap || 'round'; c.strokeStyle = c.fillStyle; c.stroke(p); } else c.fill(p); } c.restore(); }
+const CONDITII = [['hrana', 'Nemâncat de 12 ore'], ['cusca', 'Adus în cușcă, cutie, lesă sau ham'], ['f', 'Femele peste 6 luni, care nu alăptează'], ['m', 'Masculi de cel puțin 12 luni'], ['laba', 'Rasă comună']];
 
 /* d: { loc, data, orar, tel:[{ nr, nume }], primarie, stema (adresa imaginii sau gol), poza, culoare } */
 /* cv: pânza pe care se desenează; previzualizarea folosește mereu aceeași pânză, fiindcă iPhone-ul are memorie puțină pentru ele */
@@ -90,47 +98,51 @@ export async function deseneaza(d, scara = 2, cv = document.createElement('canva
   const [, logo, smeura, sara, poza, st] = await Promise.all([incarcaFonturi(), imagine(url('logo.webp')), imagine(url('smeura.webp')), imagine(url('sara.webp')), imagine(url(P.id + '.webp')), stema ? imagine(stema) : null]);
   cv.width = L * scara; cv.height = H * scara;
   const c = cv.getContext('2d', { alpha:false }); c.scale(scara, scara); c.imageSmoothingQuality = 'high';
-  c.fillStyle = K.fond; c.fillRect(0, 0, L, H);
-  c.fillStyle = '#fff'; c.fill(new Path2D(PATA_SUS)); c.fill(new Path2D(pataJos(P.contur)));
-  c.drawImage(logo, 738, 4, 316, 316);
+  c.save(); c.scale(L, H); const g = c.createLinearGradient(0, 0, .55, 1); g.addColorStop(0, K.sus); g.addColorStop(1, K.jos); c.fillStyle = g; c.fillRect(0, 0, 1, 1); c.restore();
+  c.save(); c.globalAlpha = .1; c.fillStyle = K.text; [[730, 978, .62, 48], [792, 950, .62, 62], [858, 972, .62, 52], [536, 214, .7, -16], [588, 286, .7, -32]].forEach(l => labuta(c, ...l)); c.restore();
+  for (const p of [new Path2D(PATA_SUS), new Path2D(pataJos(P.contur, P.dreapta ? 24 : 0))]) { umbra(c, p); c.fillStyle = '#fff'; c.fill(p); }
+  c.drawImage(logo, 730, 16, 290, 290);
 
   /* stânga sus: primăria, stema lângă Smeura, textul dedesubt; fără stemă, Smeura rămâne singură, pe mijloc */
-  c.fillStyle = K.text; let y = 34;
-  if (d.primarie) { const f = incape(c, d.primarie, 34, 432, 76, 1.1); y = scrie(c, f.r, 252, y, f.z, 1.1, { al:'center' }) + 12; }
-  const s = !d.primarie ? 196 : st ? 132 : 156, xs = st ? 252 + 10 : 252 - s / 2;
-  if (st) { c.fillStyle = '#fff'; dreptunghi(c, 252 - 10 - s, y, s, s, 16); c.fill(); inCutie(c, st, 252 - 10 - s + 6, y + 6, s - 12, s - 12); }
+  const M = 260, s = !d.primarie ? 180 : st ? 124 : 146, pri = d.primarie ? incape(c, d.primarie, 30, 400, 72, 1.1) : null;
+  let y = 30 + (276 - (pri ? pri.h + 12 : 0) - s - 12 - 33) / 2; c.fillStyle = K.text;
+  if (pri) y = scrie(c, pri.r, M, y, pri.z, 1.1, { al:'center' }) + 12;
+  const xs = st ? M + 10 : M - s / 2;
+  if (st) { c.fillStyle = '#fff'; dreptunghi(c, M - 10 - s, y, s, s, 16); c.fill(); inCutie(c, st, M - 10 - s + 6, y + 6, s - 12, s - 12); }
   c.fillStyle = '#fff'; cerc(c, xs + s / 2, y + s / 2, s / 2); c.fill(); c.drawImage(smeura, xs, y, s, s);
-  c.fillStyle = K.text; scrie(c, ['Smeura – Sterilizări gratuite'], 252, y + s + 12, 31, 1.14, { al:'center' });
+  c.fillStyle = K.text; scrie(c, ['Smeura – Sterilizări gratuite'], M, y + s + 12, 29, 1.14, { al:'center' });
 
   /* titlul, literă cu literă: spațierea strânsă din canvas nu merge pe toate iPhone-urile */
-  const T = 'STERILIZĂRI GRATUITE'; font(c, 800, 102, 'AfisS'); c.textAlign = 'left';
-  { const m = c.measureText('A'), a = m.fontBoundingBoxAscent, b = m.fontBoundingBoxDescent; [...T].forEach((l, i) => c.fillText(l, 56 + lat(c, T.slice(0, i + 1)) - lat(c, l) - 4.5 * i, 388 + (102 - a - b) / 2 + a)); }
+  const T = 'STERILIZĂRI GRATUITE'; font(c, 800, 97.56, 'AfisS'); c.textAlign = 'left';
+  { const m = c.measureText('A'), a = m.fontBoundingBoxAscent, b = m.fontBoundingBoxDescent; [...T].forEach((l, i) => c.fillText(l, 60 + lat(c, T.slice(0, i + 1)) - lat(c, l) - 2 * i, 362 + (97.56 - a - b) / 2 + a)); }
+  scrie(c, ['Câini și pisici, cu sau fără stăpân'], P.dreapta ? 1020 : 60, 462, 40, 1, { al:P.dreapta ? 'right' : 'left' });
 
-  /* datele campaniei, pe pata albă */
-  c.fillStyle = NEGRU; const minim = d.orar ? 64 : 72, X = 184;
-  y = scrie(c, ['Câini și pisici, cu sau fără stăpân'], 56, d.orar ? 528 : 560, 33, 1) + 12;
-  const rand = (et, h, fa) => { const r = Math.max(minim, h); scrie(c, [et], 56, y + (r - 32) / 2, 32, 1); fa(y + (r - h) / 2); y += r; };
-  const loc = incape(c, d.loc, 96, 420, 100, .95); rand('Unde', loc.h, t => scrie(c, loc.r, X, t, loc.z, .95));
-  const cand = incape(c, d.data, 96, 420); rand('Când', cand.h, t => scrie(c, cand.r, X, t, cand.z, 1));
-  if (d.orar) { const f = incape(c, 'Programări: ' + d.orar, 32, 540); y = scrie(c, f.r, 56, y + 4, f.z, 1) + 5; }
-  const tel = d.tel, n = tel.length;
+  /* locul, ziua și telefoanele, pe pata albă, între y = 560 și y = 912 */
+  const X = 132, W = 458, loc = incape(c, d.loc, 84, W, 104, .95), cand = incape(c, d.data, 56, W), orar = d.orar ? incape(c, 'Programări ' + d.orar, 27, W) : null, tel = d.tel, n = tel.length;
+  let telH = 0, scrieTel = () => {};
   if (n === 1) {
-    const a = incape(c, tel[0].nr, 90, 400), b = tel[0].nume ? incape(c, tel[0].nume, 38, 400, 60, 1.02, true) : null;
-    rand('Telefon', a.h + (b ? b.h + 4 : 0), t => { t = scrie(c, a.r, X, t, a.z, 1); if (b) scrie(c, b.r, X, t + 4, b.z, 1.02); });
+    const a = incape(c, tel[0].nr, 72, W), b = tel[0].nume ? incape(c, tel[0].nume, 30, W, 60, 1.02, true) : null; telH = a.h + (b ? b.h + 4 : 0);
+    scrieTel = t => { t = scrie(c, a.r, X, t, a.z, 1); if (b) scrie(c, b.r, X, t + 4, b.z, 1.02); };
   } else if (n) {
-    const m = n > 2 ? 44 : 59, zn = Math.min(...tel.map(t => incape(c, t.nr, m, 248).z)), nume = tel.map(t => t.nume ? incape(c, t.nume, Math.round(m * .68), 138, m * 1.02, .96, true) : null), zm = Math.min(...nume.filter(Boolean).map(f => f.z));
-    const linii = tel.map((t, i) => { font(c, 800, zm); const r = nume[i] ? randuri(c, t.nume, 138, true, true) : []; font(c, 800, zn); return { nr:t.nr, w:lat(c, t.nr), r, h:Math.max(zn, r.length * zm * .96) }; });
-    rand('Telefon', linii.reduce((s, l) => s + l.h, 0), t => linii.forEach(l => { scrie(c, [l.nr], X, t + (l.h - zn) / 2, zn, 1); scrie(c, l.r, X + l.w + 14, t + (l.h - l.r.length * zm * .96) / 2, zm, .96); t += l.h; }));
+    const m = n > 2 ? 44 : 59, wn = 160, zn = Math.min(...tel.map(t => incape(c, t.nr, m, 284).z)), zm = Math.min(...tel.filter(t => t.nume).map(t => incape(c, t.nume, Math.round(m * .62), wn, m * 1.02, .96, true).z));
+    const linii = tel.map(t => { font(c, 800, zm); const r = t.nume ? randuri(c, t.nume, wn, true, true) : [], hn = r.length ? r.length * zm * .96 : 0; font(c, 800, zn); return { nr:t.nr, w:lat(c, t.nr), r, hn, h:Math.max(zn, hn) }; });
+    telH = linii.reduce((s, l) => s + l.h, 0);
+    scrieTel = t => linii.forEach(l => { scrie(c, [l.nr], X, t + (l.h - zn) / 2, zn, 1); if (l.r.length) scrie(c, l.r, X + l.w + 14, t + (l.h - l.hn) / 2, zm, .96); t += l.h; });
   }
+  const orH = orar ? orar.h + 8 : 0, R = [['loc', loc.h, t => scrie(c, loc.r, X, t, loc.z, .95)], ['data', cand.h, t => { c.fillStyle = K.accent; scrie(c, cand.r, X, t, cand.z, 1); c.fillStyle = NEGRU; }], ['tel', orH + telH, t => { if (orar) scrie(c, orar.r, X, t, orar.z, 1); scrieTel(t + orH); }]];
+  const liber = (352 - R.reduce((s, r) => s + Math.max(54, r[1]), 0)) / 2; y = 560;
+  for (const [semn, h, fa] of R) { const r = Math.max(54, h); c.fillStyle = K.accent; cerc(c, 87, y + r / 2, 27); c.fill(); c.fillStyle = '#fff'; simbol(c, semn, 71, y + r / 2 - 16, 32); c.fillStyle = NEGRU; fa(y + (r - h) / 2); y += r + liber; }
 
-  /* regulile, în dreapta */
-  c.fillStyle = K.text; y = 494;
-  for (const r of REGULI) { y += 9; cerc(c, 674, y + 18, 6); c.fill(); font(c, 600, 29); y = scrie(c, randuri(c, r, 358), 694, y, 29, 1.14, { g:600 }); }
+  /* condițiile, în dreapta, la același nivel */
+  c.fillStyle = K.text; font(c, 600, 30);
+  const co = CONDITII.map(([semn, t]) => { const r = randuri(c, t, 270); return { semn, r, h:Math.max(40, r.length * 34.2) }; }), gol = (352 - co.reduce((s, k) => s + k.h, 0)) / 4; y = 560;
+  for (const k of co) { simbol(c, k.semn, 692, y + (k.h - 40) / 2, 40); scrie(c, k.r, 750, y + (k.h - k.r.length * 34.2) / 2, 30, 1.14, { g:600 }); y += k.h + gol; }
 
   /* animalele, apoi Sara */
   const k = Math.min(L / poza.naturalWidth, 630 / poza.naturalHeight), pw = poza.naturalWidth * k, ph = poza.naturalHeight * k; c.drawImage(poza, (L - pw) / 2, H - ph, pw, ph);
-  c.fillStyle = '#fff'; cerc(c, 956, 1411, 70); c.fill(); c.save(); cerc(c, 956, 1411, 64); c.clip(); c.drawImage(sara, 892, 1347, 128, 128); c.restore();
-  c.fillStyle = '#fff'; dreptunghi(c, 848, 1469, 216, 41, 20); c.fill(); c.fillStyle = NEGRU; scrie(c, ['În memoria Sarei'], 956, 1477, 24, 1, { al:'center' });
+  umbra(c, new Path2D('M932 1339a64 64 0 1 0 .1 0ZM845 1455h174a20 20 0 0 1 0 41h-174a20 20 0 0 1 0-41Z'), 5, .45);
+  c.fillStyle = '#fff'; cerc(c, 932, 1403, 64); c.fill(); c.save(); cerc(c, 932, 1403, 58); c.clip(); c.drawImage(sara, 874, 1345, 116, 116); c.restore();
+  c.fillStyle = '#fff'; dreptunghi(c, 824, 1455, 216, 41, 20); c.fill(); c.fillStyle = NEGRU; scrie(c, ['În memoria Sarei'], 932, 1463, 24, 1, { al:'center' });
   return cv;
 }
 
