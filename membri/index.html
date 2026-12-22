@@ -327,7 +327,7 @@ const app = initializeApp({ apiKey:"AIzaSyAwPVcr8HOwReXEUCo9X9QPAJwOdj5h-Oo", au
 const auth = initializeAuth(app, { persistence:[indexedDBLocalPersistence, browserLocalPersistence] }), db = getFirestore(app);
 
 /* Numărul versiunii. NU se schimbă de mână: îl crește singur .github/workflows/versiune.yml după fiecare Merge care atinge aplicația. */
-const VERSIUNE = '1.5';
+const VERSIUNE = '1.6';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
