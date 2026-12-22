@@ -242,6 +242,24 @@ a{color:inherit}
 .contact a:hover{transform:translateY(-3px)}
 .contact .label{color:var(--mist)}
 .contact strong{font:800 clamp(20px,1.8vw,26px)/1.2 var(--display);letter-spacing:-.02em}
+/* pe telefon rămân doar cele trei casete; poza și explicațiile apar numai pe laptop */
+.ct-pic,.contact small,.ct-go{display:none}
+@media(min-width:861px){
+  .view[data-view=contact]>#contact{padding-top:clamp(108px,14vh,136px);padding-bottom:clamp(40px,7vh,72px)}
+  .ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);min-height:min(700px,calc(100svh - 200px))}
+  .ct-main{display:flex;flex-direction:column;justify-content:center}
+  .contact{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:clamp(22px,4vh,40px)}
+  .contact a,.contact div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;row-gap:4px;align-items:center;padding:20px 24px 20px 28px}
+  .contact .label,.contact strong,.contact small{grid-column:1}
+  .contact small{display:block;font:400 15px/1.5 var(--sans);color:var(--soft)}
+  .ct-go{display:grid;place-items:center;grid-column:2;grid-row:1/span 3;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);font-size:20px}
+  .contact .ct-fb{background:var(--red);color:#fff;transition:transform .3s var(--out),background .2s}
+  .contact .ct-fb:hover{background:var(--red2)}
+  .contact .ct-fb :is(.label,small){color:#fff}
+  .ct-fb .ct-go{color:var(--red)}
+  .ct-pic{display:block;position:relative;margin:0}
+  .ct-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% 45%;border-radius:28px;background:var(--sand)}
+}
 
 /* footer */
 .foot{background:var(--ink);color:#fff;padding:clamp(64px,10vh,120px) 0 28px;overflow:hidden}
@@ -370,6 +388,36 @@ a{color:inherit}
 .camp .full{display:inline-block;margin-top:8px;font:700 11px var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:6px;padding:3px 8px}
 .camps__empty{grid-column:1/-1;background:#fff;border-radius:28px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .camps__empty p{margin:0;max-width:56ch}
+/* laptop: când e o campanie, afișul stă sus în dreapta, iar pașii unul sub altul, sub titlu */
+@media(min-width:1001px){
+  #campanii>.wrap:has(>.campwrap:not(.nocamp)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(420px,38%));grid-template-rows:repeat(3,auto) 1fr;column-gap:clamp(40px,5vw,72px)}
+  #campanii>.wrap:has(.camp+.camp){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #campanii>.wrap:has(>.campwrap:not(.nocamp))>*{grid-column:1}
+  #campanii>.wrap:has(>.campwrap:not(.nocamp))>.lead{max-width:none}
+  #campanii>.wrap>.campwrap:not(.nocamp){display:contents}
+  #campanii>.wrap:has(>.campwrap:not(.nocamp))>:is(.costs,.notes){grid-column:1/-1}
+  .campwrap:not(.nocamp) .camps{grid-column:2;grid-row:1/5}
+  .campwrap:not(.nocamp) .camps__title{font:700 11px/1.4 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 16px}
+  .campwrap:not(.nocamp) .camps__grid{flex:none}
+  .campwrap:not(.nocamp) .camps__grid:has(.camp+.camp){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .campwrap:not(.nocamp) .camp{height:auto}
+  .campwrap:not(.nocamp) .camp img{max-height:none;height:auto;flex:none}
+  .campwrap:not(.nocamp) .steps{grid-column:1;grid-row:4;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;gap:12px;margin-top:28px}
+  .campwrap:not(.nocamp) .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);border-radius:22px;padding:18px 24px}
+  .campwrap:not(.nocamp) .steps li::before{grid-row:1/3;margin:3px 0 0}
+  .campwrap:not(.nocamp) .steps b{margin-bottom:4px}
+}
+/* laptop: campania de pe Acasă, bandă roșie pe toată lățimea, cu noutățile dedesubt pe trei coloane */
+@media(min-width:1001px){
+  .news__grid:has(.news__lead[href="#campanii"]){grid-template-columns:minmax(0,1fr);gap:36px}
+  .news__lead[href="#campanii"]{align-items:center;gap:clamp(32px,5vw,72px);background:var(--red);color:#fff;border-radius:32px;padding:32px clamp(36px,5vw,72px)}
+  .news__lead[href="#campanii"] :is(h2,.news__deck,.news__kick){color:#fff}
+  .news__lead[href="#campanii"] h2{font-size:clamp(40px,4.4vw,64px)}
+  .news__lead[href="#campanii"] :is(.news__kick b,.pill){background:#fff;color:var(--red2)}
+  .news__lead[href="#campanii"] .news__img{width:clamp(220px,19vw,270px);border-radius:16px}
+  .news__grid:has(.news__lead[href="#campanii"]) .news__more ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+  .news__grid:has(.news__lead[href="#campanii"]) .news__all{border-top:0}
+}
 .teaser__img{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:12px;flex:none}
 .teaser.is-camp .label{color:#fff;background:var(--red);padding:3px 8px;border-radius:6px;display:inline-block}
 
@@ -947,13 +995,18 @@ a{color:inherit}
 <div class="view" data-view="contact" hidden>
 <section class="band" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>Contact</p>
-    <h2 class="display" id="contact-title" data-reveal style="--i:1">Scrie-ne pe <span class="r">Facebook</span></h2>
-    <p class="lead" data-reveal style="--i:2">Pentru orice întrebare, scrie-ne pe pagina de Facebook. Acolo anunțăm și campaniile de sterilizare.</p>
-    <div class="contact">
-      <a href="https://www.facebook.com/profile.php?id=61585520395277" data-reveal><span class="label">Întrebări</span><strong>Mesaj pe Facebook</strong></a>
-      <div data-reveal style="--i:1"><span class="label">Adresa</span><strong>Principala, Oporelu, jud. Olt</strong></div>
-      <a href="#noutati" data-reveal style="--i:2"><span class="label">Programări la sterilizare</span><strong>La numărul din anunțul campaniei</strong></a>
+    <div class="ct">
+      <div class="ct-main">
+        <p class="label eyebrow" data-reveal>Contact</p>
+        <h2 class="display" id="contact-title" data-reveal style="--i:1">Scrie-ne pe <span class="r">Facebook</span></h2>
+        <p class="lead" data-reveal style="--i:2">Pentru orice întrebare, scrie-ne pe pagina de Facebook. Acolo anunțăm și campaniile de sterilizare.</p>
+        <div class="contact">
+          <a class="ct-fb" href="https://www.facebook.com/profile.php?id=61585520395277" data-reveal><span class="label">Întrebări</span><strong>Mesaj pe Facebook</strong><small>Despre campanii, foster, adopții sau donații.</small><span class="ct-go" aria-hidden="true">→</span></a>
+          <div data-reveal style="--i:1"><span class="label">Adresa</span><strong>Principala, Oporelu, jud. Olt</strong><small>Aici e sediul asociației. Nu avem adăpost.</small></div>
+          <a href="#campanii" data-reveal style="--i:2"><span class="label">Programări la sterilizare</span><strong>La numărul din anunțul campaniei</strong><small>Suni după ce campania e anunțată. Vezi anunțul la Sterilizări.</small><span class="ct-go" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="ct-pic" data-reveal style="--i:2"><img id="ctImg" alt="Un pisoi alb-negru ținut în palme (imagine ilustrativă)" width="1600" height="900"></figure>
     </div>
   </div>
 </section>
@@ -1045,6 +1098,7 @@ a{color:inherit}
   menuBtn.addEventListener('click', () => { const o = links.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
   const fosterImg = document.getElementById('ph-foster'); if (fosterImg) document.getElementById('adoptImg').src = fosterImg.src;
   const sterilImg = document.getElementById('ph-steril'); if (sterilImg) document.getElementById('abImg').src = sterilImg.src;
+  const donImg = document.getElementById('ph-don'); if (donImg) document.getElementById('ctImg').src = donImg.src;
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // ---------- reveals ----------
