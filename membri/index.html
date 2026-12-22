@@ -224,6 +224,7 @@ const unde = c => c.loc + (c.locatie ? ', ' + c.locatie : '');
 const ora = (c, r) => String(c.ore?.[r.deMail] ?? '').replace(/^0/, '');
 const semn = (c, r) => `${c.data}|${unde(c)}|${ora(c, r)}`; // ce știe omul din ultimul SMS
 const schimbat = (c, r) => !!r.smsLa && r.stare !== 'renuntat' && r.smsLoc !== semn(c, r);
+const deTrimis = (c, r) => r.stare !== 'renuntat' && (!r.smsLa || schimbat(c, r)); // și cei confirmați, dacă numărul sau detaliile s-au schimbat
 const stare = r => r.stare === 'inscris' && r.smsLa ? 'SMS trimis' : STARE[r.stare];
 const SMS = 'Sara 4 life: sterilizare [zi], ora [ora], [locul], [animale]. Fără mâncare 12 ore înainte, veniți cu cușcă. Rugăm confirmați prin SMS.';
 const SMS_LUNG = 'Bună ziua! Vă așteptăm la campania de sterilizare din [data], la [locul], începând cu ora [ora], cu [animale]. Vă rugăm să nu dați de mâncare animalului cu 12 ore înainte și să veniți cu el în condiții de siguranță (cușcă). Vă rugăm să confirmați prin SMS că veniți. Asociația Sara 4 life';
@@ -327,7 +328,7 @@ function draw() {
 }
 function vis(x) {
   const f = $('flt').value, q = plain($('q').value.trim()), qd = q.replace(/\D/g, '');
-  return x.list.filter(r => (!f || (f === 'peste' ? r.peste > 0 : f === 'farasms' ? r.stare === 'inscris' && !r.smsLa || schimbat(cur(), r) : f === 'asteapta' ? r.stare === 'inscris' && !!r.smsLa : r.stare === f)) && (!mine || r.deMail === me.mail) && (!q || plain([r.nume, r.localitate, r.comentarii, r.de].join(' ')).includes(q) || (qd.length > 2 && r.telefon.replace(/\D/g, '').includes(qd))));
+  return x.list.filter(r => (!f || (f === 'peste' ? r.peste > 0 : f === 'farasms' ? deTrimis(cur(), r) : f === 'asteapta' ? r.stare === 'inscris' && !!r.smsLa : r.stare === f)) && (!mine || r.deMail === me.mail) && (!q || plain([r.nume, r.localitate, r.comentarii, r.de].join(' ')).includes(q) || (qd.length > 2 && r.telefon.replace(/\D/g, '').includes(qd))));
 }
 const tipuri = r => `<span class="tipuri">${tip(r).split(', ').map(s => `<span>${s}</span>`).join('')}</span>`;
 const alfabetic = l => [...l].sort((a, b) => a.nume.localeCompare(b.nume, 'ro', { sensitivity:'base' }));
@@ -337,8 +338,8 @@ function drawList(c, x) {
   `<table><thead><tr><th class="h0">Nr.</th><th class="h1">Nume</th><th class="h2">Total</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th><th>Stare</th><th></th></tr></thead><tbody>${v.map(r => `<tr class="r ${r.stare === 'renuntat' ? 'o' : r.peste && r.ok ? 'm' : r.peste ? 'x' : ''}">
     <td class="c0">${r.nr}</td><td class="c1 nm">${esc(r.nume)}</td>
     <td class="c2"><span class="an">${r.k}</span>${r.stare === 'renuntat' ? '' : `<span class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(r.ok, 20))}${'<i class="x"></i>'.repeat(Math.min(r.peste, 20))}</span>`}${r.peste ? `<span class="peste">${r.peste} peste</span>` : ''}</td><td class="c9">${tipuri(r)}</td>
-    <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(normTel(r.telefon))}">${esc(r.telefon)}</a>${telGresit(r.telefon) ? '<span class="peste">verifică nr.</span>' : ''}</td><td class="c5">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${r.pend ? '<small class="peste" style="margin:0;display:block">se salvează…</small>' : ''}${stare(r)}${schimbat(c, r) ? '<small class="peste" style="margin:0;display:block">detalii schimbate</small>' : r.stare === 'inscris' && r.smsLa?.toDate ? `<small>${r.smsLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'short' })}${r.smsDe && r.smsDe !== r.de ? ', ' + esc(r.smsDe) : ''}</small>` : ''}</td>
-    <td class="c8">${r.stare === 'inscris' && r.smsLa ? `<button class="b k" data-k="${esc(r.id)}" aria-label="Confirmă ${esc(r.nume)}">Confirmă</button> ` : ''}${r.stare === 'inscris' && !r.smsLa || schimbat(c, r) ? `<a class="b" data-sms="${esc(r.id)}" aria-label="Trimite SMS la ${esc(r.nume)}" href="sms:${esc(normTel(r.telefon))}?&amp;body=${encodeURIComponent(smsText(c, r))}">${r.smsLa ? 'SMS nou' : 'SMS'}</a> ` : ''}<button class="b cr" data-e="${esc(r.id)}" title="Modifică" aria-label="Modifică ${esc(r.nume)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></td></tr>`).join('')}</tbody></table>`;
+    <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(normTel(r.telefon))}">${esc(r.telefon)}</a>${telGresit(r.telefon) ? '<span class="peste">verifică nr.</span>' : ''}</td><td class="c5">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${r.pend ? '<small class="peste" style="margin:0;display:block">se salvează…</small>' : ''}${stare(r)}${schimbat(c, r) ? '<small class="peste" style="margin:0;display:block">detalii schimbate</small>' : r.stare === 'confirmat' && !r.smsLa ? '<small class="peste" style="margin:0;display:block">SMS netrimis</small>' : r.stare === 'inscris' && r.smsLa?.toDate ? `<small>${r.smsLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'short' })}${r.smsDe && r.smsDe !== r.de ? ', ' + esc(r.smsDe) : ''}</small>` : ''}</td>
+    <td class="c8">${r.stare === 'inscris' && r.smsLa ? `<button class="b k" data-k="${esc(r.id)}" aria-label="Confirmă ${esc(r.nume)}">Confirmă</button> ` : ''}${deTrimis(c, r) ? `<a class="b" data-sms="${esc(r.id)}" aria-label="Trimite SMS la ${esc(r.nume)}" href="sms:${esc(normTel(r.telefon))}?&amp;body=${encodeURIComponent(smsText(c, r))}">${r.smsLa ? 'SMS nou' : 'SMS'}</a> ` : ''}<button class="b cr" data-e="${esc(r.id)}" title="Modifică" aria-label="Modifică ${esc(r.nume)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></td></tr>`).join('')}</tbody></table>`;
   /* foaia de print: alfabetic, fără culori, fără ținte și fără cei care au renunțat */
   const f = $('flt'), a = alfabetic(v).filter(r => f.value === 'renuntat' || r.stare !== 'renuntat'), s = k => a.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + esc(me.nume), f.value && f.selectedOptions[0].text, q0 && 'căutarea ' + esc(q0)].filter(Boolean).join(', ');
   $('pr').innerHTML = `<h1>Sara 4 life · ${esc(unde(c))}, ${zi(c.data)}</h1><p>Total: ${ani(s('k'))} (câini: ${s('caini')}, pisici: ${s('pisici')}) · Persoane: ${a.length}${doar ? ` · Doar: ${doar}` : ''}</p>
@@ -360,7 +361,7 @@ $('q').oninput = $('flt').onchange = () => draw();
 function openIns(r) {
   editI = { r, c:sel }; $('dit').textContent = r ? 'Modifică înscrierea' : 'Înscriere nouă';
   $('inume').value = r?.nume || ''; $('itel').value = r?.telefon || ''; $('iloc').value = r?.localitate || ''; $('ic').value = r?.caini ?? 0; $('ip').value = r?.pisici ?? 0; $('icom').value = r?.comentarii || ''; $('ist').value = r?.stare || 'inscris';
-  $('stw').hidden = $('idel').hidden = !r; $('ires').hidden = !(r?.smsLa && r.stare === 'inscris'); $('im').textContent = '';
+  $('stw').hidden = $('idel').hidden = !r; $('ires').hidden = !(r?.smsLa && r.stare !== 'renuntat'); $('im').textContent = '';
   $('locs').innerHTML = [...new Set(Object.values(rows).flat().map(x => x.localitate))].sort().map(l => `<option value="${esc(l)}">`).join('');
   info(); $('di').showModal(); $('di').scrollTop = 0; if (!r) $('inume').focus();
 }
@@ -393,7 +394,7 @@ $('fi').onsubmit = e => {
   if (r && !Object.keys(d).length) { $('di').close(); return; }
   scrie(r ? updateDoc(doc(col, r.id), d) : addDoc(col, { ...v, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() })); $('di').close();
 };
-const FARA_SMS = () => ({ smsLa:deleteField(), smsDe:deleteField(), smsLoc:deleteField() });
+const FARA_SMS = () => ({ smsLa:deleteField(), smsDe:deleteField() }); // smsLoc rămâne: arată pentru ce dată a confirmat omul
 $('ires').onclick = () => { const { r, c } = editI; scrie(updateDoc(doc(db, 'campanii', c, 'inscrieri', r.id), FARA_SMS())); $('di').close(); };
 $('idel').onclick = () => { const { r, c } = editI; if (confirm(`Ștergi definitiv înscrierea: ${r.nume}?\n\nDacă doar a renunțat, schimbă mai bine starea.`)) { scrie(deleteDoc(doc(db, 'campanii', c, 'inscrieri', r.id))); $('di').close(); } };
 
