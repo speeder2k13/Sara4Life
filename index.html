@@ -1086,7 +1086,7 @@ a{color:inherit}
     const tt=s=>esc(s).replace(/-/g,'\u2011');
     const p=iso=>String(iso||'').split('-').map(Number);
     const fd=iso=>{const [y,m,d]=p(iso);return y&&m&&d?d+' '+L[m-1]+' '+y:''};
-    const sd=(a,b)=>{const [,m1,d1]=p(a);if(!b)return d1+' '+S[m1-1];const [,m2,d2]=p(b);return m1===m2?d1+'–'+d2+' '+S[m1-1]:d1+' '+S[m1-1]+' – '+d2+' '+S[m2-1]};
+    const sd=(a,b)=>{if(a==='xxx')return a;/* temporar: afișul de probă */const [,m1,d1]=p(a);if(!b)return d1+' '+S[m1-1];const [,m2,d2]=p(b);return m1===m2?d1+'–'+d2+' '+S[m1-1]:d1+' '+S[m1-1]+' – '+d2+' '+S[m2-1]};
     const now=new Date();
     const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
     document.getElementById('gzAzi').textContent=Z[now.getDay()]+', '+now.getDate()+' '+L[now.getMonth()]+' '+now.getFullYear();
