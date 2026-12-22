@@ -65,7 +65,7 @@ td .b{min-height:40px;padding:6px 14px;font-size:14px}
 .gol{background:#fff;border-radius:22px;padding:34px 22px;text-align:center;color:var(--soft)}
 #net{background:var(--ink);color:#fff;text-align:center;padding:10px 16px;font-weight:700}
 #lipit{position:sticky;top:0;z-index:3}#sinc{background:var(--okbg);color:var(--ok);font-weight:700;font-size:14px;border-bottom:1px solid var(--line)}#sinc .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px}
-#sinc.trimite{background:#fff3d6;color:#7a4d00}#sinc.rupt{background:var(--ink);color:#fff}
+#sincb{flex:none;margin-left:auto;min-height:40px;padding:4px 14px;font-size:14px;color:var(--ink)}#sinc .wrap:has(#sincb:not([hidden])){align-items:center}#sinc.trimite{background:#fff3d6;color:#7a4d00}#sinc.rupt{background:var(--ink);color:#fff}
 #nou{background:#fff;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;line-height:1.3}#nou .wrap{display:flex;align-items:center;justify-content:center;gap:8px 16px;padding-top:7px;padding-bottom:7px}#nou .b{flex:none}
 .ver{flex:none;font-size:13px;font-weight:400;color:var(--soft)}#sinc.rupt .ver{color:#c9c9cf}#login .ver{margin:16px 0 0;text-align:center}
 .nes{flex:0 0 100%;background:var(--red);color:#fff;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.3;text-align:center}
@@ -176,7 +176,7 @@ tr.r.w td{background:#fff}tr.r.w td:first-child{border-left-color:#8c8c93}tr.r.w
 </style>
 </head>
 <body>
-<div id="net" hidden>Fără internet. Nu închide pagina: ce ai scris se salvează când revine conexiunea.</div>
+<div id="net" hidden>Fără internet. Poți intra în cont când revine conexiunea.</div>
 
 <main id="login" hidden>
   <img src="logo.svg" alt="Sara 4 life"><h1>Înscrieri campanii</h1>
@@ -191,7 +191,7 @@ tr.r.w td{background:#fff}tr.r.w td:first-child{border-left-color:#8c8c93}tr.r.w
 <div id="app" hidden>
   <header><div class="wrap"><img src="logo.svg" alt=""><strong>Înscrieri</strong><button class="b" id="bafise"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Afiș</button><span id="cine"></span>
     <nav><a class="b" href="ghid.html"><span class="lat">Cum se folosește</span><span class="ing">Ghid</span></a><button class="b" id="bneg"><span aria-hidden="true">◆ </span>Lista neagră</button><button class="b" id="bech" hidden>Echipa</button><button class="b rot" id="bset" title="Setări" aria-label="Setări"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.09 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.17-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="b" id="bout">Ieși</button></nav></div></header>
-  <div id="lipit"><div id="sinc"><div class="wrap"><span id="sinct" role="status"></span><span class="ver"></span></div></div>
+  <div id="lipit"><div id="sinc"><div class="wrap"><span id="sinct" role="status"></span><button type="button" class="b" id="sincb" hidden>Reîncearcă</button><span class="ver"></span></div></div>
   <div id="nou" hidden><div class="wrap"><span id="nout" role="status"></span><button type="button" class="b p" id="bnou">Actualizează</button></div></div></div>
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
@@ -319,7 +319,7 @@ tr.r.w td{background:#fff}tr.r.w td:first-child{border-left-color:#8c8c93}tr.r.w
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, runTransaction, onSnapshot, serverTimestamp, deleteField, FieldPath } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocsFromServer, getDocFromServer, setDoc, updateDoc, deleteDoc, writeBatch, runTransaction, onSnapshot, serverTimestamp, deleteField, FieldValue, FieldPath, disableNetwork, enableNetwork } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { xlsx } from "./xlsx.js?v=2";
 
 // Aceste valori sunt publice prin natura lor; accesul la date e păzit de conturi și de regulile Firestore.
@@ -361,18 +361,19 @@ const umple = (s, c, r) => { const v = { data:zi(c.data), zi:c.data.slice(8) + '
 const smsText = (c, r) => (schimbat(c, r) ? 'NOU! ' : '') + umple(c.sms || SMS, c, r);
 const err = e => e?.code === 'not-found' ? 'Înscrierea a fost ștearsă între timp de un coleg.' : e?.code === 'permission-denied' ? 'Nu ai voie să faci asta. Verifică dacă ești în echipă.' : 'Nu s-a salvat. Verifică internetul și încearcă din nou.';
 
-let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, liberi = [], peSite = null, seLucreaza = new Set(), dupaAfis = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, deTrimisN = 0, astept = null, inW = false, editMu = null;
+let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, liberi = [], peSite = null, seLucreaza = new Set(), dupaAfis = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, astept = null, inW = false, editMu = null;
 
 /* ---- cont ---- */
 /* regulile Firestore știu cine e master și cine e administrator; aplicația doar le întreabă */
-const voie = (...cale) => getDoc(doc(db, ...cale)).then(() => true, e => { if (e.code === 'permission-denied') return false; throw e; });
+const citesteDoc = r => getDoc(r).catch(async e => { if (e.code !== 'unavailable') throw e; await reface(); return getDoc(r); });
+const voie = (...cale) => citesteDoc(doc(db, ...cale)).then(() => true, e => { if (e.code === 'permission-denied') return false; throw e; });
 onAuthStateChanged(auth, async u => {
   const s = ++ses; stop();
   $('login').hidden = !!u; $('app').hidden = true; sinc();
   if (!u) return;
   const mail = u.email.toLowerCase();
   try {
-    const m = await voie('config', 'admin'), d = await getDoc(doc(db, 'membri', mail));
+    const m = await voie('config', 'admin'), d = await citesteDoc(doc(db, 'membri', mail));
     const a = !m && d.exists() && await voie('config', 'administrator');
     if (s !== ses) return;
     master = m; admin = m || a;
@@ -399,7 +400,7 @@ $('uitat').onclick = async () => {
   $('lm').textContent = 'Dacă există cont pe acest e-mail, primești un mesaj pentru schimbarea parolei. Uită-te și în Spam.';
 };
 $('retry').onclick = () => location.reload();
-$('bout').onclick = () => { if (!asteapta() || confirm('Unele modificări nu s-au trimis încă și se pierd dacă ieși acum.\n\nIeși totuși?')) { localStorage.removeItem('s4l-afise'); signOut(auth); } };
+$('bout').onclick = () => { if (!asteapta() || confirm('Unele modificări nu s-au trimis încă și se pierd dacă ieși acum.\n\nIeși totuși?')) { cheiNetrimise().filter(k => citeste(k)?.mail === me.mail).forEach(uita); localStorage.removeItem('s4l-afise'); signOut(auth); } };
 
 /* ---- setări: fiecare își schimbă singur parola ---- */
 $('bset').onclick = () => { $('fp').reset(); $('pmail').value = me.mail; $('pcine').textContent = `${me.nume}, ${me.mail}`; $('pm').textContent = ''; $('pok').hidden = true; $('dp').showModal(); };
@@ -423,11 +424,11 @@ $('puit').onclick = async () => {
 };
 
 /* ---- date ---- */
-function stop() { off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; neagra = null; astept = null; inW = false; $('wl').innerHTML = $('wsum').innerHTML = $('wloc').innerHTML = $('wq').value = ''; liberi = []; peSite = null; seLucreaza.clear(); dupaAfis = null; legat = pierdut = false; sel = null; me = null; Object.keys(steme).forEach(k => delete steme[k]); admin = master = false; roluri = {}; document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = $('nl').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
+function stop() { off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; neagra = null; astept = null; inW = false; $('wl').innerHTML = $('wsum').innerHTML = $('wloc').innerHTML = $('wq').value = ''; liberi = []; peSite = null; seLucreaza.clear(); dupaAfis = null; legat = pierdut = reluareaCeruta = false; sel = null; me = null; Object.keys(steme).forEach(k => delete steme[k]); admin = master = false; roluri = {}; document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = $('nl').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
 const lost = e => { console.error(e); if (!me) return; pierdut = true; sinc(); if (e.code === 'permission-denied') { rows = {}; camps = []; $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = ''; document.querySelectorAll('dialog[open]').forEach(d => d.close()); } $('gol').hidden = false; $('gol').textContent = e.code === 'permission-denied' ? 'Nu mai ai acces la date. Vorbește cu administratorul.' : 'S-a întrerupt legătura cu baza de date. Reîncarcă pagina.'; $('camp').hidden = $('wait').hidden = true; };
 function start() {
   off.push(onSnapshot(collection(db, 'campanii'), { includeMetadataChanges:true }, s => {
-    legat = !s.metadata.fromCache; sinc();
+    legat = !s.metadata.fromCache; sinc(); if (legat && !reluareaCeruta) { reluareaCeruta = true; reia(); }
     camps = s.docs.map(d => ({ id:d.id, ...d.data() })).sort((a, b) => a.data.localeCompare(b.data));
     Object.keys(subs).forEach(k => { if (!camps.some(c => c.id === k)) { subs[k](); delete subs[k]; delete rows[k]; } });
     camps.filter(c => c.data >= azi()).forEach(c => listen(c.id));
@@ -521,10 +522,10 @@ function drawList(c, x) {
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.id) { inW = false; sel = t.dataset.id; listen(sel); $('q').value = ''; $('flt').value = ''; setMine(false); draw(); if (t.closest('#tabs2')) scrollTo(0, 0); }
-  else if (t.dataset.a) { const r = rows[sel].find(r => r.id === t.dataset.a); scrie(updateDoc(doc(db, 'campanii', sel, 'inscrieri', r.id), { absent:r.absent ? deleteField() : true })); }
+  else if (t.dataset.a) { const r = rows[sel].find(r => r.id === t.dataset.a); scrie(schimbaDoc(doc(db, 'campanii', sel, 'inscrieri', r.id), { absent:r.absent ? deleteField() : true })); }
   else if (t.dataset.n) dinInscriere(rows[sel].find(r => r.id === t.dataset.n), cur());
   else if (t.dataset.nm) openN(neagra.get(t.dataset.nm));
-  else if (t.dataset.nx) { const n = neagra.get(t.dataset.nx); if (confirm(`Scoți din lista neagră: ${n.nume}?`)) scrie(deleteDoc(doc(db, 'neagra', n.id))); }
+  else if (t.dataset.nx) { const n = neagra.get(t.dataset.nx); if (confirm(`Scoți din lista neagră: ${n.nume}?`)) scrie(stergeDoc(doc(db, 'neagra', n.id))); }
   else if (t.dataset.site) comuta(t.dataset.site, cur());
   else if (t.dataset.k) openK(rows[sel].find(r => r.id === t.dataset.k));
   else if (t.dataset.mu) openMuta(rows[sel].find(r => r.id === t.dataset.mu), cur());
@@ -577,7 +578,60 @@ const deIntrebatNume = () => { const v = $('inume').value, k = String(cuvinte(v)
 $('inume').addEventListener('change', () => { info(); const l = deIntrebatNume(); if (l.length && $('di').open) avertizeaza(l, false, true); });
 $('itel').addEventListener('blur', () => { $('itelw').hidden = !telGresit($('itel').value); });
 $('badd').onclick = () => openIns(null);
-const scrie = (p, text) => { deTrimisN++; sinc(); return p.catch(e => { console.error(e); alert(text?.(e) || err(e)); }).finally(() => { deTrimisN--; sinc(); }); };
+const urmareste = p => { const k = {}; inCurs.set(k, Date.now()); sinc(); return p.finally(() => { inCurs.delete(k); sinc(); }); };
+const scrie = (p, text) => urmareste(p).catch(e => { console.error(e); alert(text?.(e) || err(e)); });
+
+/* ---- ce s-a salvat și nu a ajuns încă pe server se păstrează pe telefon ----
+   Firestore ține scrierile netrimise doar în memorie: dacă aplicația se închide, se pierd. De aceea fiecare scriere de aici stă și în localStorage
+   până o confirmă serverul, iar la următoarea intrare în cont se trimite din nou (reia). */
+const inCurs = new Map(), CHEIE = 's4l-netrimis-', aleMele = new Set();
+const cheiNetrimise = () => { try { return Object.keys(localStorage).filter(k => k.startsWith(CHEIE)); } catch { return []; } };
+const citeste = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const uita = k => { aleMele.delete(k); try { localStorage.removeItem(k); } catch {} };
+/* serverTimestamp() și deleteField() nu încap în JSON, deci se scriu cu un semn */
+const VAL = { acum:serverTimestamp, sterge:deleteField };
+const impacheteaza = v => v instanceof FieldValue ? { $:v.isEqual(serverTimestamp()) ? 'acum' : 'sterge' } : Array.isArray(v) ? v.map(impacheteaza) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, impacheteaza(x)])) : v;
+const despacheteaza = v => Array.isArray(v) ? v.map(despacheteaza) : v && typeof v === 'object' ? VAL[v.$]?.() ?? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, despacheteaza(x)])) : v;
+/* o scriere: { t:'set' | 'update' | 'delete', p:calea, d:datele }; la „update”, d poate fi și un șir câmp, valoare, câmp, valoare…, unde câmpul e o cale */
+function aplica(ops) {
+  const b = writeBatch(db);
+  for (const { t, p, d } of ops) { const ref = doc(db, p); if (t === 'delete') b.delete(ref); else if (Array.isArray(d)) b.update(ref, ...d.map((x, i) => i % 2 === 0 && Array.isArray(x) ? new FieldPath(...x) : x)); else b[t](ref, d); }
+  return b.commit();
+}
+function trimite(ops) {
+  const k = `${CHEIE}${Date.now()}-${Math.random().toString(36).slice(2, 8)}`; aleMele.add(k);
+  try { localStorage.setItem(k, JSON.stringify({ mail:me.mail, la:Date.now(), ops:impacheteaza(ops) })); } catch (e) { console.error(e); }
+  return aplica(ops).finally(() => uita(k));
+}
+const lot = () => { const o = []; return { set:(r, d) => o.push({ t:'set', p:r.path, d }), update:(r, d) => o.push({ t:'update', p:r.path, d }), delete:r => o.push({ t:'delete', p:r.path }), commit:() => trimite(o) }; };
+const puneDoc = (r, d) => trimite([{ t:'set', p:r.path, d }]), schimbaDoc = (r, d) => trimite([{ t:'update', p:r.path, d }]), stergeDoc = r => trimite([{ t:'delete', p:r.path }]);
+/* toate cele în curs sunt păstrate? (publicarea pe site, stemele, echipa și mutările nu se păstrează) */
+const pastrate = () => inCurs.size <= [...aleMele].filter(k => citeste(k)).length;
+let reluat = 0;
+async function reia() {
+  const s = ses, l = cheiNetrimise().filter(k => !aleMele.has(k)).map(k => [k, citeste(k)]).filter(([, x]) => x?.mail === me.mail && Array.isArray(x.ops)).sort((a, b) => a[1].la - b[1].la); if (!l.length) return;
+  const n = l.length, cate = n === 1 ? 'o modificare netrimisă' : `${n} ${de(n)}modificări netrimise`;
+  /* după mult timp, colegii au putut schimba altceva la aceiași oameni */
+  if (Date.now() - l[0][1].la > 12 * 36e5 && !confirm(`Pe acest dispozitiv ${n === 1 ? 'a' : 'au'} rămas ${cate}, din ${new Date(l[0][1].la).toLocaleString('ro-RO', { day:'numeric', month:'long', hour:'2-digit', minute:'2-digit' })}. Între timp, colegii au putut schimba ceva la aceiași oameni.\n\nTrimiți acum? Dacă nu, se șterg.`)) { l.forEach(([k]) => uita(k)); return; }
+  let trimise = 0;
+  for (const [k, x] of l) {
+    if (s !== ses) return;
+    try {
+      await urmareste((async () => {
+        const noi = x.ops.filter(o => o.t === 'set'); // dacă ce era de adăugat există deja, scrierea ajunsese și se pierduse doar răspunsul
+        for (const o of noi) if ((await getDocFromServer(doc(db, o.p))).exists()) return;
+        for (const o of x.ops.filter(o => o.t === 'update')) if (!(await getDocFromServer(doc(db, o.p))).exists()) throw { code:'not-found' };
+        await aplica(despacheteaza(x.ops)); trimise++;
+      })());
+      uita(k);
+    } catch (e) {
+      console.error(e); if (e.code === 'unavailable') { reluareaCeruta = false; return; } // rămâne păstrată, se încearcă la următoarea conectare
+      uita(k); alert(`O modificare rămasă netrimisă nu s-a mai putut salva: ${e.code === 'not-found' ? 'un coleg a șters sau a mutat persoana între timp.' : 'verifică lista și fă-o din nou.'}`);
+    }
+  }
+  if (trimise) { reluat = trimise; sinc(); setTimeout(() => { reluat = 0; sinc(); }, 1e4); }
+}
+let reluareaCeruta = false;
 $('fi').onsubmit = e => {
   e.preventDefault(); const { r, c } = editI, v = { nume:$('inume').value.trim(), telefon:$('itel').value.trim(), localitate:$('iloc').value.trim(), caini:+$('ic').value || 0, pisici:+$('ip').value || 0, comentarii:$('icom').value.trim(), stare:$('ist').value };
   if (!v.nume || !v.localitate || digits(v.telefon).length < 6) { $('im').textContent = 'Completează numele, telefonul și localitatea.'; return; }
@@ -591,11 +645,11 @@ $('fi').onsubmit = e => {
   if (r && r.smsLa && (d.telefon && normTel(d.telefon) !== normTel(r.telefon) || r.stare === 'renuntat' && d.stare)) Object.assign(d, FARA_SMS());
   if (r?.absent && d.stare === 'renuntat') d.absent = deleteField();
   if (r && !Object.keys(d).length) { $('di').close(); return; }
-  scrie(r ? schimbaIns(c, r.id, d) : addDoc(col, { ...v, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() })); $('di').close();
+  scrie(r ? schimbaIns(c, r.id, d) : puneDoc(doc(col), { ...v, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() })); $('di').close();
 };
 const FARA_SMS = () => ({ smsLa:deleteField(), smsDe:deleteField() }); // smsLoc rămâne: arată pentru ce dată a confirmat omul
-$('ires').onclick = () => { const { r, c } = editI; scrie(updateDoc(doc(db, 'campanii', c, 'inscrieri', r.id), FARA_SMS())); $('di').close(); };
-$('idel').onclick = () => { const { r, c, w } = editI; if (w) { stergeW(r); return; } if (confirm(`Ștergi definitiv înscrierea: ${r.nume}?\n\nDacă doar a renunțat, schimbă mai bine starea.`)) { scrie(deleteDoc(doc(db, 'campanii', c, 'inscrieri', r.id))); $('di').close(); } };
+$('ires').onclick = () => { const { r, c } = editI; scrie(schimbaDoc(doc(db, 'campanii', c, 'inscrieri', r.id), FARA_SMS())); $('di').close(); };
+$('idel').onclick = () => { const { r, c, w } = editI; if (w) { stergeW(r); return; } if (confirm(`Ștergi definitiv înscrierea: ${r.nume}?\n\nDacă doar a renunțat, schimbă mai bine starea.`)) { scrie(stergeDoc(doc(db, 'campanii', c, 'inscrieri', r.id))); $('di').close(); } };
 
 /* ---- lista de așteptare: o singură listă, pentru toate campaniile ----
    Omul atașat unei campanii are acolo o înscriere cu același id, iar „camp” arată la care. Cât e înscris, datele lui se citesc din înscriere.
@@ -640,7 +694,7 @@ function openW(w) {
   info(); $('di').showModal(); $('di').scrollTop = 0; if (!w) $('inume').focus();
 }
 function salveazaW(w, v) {
-  const d = Object.fromEntries(CAMPURI.filter(k => v[k] !== w?.[k]).map(k => [k, v[k]])), b = writeBatch(db);
+  const d = Object.fromEntries(CAMPURI.filter(k => v[k] !== w?.[k]).map(k => [k, v[k]])), b = lot();
   if (!w) b.set(doc(collection(db, 'asteptare')), { ...dateOm(v), de:me.nume, deMail:me.mail, creatLa:serverTimestamp() });
   else if (Object.keys(d).length) {
     b.update(refW(w.id), d);
@@ -650,11 +704,11 @@ function salveazaW(w, v) {
 }
 function stergeW(w) {
   if (!confirm(`Ștergi din lista de așteptare: ${w.nume}?${w.c ? `\n\nLa ${w.c.loc}, ${zi(w.c.data)}, rămâne înscris.` : ''}`)) return;
-  scrie(deleteDoc(refW(w.id))); $('di').close();
+  scrie(stergeDoc(refW(w.id))); $('di').close();
 }
 /* schimbă o înscriere; cine confirmă iese din lista de așteptare */
 function schimbaIns(c, id, v) {
-  const b = writeBatch(db); b.update(refI(c, id), v); if (v.stare === 'confirmat' && dinLista(c, id)) b.delete(refW(id)); return b.commit();
+  const b = lot(); b.update(refI(c, id), v); if (v.stare === 'confirmat' && dinLista(c, id)) b.delete(refW(id)); return b.commit();
 }
 
 /* ---- „Mută” (din campanie) și „Atașează” (din lista de așteptare): aceeași fereastră ---- */
@@ -679,11 +733,15 @@ function muInfo() {
     w ? !k ? `Dispare de la ${c.loc}.` : `Apare la ${k.loc}${c ? ` și dispare de la ${c.loc}` : ''}. Din lista de așteptare iese singură când confirmă că vine.` : `Dispare de la ${c.loc} și apare ${k ? `la ${k.loc}, după cei deja înscriși` : 'în lista de așteptare'}, cu telefonul, animalele și comentariile de acum.${k && (r.smsLa || r.stare === 'confirmat') ? ' Îi trimiți SMS din nou, cu data nouă.' : ''}`;
 }
 $('muop').onchange = muInfo;
-$('fmu').onsubmit = e => {
-  e.preventDefault(); const { r, c, w } = editMu, v = muAles(), k = v === '-' ? null : camps.find(x => x.id === v); if (!v || v !== '-' && !k) return;
-  /* mutarea verifică întâi pe server, deci are nevoie de internet */
-  if (!navigator.onLine) { $('muinfo').className = 'info bad'; $('muinfo').textContent = 'Nu ai internet. Încearcă din nou când revine conexiunea.'; return; }
-  scrie(w ? ataseaza(r.id, k) : muta(r.id, c, k), textMuta); $('dmu').close();
+/* mutarea verifică întâi pe server, deci are nevoie de internet; fereastra se închide abia când s-a făcut */
+$('fmu').onsubmit = async e => {
+  e.preventDefault(); const m = editMu, { r, c, w } = m, v = muAles(), k = v === '-' ? null : camps.find(x => x.id === v), b = $('muda'); if (!v || v !== '-' && !k || b.disabled) return;
+  const aici = () => editMu === m && $('dmu').open, spune = t => { if (aici()) { $('muinfo').className = 'info bad'; $('muinfo').textContent = t; } else alert(`${r.nume}: ${t}`); };
+  if (faraNet()) return spune('Nu ai internet. Încearcă din nou când revine conexiunea.');
+  const text = b.textContent; b.disabled = true; b.textContent = 'Se salvează…'; const t = setTimeout(() => { if (aici()) spune('Serverul nu a răspuns încă. Mai așteaptă puțin. Dacă închizi, verifică apoi lista.'); }, 12000);
+  try { await urmareste(w ? ataseaza(r.id, k) : muta(r.id, c, k)); if (aici()) $('dmu').close(); }
+  catch (x) { console.error(x); spune(textMuta(x) || err(x)); if (aici()) { b.disabled = false; b.textContent = text; } }
+  clearTimeout(t);
 };
 /* omul rămâne trecut la colegul care l-a înscris; dacă acela nu mai e în echipă, la cel care îl mută */
 const programator = d => d.deMail === me.mail || team.some(t => t.mail === d.deMail) ? { de:d.de, deMail:d.deMail } : { de:me.nume, deMail:me.mail };
@@ -753,7 +811,7 @@ $('fa').onsubmit = e => {
   if (!v.nume || !v.motiv) { $('am').textContent = 'Completează numele și motivul.'; return; }
   if (!editN && (id.length < 9 || telGresit(telefon))) { $('am').textContent = `Verifică numărul: ${telGresit(telefon) || 'e prea scurt'}.`; return; }
   const ex = !editN && neagra?.get(id); if (ex) { completeaza(ex, v.motiv); return; }
-  scrie(editN ? updateDoc(doc(db, 'neagra', editN.id), v) : setDoc(doc(db, 'neagra', id), { ...v, telefon, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() })); $('da').close(); if ($('di').open) info();
+  scrie(editN ? schimbaDoc(doc(db, 'neagra', editN.id), v) : puneDoc(doc(db, 'neagra', id), { ...v, telefon, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() })); $('da').close(); if ($('di').open) info();
 };
 function completeaza(ex, m) { $('da').close(); openN(ex); $('aex').hidden = false; if (!ex.motiv.includes(m)) $('amot').value = `${ex.motiv}\n${m}`.slice(0, 1000); }
 
@@ -767,7 +825,7 @@ $('list').addEventListener('click', e => {
   editS = { c:c.id, r, semn:semn(c, r), alta:!!r.smsLoc && r.smsLoc.split('|')[0] !== c.data }; $('dst').textContent = `Ai trimis SMS-ul către ${r.nume}?`; $('stext').textContent = smsText(c, r); $('scopy').textContent = 'Copiază textul'; $('ds').showModal();
 });
 $('scopy').onclick = async () => { try { await navigator.clipboard.writeText($('stext').textContent); $('scopy').textContent = 'Copiat'; } catch { $('scopy').textContent = 'Nu s-a putut copia'; } };
-$('sda').onclick = () => { scrie(updateDoc(doc(db, 'campanii', editS.c, 'inscrieri', editS.r.id), { smsLa:serverTimestamp(), smsDe:me.nume, smsLoc:editS.semn, ...(editS.alta && editS.r.stare === 'confirmat' ? { stare:'inscris' } : {}) })); $('ds').close(); };
+$('sda').onclick = () => { scrie(schimbaDoc(doc(db, 'campanii', editS.c, 'inscrieri', editS.r.id), { smsLa:serverTimestamp(), smsDe:me.nume, smsLoc:editS.semn, ...(editS.alta && editS.r.stare === 'confirmat' ? { stare:'inscris' } : {}) })); $('ds').close(); };
 
 /* ---- răspunsul la SMS ---- */
 function openK(r) { editK = { c:sel, r }; $('dkt').textContent = `Ce a răspuns ${r.nume}?`; $('kc').value = r.caini; $('kp').value = r.pisici; $('km').textContent = ''; kinfo(); $('dk').showModal(); }
@@ -823,8 +881,8 @@ $('fm').onsubmit = e => {
   e.preventDefault(); const v = { sms:$('mt').value.trim(), ore:ore() }; if (!v.sms) return;
   if (!anunt(editM, { ...editM, ...v })) return;
   const a = []; if (v.sms !== (editM.sms || SMS)) a.push('sms', v.sms);
-  Object.entries(v.ore).forEach(([m, h]) => { if (h !== (editM.ore?.[m] || '')) a.push(new FieldPath('ore', m), h); });
-  if (a.length) scrie(updateDoc(doc(db, 'campanii', editM.id), ...a)); $('dm').close();
+  Object.entries(v.ore).forEach(([m, h]) => { if (h !== (editM.ore?.[m] || '')) a.push(['ore', m], h); });
+  if (a.length) scrie(schimbaDoc(doc(db, 'campanii', editM.id), a)); $('dm').close();
 };
 
 /* ---- campanie ---- */
@@ -835,7 +893,7 @@ $('fc').onsubmit = e => {
   const l = $('cunde').value.trim(); if (l || editC?.locatie) v.locatie = l;
   if (v.data < azi() && v.data !== editC?.data && !confirm(`Data ${zi(v.data)} a trecut deja. O salvezi așa?`)) return;
   if (editC && !anunt(editC, { ...editC, locatie:'', ...v })) return;
-  if (editC) { const d = Object.fromEntries(Object.entries(v).filter(([k, x]) => x !== (editC[k] ?? ''))); if (Object.keys(d).length) { scrie(updateDoc(doc(db, 'campanii', editC.id), d)); improspateaza({ ...editC, ...v }); } } else { const d = doc(collection(db, 'campanii')); sel = d.id; inW = false; scrie(setDoc(d, v)); }
+  if (editC) { const d = Object.fromEntries(Object.entries(v).filter(([k, x]) => x !== (editC[k] ?? ''))); if (Object.keys(d).length) { scrie(schimbaDoc(doc(db, 'campanii', editC.id), d)); improspateaza({ ...editC, ...v }); } } else { const d = doc(collection(db, 'campanii')); sel = d.id; inW = false; scrie(puneDoc(d, v)); }
   $('dc').close();
 };
 $('cdel').onclick = async () => {
@@ -1024,9 +1082,9 @@ function salveazaAfis() {
   if (semnA(v, data) !== acum) {
     if (acum !== editA.baza && !confirm('Un coleg a schimbat afișul între timp. Salvezi varianta ta peste a lui?')) return;
     editA.baza = semnA(v, data); const text = e => e?.code === 'permission-denied' ? `Afișul nu s-a salvat. ${AFIS_REGULI} Până atunci îl poți lua ca JPG sau PDF.` : e?.code === 'not-found' ? 'Afișul nu s-a salvat: a fost șters între timp.' : '';
-    if (c) { scrie(updateDoc(doc(db, 'campanii', c.id), { afis:v }), text); improspateaza({ ...c, afis:v }); }
-    else if (editA.l) scrie(updateDoc(doc(db, 'afise', editA.l), { data, afis:v }), text);
-    else { const n = doc(collection(db, 'afise')); editA.l = n.id; $('fdel').hidden = $('flegw').hidden = false; scrie(setDoc(n, { data, afis:v, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() }), text); }
+    if (c) { scrie(schimbaDoc(doc(db, 'campanii', c.id), { afis:v }), text); improspateaza({ ...c, afis:v }); }
+    else if (editA.l) scrie(schimbaDoc(doc(db, 'afise', editA.l), { data, afis:v }), text);
+    else { const n = doc(collection(db, 'afise')); editA.l = n.id; $('fdel').hidden = $('flegw').hidden = false; scrie(puneDoc(n, { data, afis:v, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() }), text); }
   }
   $('daft').textContent = `Afiș: ${c ? c.loc : d.loc}, ${zi(c ? c.data : data)}`; m.textContent = ''; curat($('faf')); vezi(true);
   if (c && dupaAfis === c.id) { dupaAfis = null; $('daf').close(); publica({ ...c, afis:v }); }
@@ -1035,12 +1093,12 @@ $('faf').onsubmit = e => { e.preventDefault(); if (A && !$('daf').classList.cont
 $('flb').onclick = () => { editA.labeV.push(editA.labe); editA.labe = 1 + Math.floor(Math.random() * 999999); afis(); };
 $('flinapoi').onclick = () => { if (editA.labeV.length) { editA.labe = editA.labeV.pop(); afis(); } };
 $('fedit').onclick = () => { vezi(false); arataCuloarea(); };
-$('fdel').onclick = () => { const l = liberA(); if (l && confirm(`Ștergi afișul pentru ${l.afis.loc}, ${zi(l.data)}?`)) { scrie(deleteDoc(doc(db, 'afise', l.id))); $('daf').close(); } };
+$('fdel').onclick = () => { const l = liberA(); if (l && confirm(`Ștergi afișul pentru ${l.afis.loc}, ${zi(l.data)}?`)) { scrie(stergeDoc(doc(db, 'afise', l.id))); $('daf').close(); } };
 /* afișul liber trece la campanie: ziua și locul devin ale ei */
 $('fleg').onchange = () => { const c = camps.find(k => k.id === $('fleg').value), l = liberA(); $('fleg').value = ''; if (c && l) leaga(l, c); };
 function leaga(l, c) {
   if (!confirm(`Pui afișul la campania ${c.loc}, ${zi(c.data)}?${c.data !== l.data ? `\n\nPe afiș, ziua devine ${ziua(c)}.` : ''}${plain(l.afis.loc).includes(plain(c.loc)) ? '' : `\n\nAtenție: pe afiș scrie „${l.afis.loc}”. Dacă nu e bine, schimbă locul cu „Editează”.`}${c.afis ? '\n\nCampania are deja un afiș. Acela se înlocuiește.' : ''}`)) return;
-  const b = writeBatch(db), v = { ...l.afis, locC:c.loc }; b.update(doc(db, 'campanii', c.id), { afis:v }); b.delete(doc(db, 'afise', l.id)); scrie(b.commit()); improspateaza({ ...c, afis:v }); $('daf').close(); $('dx').close(); c.afis = v;
+  const b = lot(), v = { ...l.afis, locC:c.loc }; b.update(doc(db, 'campanii', c.id), { afis:v }); b.delete(doc(db, 'afise', l.id)); scrie(b.commit()); improspateaza({ ...c, afis:v }); $('daf').close(); $('dx').close(); c.afis = v;
   if (dupaAfis === c.id) { dupaAfis = null; publica(c); } else openAfis(c.id);
 }
 /* butonul „Afiș” din antet; dxC = campania fără afiș pentru care se alege: unul nou sau unul deja făcut */
@@ -1138,14 +1196,44 @@ async function daAfis(fel) {
 $('fjpg').onclick = () => daAfis('jpg'); $('fpdf').onclick = () => daAfis('pdf');
 ['daf', 'dx'].forEach(i => $(i).addEventListener('close', () => { if (!$('daf').open) dupaAfis = null; })); // dacă renunță la afiș, nu se mai publică
 /* ---- starea sincronizării, sus: verde doar când serverul a confirmat tot ---- */
-const asteapta = () => deTrimisN > 0;
+const asteapta = () => inCurs.size > 0;
+/* pe iPhone, după revenirea în aplicație, navigator.onLine poate rămâne greșit pe „fără internet”; netProbat = s-a verificat că netul merge */
+let netProbat = false, blocat = false, blocatDe = 0, refaceri = 0, seReface = null, ascunsLa = 0;
+const faraNet = () => !navigator.onLine && !netProbat;
 function sinc() {
-  const f = !navigator.onLine, n = asteapta();
-  const [k, t] = pierdut ? ['rupt', 'Legătura s-a întrerupt. Reîncarcă pagina.'] : f ? ['rupt', n ? 'Fără internet – ce ai salvat nu s-a trimis încă. Nu închide pagina.' : 'Fără internet – lista poate fi neactualizată.'] :
-    n ? ['trimite', 'Se trimite… Nu închide pagina.'] : !legat ? ['trimite', 'Se conectează…'] : ['', 'Online – totul este sincronizat'];
-  if ($('sinct').textContent !== t) $('sinct').textContent = t; $('sinc').className = k; $('net').hidden = !f || !$('app').hidden;
+  const f = faraNet(), n = asteapta(), p = n && pastrate();
+  const [k, t] = pierdut ? ['rupt', 'Legătura s-a întrerupt. Reîncarcă pagina.'] : f ? ['rupt', p ? 'Fără internet – ce ai salvat e păstrat aici și pleacă singur când revine netul.' : n ? 'Fără internet – ce ai salvat nu s-a trimis încă. Nu închide pagina.' : 'Fără internet – lista poate fi neactualizată.'] :
+    blocat ? ['trimite', p ? 'Nu s-a trimis încă, dar e păstrat aici.' : n ? 'Nu s-a trimis încă.' : 'Nu mă pot conecta.'] : n ? ['trimite', p ? 'Se trimite…' : 'Se trimite… Nu închide pagina.'] : !legat ? ['trimite', 'Se conectează…'] :
+    ['', reluat ? `Online – ${reluat === 1 ? 's-a trimis o modificare rămasă' : `s-au trimis ${reluat} ${de(reluat)}modificări rămase`} de data trecută` : 'Online – totul este sincronizat'];
+  if ($('sinct').textContent !== t) $('sinct').textContent = t; $('sinc').className = k; $('sincb').hidden = f || !blocat || pierdut; $('net').hidden = !f || !$('app').hidden;
 }
-addEventListener('online', sinc); addEventListener('offline', sinc); sinc();
+const areNet = () => fetch(`${location.pathname}?net=${Date.now()}`, { method:'HEAD', cache:'no-store', signal:AbortSignal.timeout?.(6000) }).then(() => true, () => false);
+const verificaNet = async () => { if (!navigator.onLine) { netProbat = await areNet(); sinc(); } };
+/* Când telefonul trece în altă aplicație (de exemplu Mesaje), conexiunea poate muri fără ca Firestore să afle, iar scrierile rămân în așteptare.
+   Oprirea și pornirea rețelei deschide o conexiune nouă, pe care pleacă tot ce era netrimis. */
+const reface = () => seReface ||= Promise.race([disableNetwork(db).then(() => enableNetwork(db)), new Promise(r => setTimeout(r, 8000))]).catch(e => console.error(e)).finally(() => { seReface = null; });
+/* paznicul: dacă ceva stă netrimis sau neconectat, reface legătura după 8, 20 și 45 de secunde, apoi din minut în minut; după 20 apare și „Reîncearcă” */
+setInterval(() => {
+  if (document.hidden || !me) { blocatDe = 0; return; }
+  verificaNet();
+  const deCand = asteapta() ? Math.min(...inCurs.values()) : !legat ? blocatDe || Date.now() : 0;
+  if (!deCand || pierdut) { blocatDe = refaceri = 0; if (blocat) { blocat = false; sinc(); } return; }
+  if (deCand !== blocatDe) { blocatDe = deCand; refaceri = 0; }
+  const sec = (Date.now() - blocatDe) / 1000; if (blocat !== sec > 20) { blocat = sec > 20; sinc(); }
+  if (sec > ([8, 20, 45][refaceri] ?? 60 * (refaceri - 1))) { refaceri++; reface(); }
+}, 2000);
+const revenit = () => { netProbat = false; sinc(); verificaNet(); if (me && ascunsLa && Date.now() - ascunsLa > 1500) reface(); ascunsLa = 0; };
+document.addEventListener('visibilitychange', () => { if (document.hidden) ascunsLa = Date.now(); else revenit(); });
+addEventListener('pageshow', e => { if (e.persisted) { ascunsLa ||= 1; revenit(); } });
+let reincarca = false;
+$('sincb').onclick = async () => {
+  const b = $('sincb'); b.disabled = true; const net = await areNet(); b.disabled = false;
+  if (!net) { $('sinct').textContent = 'Nu ai internet acum. Încearcă din nou puțin mai târziu.'; return; } // fără net, reîncărcarea ar lăsa pagina goală
+  if (asteapta() && !pastrate() && !confirm('Ce se trimite acum nu e păstrat și trebuie făcut din nou după reîncărcare.\n\nReîncarci?')) return;
+  if ([...inceput.keys()].some(nesalvat) && !confirm('Ai scris ceva într-o fereastră și nu ai salvat. Dacă reîncarci, se pierde.\n\nReîncarci?')) return;
+  reincarca = true; location.reload();
+};
+addEventListener('online', () => { sinc(); if (me) reface(); }); addEventListener('offline', () => { netProbat = false; sinc(); }); sinc();
 
 /* ---- modificări nesalvate: avertizarea stă jos, lângă butoane, până la salvare ---- */
 const inceput = new Map(), valori = f => JSON.stringify([...f.elements].filter(i => i.matches('input:not([type=color]):not([type=file]),textarea,select')).map(i => i.value));
@@ -1160,7 +1248,7 @@ Object.entries({ fi:'înscrierea', fc:'campania', fm:'textul SMS și orele', fk:
   new MutationObserver(() => { if (d.open) curat(f); else { inceput.delete(f); f.querySelector('.nes').hidden = true; } }).observe(d, { attributeFilter:['open'] });
 });
 ['input', 'change', 'click'].forEach(t => document.addEventListener(t, arataNes));
-addEventListener('beforeunload', e => { if (asteapta() || [...inceput.keys()].some(nesalvat)) e.preventDefault(); });
+addEventListener('beforeunload', e => { if (!reincarca && (asteapta() || [...inceput.keys()].some(nesalvat))) e.preventDefault(); });
 
 /* ---- versiunea: aplicația se uită singură dacă pe site e alta mai nouă și atunci arată banda „Actualizează” ---- */
 document.querySelectorAll('.ver').forEach(e => { e.textContent = 'v' + VERSIUNE; });
@@ -1168,7 +1256,7 @@ const versiuneaPublicata = async cache => { const r = await fetch(location.pathn
 const spuneNou = t => { $('nout').textContent = t; };
 let vazutLa = 0, seActualizeaza = false;
 async function cauta() {
-  if (document.hidden || !navigator.onLine || seActualizeaza || Date.now() - vazutLa < 6e4) return;
+  if (document.hidden || faraNet() || seActualizeaza || Date.now() - vazutLa < 6e4) return;
   vazutLa = Date.now();
   try { const v = await versiuneaPublicata('no-cache'); if (!seActualizeaza && v) { if (v !== VERSIUNE) spuneNou(`Versiune nouă: ${v}`); $('nou').hidden = v === VERSIUNE; } } catch { vazutLa = 0; }
 }
