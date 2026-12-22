@@ -21,10 +21,10 @@ p{margin:0 0 12px;max-width:60ch}.nb{white-space:nowrap}
 .sus{display:flex;align-items:center;gap:12px;padding:8px 0}.sus img{height:52px;display:block}.sus h1{margin-right:auto}.sus a{font-weight:700;padding:10px 0;white-space:nowrap}
 /* pașii */
 .pasi{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
-.pasi .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-top:8px;padding-bottom:8px}
-.pasi a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;font-size:clamp(11px,3.3vw,13px);line-height:1.2;text-align:center}
+.pasi .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding-top:8px;padding-bottom:8px}
+.pasi a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;font-size:clamp(10.5px,2.95vw,13px);line-height:1.2;text-align:center}
 .pasi i{width:28px;height:28px;border-radius:50%;background:#fff;font:800 15px/28px var(--h);text-align:center}
-.pasi a[aria-selected=true]{background:var(--red);color:#fff}.pasi a[aria-selected=true] i{color:var(--red)}
+.pasi i svg{vertical-align:-3px}.pasi a[aria-selected=true]{background:var(--red);color:#fff}.pasi a[aria-selected=true] i{color:var(--red)}
 section{padding:24px 0 8px;scroll-margin-top:90px}section[tabindex]:focus{outline:0}.cand,.asa{font-weight:700;font-size:14px;line-height:1.35;color:var(--red);margin:0 0 5px}.asa{color:var(--soft);margin-bottom:9px}section h2{margin-bottom:18px}
 ol{list-style:none;margin:0 0 20px;padding:0;counter-reset:p;max-width:60ch}
 ol>li{counter-increment:p;position:relative;padding:3px 0 0 46px;margin-bottom:16px;min-height:34px}
@@ -52,7 +52,7 @@ ol>li{margin-bottom:7px;break-inside:avoid}ol>li::before{-webkit-print-color-adj
 </head>
 <body>
 <header class="wrap"><div class="sus"><img src="logo.svg" alt="Sara 4 life"><h1>Ghid pentru înscrieri</h1><a href="./">← Înapoi</a></div></header>
-<nav class="pasi" aria-label="Pașii"><div class="wrap"><a href="#suna"><i>1</i>Înscrii</a><a href="#sms"><i>2</i>SMS</a><a href="#raspuns"><i>3</i>Confirmi</a><a href="#print"><i>4</i>Printezi</a><a href="#reguli"><i>i</i>Ajutor</a></div></nav>
+<nav class="pasi" aria-label="Pașii"><div class="wrap"><a href="#suna"><i>1</i>Înscrii</a><a href="#sms"><i>2</i>SMS</a><a href="#raspuns"><i>3</i>Confirmi</a><a href="#print"><i>4</i>Printezi</a><a href="#afis"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 11c3 0 6 3.6 6 6.3 0 2.7-3 2.7-6 2.1-3 .6-6 .6-6-2.1C6 14.6 9 11 12 11Z"/><ellipse cx="5" cy="11" rx="2" ry="2.7"/><ellipse cx="9.3" cy="6.4" rx="2.1" ry="3"/><ellipse cx="14.7" cy="6.4" rx="2.1" ry="3"/><ellipse cx="19" cy="11" rx="2" ry="2.7"/></svg></i>Afiș</a><a href="#reguli"><i>i</i>Ajutor</a></div></nav>
 <main class="wrap">
 <section id="suna" class="pas" aria-labelledby="t1">
 <p class="cand">Cât vorbești cu el la telefon.</p><h2>Înscrii omul care sună</h2>
@@ -66,12 +66,6 @@ ol>li{margin-bottom:7px;break-inside:avoid}ol>li::before{-webkit-print-color-adj
 <p class="mai">Dacă ai nevoie</p>
 <details><summary>Vezi formularul completat</summary><div class="in"><img src="ghid/inscriere.png" width="688" height="1564" alt="Formularul Înscriere nouă completat cu o persoană inventată"></div></details>
 <details id="culori"><summary>Ce înseamnă verde și roșu</summary><div class="in"><p><b style="color:var(--ok)">Verde:</b> persoana are loc, cu toate animalele.</p><p><b style="color:var(--red)">Roșu, cu „fără loc”:</b> lista era deja plină când i-a venit rândul.</p><p>Animalele unei persoane nu se împart. Dacă mai era măcar un loc, au loc toate, chiar dacă lista trece cu câteva peste țintă.</p><p><b>Gri, cu numele tăiat:</b> persoana a renunțat și locul s-a eliberat.</p><img src="ghid/culori.png" width="780" height="914" alt="Trei rânduri din listă: două verzi și unul roșu, fără loc"></div></details>
-<details id="afis"><summary>Faci afișul campaniei</summary><div class="in"><ol>
-<li>Alege campania și apasă <span class="nb"><b class="bt">Fă afișul</b>.</span> Ziua și locul sunt deja puse.</li>
-<li>Scrie primăria, telefoanele cu nume și când se poate suna. Alege animalele și culoarea.</li>
-<li>Uită-te la afiș: ziua, locul și numerele sunt bune?</li>
-<li>Apasă <b class="bt">JPG</b> pentru Facebook și WhatsApp sau <b class="bt">PDF</b> pentru tipărit. Pe iPhone, ca să îl ai în Poze, alege apoi „Salvați imaginea”.</li>
-</ol><p>Stema Slatinei apare singură. La altă primărie apasă <b class="bt">Adaugă poza</b>; data viitoare apare singură pe telefonul tău. Fără poză rămân numele primăriei și sigla Smeura.</p></div></details>
 <details><summary>Lista e plină</summary><div class="in"><p>Poți salva și așa, dar aplicația te avertizează. Spune-i omului că deocamdată nu are loc și discutați pe grupul de WhatsApp.</p><p>Dacă cineva renunță, locul trece singur la următorul din listă.</p></div></details>
 <details><summary>Apare „Numărul e în lista neagră”</summary><div class="in"><p>Persoana a făcut probleme înainte, de exemplu a confirmat și nu a venit. Citește motivul.</p><p>Dacă nu o primiți, apasă <span class="nb"><b class="bt">Nu, renunț</b>.</span> Dacă o primiți, apasă <b class="bt">Da, adaug totuși</b> și atrage-i atenția la telefon.</p><p>„Același nume ca în lista neagră” e doar o potrivire de nume. Compară numărul de telefon: poate fi altcineva.</p></div></details>
 <details><summary>Ai greșit ceva la o înscriere</summary><div class="in"><p>Apasă creionul <b class="bt cr"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" role="img" aria-label="creion"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></b> din dreptul persoanei, corectează și apasă <span class="nb"><b class="bt">Salvează</b>.</span></p></div></details>
@@ -118,6 +112,24 @@ ol>li{margin-bottom:7px;break-inside:avoid}ol>li::before{-webkit-print-color-adj
 <details><summary>Ai grijă de foaie</summary><div class="in"><p>Pe ea sunt nume și numere de telefon. Nu o lăsa la vedere.</p></div></details>
 <details><summary>Cineva lipsește de pe foaie</summary><div class="in"><p>Cei care au renunțat nu apar. Dacă lipsesc și alții, verifică din nou punctul 2.</p></div></details>
 </section>
+<section id="afis" class="pas" aria-labelledby="t5">
+<p class="cand">Când anunțați campania pe Facebook, pe WhatsApp sau pe hârtie.</p><h2>Faci afișul campaniei</h2>
+<div class="row"><div><ol>
+<li>Alege campania și apasă <b class="bt">Afiș</b>, lângă <span class="nb"><b class="bt">Text SMS și ore</b>.</span> Ziua și locul sunt deja puse.</li>
+<li>Scrie primăria. Dacă îi avem stema, apare singură. Dacă nu, apasă <span class="nb"><b class="bt">Adaugă poza</b>.</span></li>
+<li>Scrie telefoanele, cu numele lângă fiecare. Programul e deja pus, luni–vineri, 09:00–16:00: îl schimbi sau îl ștergi, și atunci nu apare pe afiș.</li>
+<li>Alege animalele și culoarea. Culorile se trag spre stânga și spre dreapta. Butonul rotund cu lăbuța <b class="bt cr" style="padding:5px"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 11c3 0 6 3.6 6 6.3 0 2.7-3 2.7-6 2.1-3 .6-6 .6-6-2.1C6 14.6 9 11 12 11Z"/><ellipse cx="5" cy="11" rx="2" ry="2.7"/><ellipse cx="9.3" cy="6.4" rx="2.1" ry="3"/><ellipse cx="14.7" cy="6.4" rx="2.1" ry="3"/><ellipse cx="19" cy="11" rx="2" ry="2.7"/></svg></b> schimbă urmele de pe afiș: apasă până îți place.</li>
+<li>Verifică ziua, locul și numerele, apoi apasă <span class="nb"><b class="bt">Salvează</b>.</span> Afișul rămâne la campanie și îl vede toată echipa.</li>
+<li>Apasă <b class="bt">Descarcă JPG</b> pentru Facebook și WhatsApp sau <b class="bt">Descarcă PDF</b> pentru tipărit. Afișul e același.</li>
+</ol></div>
+<figure><p class="asa">Așa arată în aplicație</p><img src="ghid/afis.webp" width="704" height="1512" alt="Afișul salvat, cu butoanele Descarcă JPG, Descarcă PDF și Editează"><figcaption>Afișul salvat. De aici îl descarci sau îl schimbi.</figcaption></figure></div>
+<p class="mai">Dacă ai nevoie</p>
+<details><summary>Vezi unde alegi animalele, lăbuțele și culoarea</summary><div class="in"><img src="ghid/afis-culori.webp" width="664" height="602" alt="Animalele de jos, butonul rotund cu lăbuța și șirul de culori"><p>Dacă ai trecut de lăbuțele care îți plăceau, apasă <span class="nb"><b>Lăbuțele dinainte</b>.</span> La capătul șirului de culori poți alege tu două culori.</p></div></details>
+<details><summary>Schimbi un afiș salvat</summary><div class="in"><p>Apasă din nou <b class="bt">Afiș</b> la campanie, apoi <span class="nb"><b class="bt">Editează</b>.</span> La sfârșit apasă <b class="bt">Salvează</b> și descarcă din nou JPG-ul sau PDF-ul: cel vechi nu se schimbă singur.</p></div></details>
+<details><summary>Campania nu e încă în aplicație</summary><div class="in"><p>Apasă <b class="bt"><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg> Afiș</b> sus de tot, lângă numele tău, apoi „Altă campanie, care nu e încă în aplicație”. Aici scrii tu și ziua.</p><p>După ce campania apare în aplicație, deschide afișul tot de sus și alege-o din câmpul „Campania”, de sub afiș. Sau, invers, apasă <b class="bt">Afiș</b> la campanie și alege afișul deja făcut. De atunci îl găsești și la campanie, iar ziua devine cea a campaniei.</p></div></details>
+<details><summary>Primăria nu are stemă în aplicație</summary><div class="in"><p>Caută stema pe internet, salveaz-o în telefon și apasă <span class="nb"><b class="bt">Adaugă poza</b>.</span> Data viitoare apare singură, la toată echipa.</p><p>Fără poză rămân numele primăriei, ca text, și sigla Smeura pe mijloc.</p></div></details>
+<details><summary>Vrei afișul în Poze, pe iPhone</summary><div class="in"><p>Apasă <span class="nb"><b class="bt">Descarcă JPG</b>,</span> apoi alege „Salvați imaginea”.</p></div></details>
+</section>
 <section id="reguli" class="pas"><p class="cand">Când intri prima dată sau ceva nu merge.</p><h2>Ajutor</h2>
 <details id="intri"><summary>Intri prima dată? Începe aici</summary><div class="in"><ol>
 <li>Administratorul îți face contul, cu <span class="nb">e-mailul</span> tău.</li>
@@ -139,12 +151,12 @@ ol>li{margin-bottom:7px;break-inside:avoid}ol>li::before{-webkit-print-color-adj
   let acum = 0; jos.hidden = false;
   bara.firstElementChild.setAttribute('role', 'tablist');
   tabs.forEach((t, i) => { t.id = 'tab' + (i + 1); t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', pas[i].id); pas[i].setAttribute('role', 'tabpanel'); pas[i].setAttribute('aria-labelledby', t.id); });
-  const arata = n => { acum = n; inapoi.disabled = n === 0; inainte.disabled = n === pas.length - 1; inainte.textContent = n === 3 ? 'Ajutor' : 'Pasul următor'; jos.querySelector('span').textContent = n < 4 ? `${n + 1} din 4` : 'Ajutor'; pas.forEach((p, i) => p.hidden = i !== n); tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; }); };
+  const arata = n => { acum = n; inapoi.disabled = n === 0; inainte.disabled = n === pas.length - 1; inainte.textContent = ['Afiș', 'Ajutor', 'Ajutor'][n - 3] || 'Pasul următor'; jos.querySelector('span').textContent = n < 4 ? `${n + 1} din 4` : ['Afiș', 'Ajutor'][n - 4]; pas.forEach((p, i) => p.hidden = i !== n); tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; }); };
   /* la alt pas, pagina se întoarce la începutul lui */
   const mergi = n => { arata(n); history.replaceState(null, '', '#' + pas[n].id); const y = bara.previousElementSibling.offsetTop + bara.previousElementSibling.offsetHeight; if (scrollY > y) scrollTo(0, y); };
   tabs.forEach((t, i) => {
     t.onclick = e => { e.preventDefault(); mergi(i); };
-    t.onkeydown = e => { const k = { ArrowRight:(i + 1) % 5, ArrowLeft:(i + 4) % 5, Home:0, End:4, ' ':i }[e.key]; if (k === undefined) return; e.preventDefault(); mergi(k); tabs[k].focus({ preventScroll:true }); };
+    t.onkeydown = e => { const k = { ArrowRight:(i + 1) % 6, ArrowLeft:(i + 5) % 6, Home:0, End:5, ' ':i }[e.key]; if (k === undefined) return; e.preventDefault(); mergi(k); tabs[k].focus({ preventScroll:true }); };
   });
   inapoi.onclick = () => mergi(acum - 1); inainte.onclick = () => mergi(acum + 1);
   /* linkurile directe (de exemplu #culori) deschid pasul și explicația potrivită */

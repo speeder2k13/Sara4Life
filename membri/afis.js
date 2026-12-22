@@ -104,6 +104,25 @@ function labuta(c, x, y, s, r) {
   for (const [a, b, rx, ry, g] of [[-25, -4, 7.5, 10.5, -28], [-10, -20, 8, 11.5, -9], [10, -20, 8, 11.5, 9], [25, -4, 7.5, 10.5, 28]]) { c.beginPath(); c.ellipse(a, b, rx, ry, g * Math.PI / 180, 0, 7); c.fill(); }
   c.restore();
 }
+/* lăbuțele: 0 = așezarea din șablon; alt număr = o așezare la întâmplare, mereu aceeași pentru același număr, deci la fel pe orice telefon și în JPG sau PDF.
+   Cad doar unde e loc liber: nu peste text, sigle, pete albe sau animale. */
+const LABE = [[730, 978, .62, 48], [792, 950, .62, 62], [858, 972, .62, 52], [536, 214, .7, -16], [588, 286, .7, -32]];
+export function labute(nr, { contur, dreapta }, primarie, stema, pete) {
+  if (!nr) return LABE;
+  let s = nr >>> 0; const sansa = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const j = stema ? 134 : primarie ? 73 : 90; // jumătate din lățimea siglelor din stânga sus
+  const ocupat = [[260 - j, 50, 260 + j, 250], [72, 225, 448, 305], [50, 355, 1030, 458], dreapta ? [420, 455, 1030, 508] : [50, 455, 660, 508], [684, 552, 1040, 920], ...(primarie ? [[56, 20, 464, 112]] : [])];
+  const c = document.createElement('canvas').getContext('2d'), pusa = [], cate = 5 + Math.floor(sansa() * 5);
+  for (let i = 0; i < 900 && pusa.length < cate; i++) {
+    const m = .5 + sansa() * .35, r = 36 * m, x = r + 8 + sansa() * (L - 2 * r - 16), y = r + 40 + sansa() * 1050, unghi = Math.round(sansa() * 140 - 70);
+    if (ocupat.some(([a, b, d, e]) => x + r + 8 > a && x - r - 8 < d && y + r + 8 > b && y - r - 8 < e)) continue;
+    if (pusa.some(p => Math.hypot(p[0] - x, p[1] - y) < r + 36 * p[2] + 16)) continue;
+    if (contur.some((v, k) => Math.abs(k * 20 - x) < r + 14 && v < y + r + 8)) continue;
+    if (pete.some(p => Array.from({ length:17 }, (_, k) => k ? [x + (r + 8) * Math.cos(k * Math.PI / 8), y + (r + 8) * Math.sin(k * Math.PI / 8)] : [x, y]).some(q => c.isPointInPath(p, ...q)))) continue;
+    pusa.push([x, y, m, unghi]);
+  }
+  return pusa;
+}
 /* simboluri de 24 × 24: [contur, grosimea liniei]; fără grosime, conturul e umplut */
 const SIMBOL = {
   loc:[['M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z']],
@@ -118,7 +137,7 @@ const SIMBOL = {
 function simbol(c, n, x, y, m) { c.save(); c.translate(x, y); c.scale(m / 24, m / 24); c.lineJoin = 'round'; for (const [d, w, cap] of SIMBOL[n]) { const p = new Path2D(d); if (w) { c.lineWidth = w; c.lineCap = cap || 'round'; c.strokeStyle = c.fillStyle; c.stroke(p); } else c.fill(p); } c.restore(); }
 const CONDITII = [['hrana', 'Nemâncat de 12 ore'], ['cusca', 'Adus în cușcă, cutie, lesă sau ham'], ['f', 'Femele peste 6 luni, care nu alăptează'], ['m', 'Masculi de cel puțin 12 luni'], ['laba', 'Rasă comună']];
 
-/* d: { loc, data, orar, tel:[{ nr, nume }], primarie, stema (adresa imaginii sau gol), poza, culoare } */
+/* d: { loc, data, orar, tel:[{ nr, nume }], primarie, stema (adresa imaginii sau gol), poza, culoare, labe (0 sau numărul așezării lăbuțelor) } */
 /* cv: pânza pe care se desenează; previzualizarea folosește mereu aceeași pânză, fiindcă iPhone-ul are memorie puțină pentru ele */
 export async function deseneaza(d, scara = 2, cv = document.createElement('canvas')) {
   const P = POZE.find(p => p.id === d.poza) || POZE[0], K = culori(d.culoare), stema = d.primarie && d.stema;
@@ -126,8 +145,9 @@ export async function deseneaza(d, scara = 2, cv = document.createElement('canva
   cv.width = L * scara; cv.height = H * scara;
   const c = cv.getContext('2d', { alpha:false }); c.scale(scara, scara); c.imageSmoothingQuality = 'high';
   c.save(); c.scale(L, H); const g = c.createLinearGradient(0, 0, .55, 1); g.addColorStop(0, K.sus); g.addColorStop(1, K.jos); c.fillStyle = g; c.fillRect(0, 0, 1, 1); c.restore();
-  c.save(); c.globalAlpha = .1; c.fillStyle = K.text; [[730, 978, .62, 48], [792, 950, .62, 62], [858, 972, .62, 52], [536, 214, .7, -16], [588, 286, .7, -32]].forEach(l => labuta(c, ...l)); c.restore();
-  for (const p of [new Path2D(PATA_SUS), new Path2D(pataJos(P.contur, P.dreapta ? 24 : 0))]) { umbra(c, p); c.fillStyle = '#fff'; c.fill(p); }
+  const pete = [new Path2D(PATA_SUS), new Path2D(pataJos(P.contur, P.dreapta ? 24 : 0))];
+  c.save(); c.globalAlpha = .1; c.fillStyle = K.text; labute(d.labe, P, !!d.primarie, !!st, pete).forEach(l => labuta(c, ...l)); c.restore();
+  for (const p of pete) { umbra(c, p); c.fillStyle = '#fff'; c.fill(p); }
   c.drawImage(logo, 730, 16, 290, 290);
 
   /* stânga sus: primăria, stema lângă Smeura, textul dedesubt; fără stemă, Smeura rămâne singură, pe mijloc */
@@ -187,12 +207,15 @@ export async function pdf(cv) {
   const x = n; pune(`xref\n0 6\n0000000000 65535 f \n${loc.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
   return new Blob(buc, { type:'application/pdf' });
 }
-/* o poză aleasă de pe telefon, micșorată cât să poată fi ținută minte */
+/* o poză aleasă de pe telefon, micșorată cât să se poată salva */
 export async function stemaDinFisier(f) {
   const u = URL.createObjectURL(f);
   try {
     const i = await new Promise((da, nu) => { const i = new Image(); i.onload = () => da(i); i.onerror = () => nu(new Error('imagine')); i.src = u; });
-    const a = i.naturalWidth || 400, b = i.naturalHeight || 400, k = 400 / Math.max(a, b), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(a * k)); cv.height = Math.max(1, Math.round(b * k));
-    const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(i, 0, 0, cv.width, cv.height); return cv.toDataURL('image/png');
+    const a = i.naturalWidth || 400, b = i.naturalHeight || 400, cv = document.createElement('canvas');
+    for (let m = 400; ; m -= 60) { // o stemă încape într-un document Firestore; regulile primesc cel mult 400.000 de caractere
+      const k = m / Math.max(a, b); cv.width = Math.max(1, Math.round(a * k)); cv.height = Math.max(1, Math.round(b * k));
+      const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(i, 0, 0, cv.width, cv.height); const s = cv.toDataURL('image/png'); if (s.length <= 4e5 || m < 100) return s;
+    }
   } finally { URL.revokeObjectURL(u); }
 }

@@ -27,7 +27,7 @@ h1,h2{font-family:var(--h);font-weight:800;letter-spacing:-.02em;line-height:1.1
 header{background:#fff;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:52px;flex-wrap:wrap;padding-top:5px;padding-bottom:5px}
 header img{height:42px}header strong{font:800 20px var(--h);margin-right:auto}
-#cine{color:var(--soft);font-size:14px}header nav{display:flex;gap:6px}header nav .b{min-height:38px;padding:5px 14px;font-size:15px}header .rot{display:inline-flex;align-items:center;justify-content:center}header nav .rot{padding:5px 9px}header a.b{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}.ing{display:none}
+#cine{color:var(--soft);font-size:14px}header nav{display:flex;gap:6px}header .b{min-height:38px;padding:5px 14px;font-size:15px}#cine~nav{order:2}#bafise{order:1;margin-right:-4px;display:inline-flex;align-items:center;gap:6px}header .rot{display:inline-flex;align-items:center;justify-content:center}header nav .rot{padding:5px 9px}header a.b{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}.ing{display:none}
 #login{max-width:400px;margin:7vh auto;background:#fff;border-radius:24px;padding:30px 26px}
 #login img{height:130px;display:block;margin:0 auto 18px}#login h1{font-size:26px;text-align:center}
 label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}
@@ -102,12 +102,20 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 #fst{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#fst img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:9px;padding:3px}#fst p{margin:0;flex:1 1 150px}#fst .b{padding:6px 14px;font-size:14px}
 .alege{display:flex;gap:8px;flex-wrap:wrap}.alege button{padding:0;border:2px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}.alege button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 #fpz button{width:calc(20% - 6.4px);aspect-ratio:1.25;display:flex;align-items:flex-end}#fpz img{width:100%;display:block}
-.sir{display:flex;align-items:center;gap:6px}.sir>button{flex:0 0 38px;height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1;font-weight:700}.sir>button:disabled{opacity:.3}
+.cap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.cap .lnk{padding:0;min-height:0;font-size:14px}
+#fdes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#fdes .b{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;padding-left:6px;padding-right:6px;white-space:nowrap}#fdes #fedit{flex:1 0 100%}#fdes svg{flex:none}#flegw{flex:1 0 100%}#flegw label{margin-top:4px}#daf:not(.vezi) #fdes{display:none}
+#daf.vezi{width:min(520px,calc(100vw - 20px))}#daf.vezi .col{display:block}#daf.vezi .col>:first-child,#daf.vezi #fsalv,#daf.vezi #fdel{display:none}#daf.vezi #fcv{width:min(100%,calc((100dvh - 322px)*.7068));margin:auto}
+.lx{display:flex;width:100%;gap:10px;align-items:center;justify-content:space-between;text-align:left;min-height:52px;padding:8px 14px;margin-top:8px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:700}.lx small{flex:none;font-weight:700;color:var(--soft)}.lx small.ok{color:var(--ok)}.lx.nou{border-style:dashed}
+.sir{display:flex;align-items:center;gap:6px}.sir>button{flex:0 0 38px;height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1;font-weight:700}.sir>button:disabled{opacity:.3}.sir>#flb{display:flex;align-items:center;justify-content:center;flex-basis:54px;height:54px;border:2px solid var(--ink)}
 #fcu{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px;-webkit-overflow-scrolling:touch}#fcu::-webkit-scrollbar{display:none}#fcu button{flex:0 0 54px;height:64px}#fcu .prop{flex-basis:78px;font-weight:700;font-size:13px;line-height:1.15;color:var(--ink)}
 .doua{display:flex;gap:10px;align-items:flex-end;margin-top:10px}.doua label{flex:1;margin:0;font-size:13px}.doua input{display:block;height:46px;padding:4px;margin-top:4px;cursor:pointer}.doua .b{padding:0;flex:0 0 46px;height:46px}
-@media (pointer:coarse){.sir>button{display:none}}
-@media (max-width:800px){#daf .col{display:block}#fprev{position:static}#fpz button{width:calc(33.33% - 5.4px)}}
+@media (pointer:coarse){.sir>button:not(#flb){display:none}}
+@media (max-width:480px){#fdes .b{font-size:15px}}
+@media (max-width:374px){#fdes .b{font-size:14px;gap:4px;padding-left:2px;padding-right:2px}}
+@media (max-width:800px){.sum h2{gap:6px 8px}.sum h2 .b{padding:4px 11px}#daf .col{display:block}#fprev{position:static}#fpz button{width:calc(33.33% - 5.4px)}}
 @media screen and (max-width:800px){
+ /* pe telefon, „Afiș” stă pe rândul de sus, înainte de nume */
+ #bafise{order:0;margin:0;min-height:44px;font-size:14px}#cine{max-width:calc(100vw - 293px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  header nav{width:100%;gap:6px;flex-wrap:wrap}header nav .b{flex:1 1 auto;min-height:44px;padding:6px 7px;font-size:14px}header nav .rot{flex:0 0 44px}.lat{display:none}.ing{display:inline}.sum{padding:12px 14px}.rest{font-size:15px}.tab{flex:1 1 140px}
  .tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto}.tools .b.p,.tools input,.cine2{grid-column:1/-1}.tools>.b:not(.p){padding:9px 13px}.cine2 .b{padding:4px 6px}.tools .b.p{min-height:48px}.tools select{width:100%}
  #list table,#list tbody{display:block}
@@ -124,7 +132,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
  tr.r .c8{grid-column:4;grid-row:1/6;display:flex;flex-direction:column;gap:6px;align-items:stretch}
  tr.r .c8 .b{min-height:42px;padding:2px 6px!important;justify-content:center;border-radius:11px;font-size:13px;white-space:normal;line-height:1.1}tr.r .c8 .k{font-size:12px;letter-spacing:-.02em;padding:2px!important}
 }
-@media (pointer:coarse){header nav .b{min-height:44px}header nav .rot{min-width:44px}}
+@media (pointer:coarse){header .b{min-height:44px}header nav .rot{min-width:44px}}
 @media screen and (max-width:360px){.wrap{padding:0 9px}header nav{gap:4px}header nav .b{padding:6px 4px}.tools .b{padding:8px 6px}tr.r{grid-template-columns:18px minmax(0,1fr) 62px 58px;gap:0 6px}}
 @media print{
  @page{size:A4 landscape;margin:10mm}
@@ -148,7 +156,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 </main>
 
 <div id="app" hidden>
-  <header><div class="wrap"><img src="logo.svg" alt=""><strong>Înscrieri</strong><span id="cine"></span>
+  <header><div class="wrap"><img src="logo.svg" alt=""><strong>Înscrieri</strong><button class="b" id="bafise"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Afiș</button><span id="cine"></span>
     <nav><a class="b" href="ghid.html"><span class="lat">Cum se folosește</span><span class="ing">Ghid</span></a><button class="b" id="bneg"><span aria-hidden="true">◆ </span>Lista neagră</button><button class="b" id="bech" hidden>Echipa</button><button class="b rot" id="bset" title="Setări" aria-label="Setări"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.09 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.17-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="b" id="bout">Ieși</button></nav></div></header>
   <div id="sinc" role="status"><div class="wrap" id="sinct"></div></div>
   <div class="wrap">
@@ -211,19 +219,22 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <p class="msg" id="cm" role="alert"></p>
   <div class="act"><button type="button" class="b d" id="cdel">Șterge campania</button><button type="button" class="b" data-close>Renunță</button><button class="b p">Salvează</button></div></form></dialog>
 
+<dialog id="dx" aria-labelledby="dxt"><h2 id="dxt">Afiș pentru ce campanie?</h2><div id="xl"></div><div class="act"><button type="button" class="b" data-close>Închide</button></div></dialog>
+
 <dialog id="daf" aria-labelledby="daft"><form id="faf"><h2 id="daft">Afișul campaniei</h2><div class="col"><div>
   <p class="info" id="fdata"></p>
+  <div id="fziw"><label for="fzi">Ziua campaniei</label><input id="fzi" type="date"></div>
   <label for="floc">Unde</label><input id="floc" maxlength="70" autocomplete="off" placeholder="Slatina, Olt">
   <label for="fpri">Primăria (dacă e campanie cu o primărie)</label><input id="fpri" maxlength="90" list="fpl" autocomplete="off" placeholder="Primăria Municipiului Slatina"><datalist id="fpl"></datalist>
   <div class="info" id="fst" style="margin-top:8px"></div><input type="file" id="ffis" accept="image/*" hidden>
   <label>Telefoane pentru programări</label><div id="ftel"></div>
-  <label for="forar">Când se poate suna (nu e obligatoriu)</label><input id="forar" maxlength="50" autocomplete="off" placeholder="luni–vineri, 9:00–18:00">
+  <label for="forar">Când se poate suna (nu e obligatoriu)</label><input id="forar" maxlength="50" autocomplete="off" placeholder="gol = nu apare pe afiș">
   <label>Animalele de jos</label><div class="alege" id="fpz" role="group" aria-label="Animalele de jos"></div>
-  <label>Culoarea</label><div class="sir"><button type="button" id="fst1" aria-label="Culorile dinainte">‹</button><div class="alege" id="fcu" role="group" aria-label="Culoarea"></div><button type="button" id="fst2" aria-label="Mai multe culori">›</button></div>
+  <div class="cap"><label>Lăbuțele și culoarea</label><button type="button" class="lnk" id="flinapoi" hidden>Lăbuțele dinainte</button></div><div class="sir"><button type="button" id="flb" title="Alte lăbuțe" aria-label="Alte lăbuțe"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 11c3 0 6 3.6 6 6.3 0 2.7-3 2.7-6 2.1-3 .6-6 .6-6-2.1C6 14.6 9 11 12 11Z"/><ellipse cx="5" cy="11" rx="2" ry="2.7"/><ellipse cx="9.3" cy="6.4" rx="2.1" ry="3"/><ellipse cx="14.7" cy="6.4" rx="2.1" ry="3"/><ellipse cx="19" cy="11" rx="2" ry="2.7"/></svg></button><button type="button" id="fst1" aria-label="Culorile dinainte">‹</button><div class="alege" id="fcu" role="group" aria-label="Culoarea"></div><button type="button" id="fst2" aria-label="Mai multe culori">›</button></div>
   <div class="doua" id="fdoua" hidden><label>De sus<input type="color" id="fc1"></label><button type="button" class="b" id="fintoarce" title="Schimbă între ele" aria-label="Schimbă culorile între ele">⇄</button><label>De jos<input type="color" id="fc2"></label></div><p class="info" id="fcn" role="status" style="margin-top:8px" hidden></p></div>
-  <div id="fprev"><div id="fcv" role="img" aria-label="Cum arată afișul">Se pregătește afișul…</div></div></div>
-  <p class="msg" id="fmsg" role="alert"></p>
-  <div class="act"><button type="button" class="b" data-close style="margin-right:auto">Închide</button><button type="button" class="b" id="fpdf">PDF</button><button type="button" class="b p" id="fjpg">JPG</button></div></form></dialog>
+  <div id="fprev"><div id="fcv" role="img" aria-label="Cum arată afișul">Se pregătește afișul…</div><div id="fdes"><button type="button" class="b" id="fjpg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Descarcă JPG</button><button type="button" class="b" id="fpdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Descarcă PDF</button><button type="button" class="b" id="fedit"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Editează</button><div id="flegw"><label for="fleg">Campania</label><select id="fleg"></select></div></div></div></div>
+  <input type="hidden" id="fsel"><p class="msg" id="fmsg" role="alert"></p>
+  <div class="act"><button type="button" class="b d" id="fdel" hidden>Șterge</button><button type="button" class="b" data-close style="margin-right:auto">Închide</button><button class="b p" id="fsalv">Salvează</button></div></form></dialog>
 
 <dialog id="dm" aria-labelledby="dmt"><form id="fm"><h2 id="dmt">Text SMS și ore</h2>
   <label for="mt">Textul mesajului</label><textarea id="mt" maxlength="800" style="min-height:210px" required></textarea>
@@ -297,7 +308,7 @@ const umple = (s, c, r) => { const v = { data:zi(c.data), zi:c.data.slice(8) + '
 const smsText = (c, r) => (schimbat(c, r) ? 'NOU! ' : '') + umple(c.sms || SMS, c, r);
 const err = e => e?.code === 'not-found' ? 'Înscrierea a fost ștearsă între timp de un coleg.' : e?.code === 'permission-denied' ? 'Nu ai voie să faci asta. Verifică dacă ești în echipă.' : 'Nu s-a salvat. Verifică internetul și încearcă din nou.';
 
-let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, deTrimisN = 0;
+let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, liberi = [], editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, deTrimisN = 0;
 
 /* ---- cont ---- */
 /* regulile Firestore știu cine e master și cine e administrator; aplicația doar le întreabă */
@@ -359,7 +370,7 @@ $('puit').onclick = async () => {
 };
 
 /* ---- date ---- */
-function stop() { off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; neagra = null; legat = pierdut = false; sel = null; me = null; admin = master = false; roluri = {}; document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = $('nl').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
+function stop() { off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; neagra = null; liberi = []; legat = pierdut = false; sel = null; me = null; Object.keys(steme).forEach(k => delete steme[k]); admin = master = false; roluri = {}; document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = $('nl').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
 const lost = e => { console.error(e); if (!me) return; pierdut = true; sinc(); if (e.code === 'permission-denied') { rows = {}; camps = []; $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = ''; document.querySelectorAll('dialog[open]').forEach(d => d.close()); } $('gol').hidden = false; $('gol').textContent = e.code === 'permission-denied' ? 'Nu mai ai acces la date. Vorbește cu administratorul.' : 'S-a întrerupt legătura cu baza de date. Reîncarcă pagina.'; $('camp').hidden = true; };
 function start() {
   off.push(onSnapshot(collection(db, 'campanii'), { includeMetadataChanges:true }, s => {
@@ -371,6 +382,8 @@ function start() {
     draw();
   }, lost));
   off.push(onSnapshot(collection(db, 'membri'), s => { team = s.docs.map(d => ({ mail:d.id, ...d.data() })); drawTeam(); const m = team.find(t => t.mail === me?.mail); if (m) { me.nume = m.nume; $('cine').textContent = m.nume; } }, e => admin ? lost(e) : console.error(e)));
+  /* afișele făcute înainte să existe campania în aplicație */
+  off.push(onSnapshot(collection(db, 'afise'), s => { liberi = s.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:'estimate' }) })).sort((a, b) => a.data.localeCompare(b.data)); if ($('dx').open) drawAfise(); }, e => { console.error(e); liberi = []; }));
   /* dacă lista neagră nu se poate citi, înscrierile merg mai departe, dar formularul spune că numărul nu e verificat */
   off.push(onSnapshot(collection(db, 'neagra'), s => { neagra = new Map(s.docs.map(d => [d.id, { id:d.id, ...d.data({ serverTimestamps:'estimate' }) }])); drawNeagra(); draw(); }, e => { console.error(e); neagra = null; if (me) { drawNeagra(); draw(); } }));
 }
@@ -415,11 +428,11 @@ function draw() {
   const c = cur(); if (c) listen(c.id); $('camp').hidden = !c; $('gol').hidden = !!c;
   if (!c) { $('gol').textContent = 'Nu e nicio campanie deschisă. Apasă „+ Campanie nouă” și pune data, locul și ținta.'; return; }
   const x = calc(c), bun = x.n - x.faraLoc, max = Math.max(x.n, c.tinta);
-  $('sum').innerHTML = `<h2>${esc(unde(c))}, ${zi(c.data)} <button class="b" id="bedit">Modifică</button> <button class="b" id="bsms">Text SMS și ore</button>${c.data >= azi() ? ' <button class="b" id="bafis">Fă afișul</button>' : ''}</h2>
+  $('sum').innerHTML = `<h2>${esc(unde(c))}, ${zi(c.data)} <button class="b" id="bedit">Modifică</button> <button class="b" id="bsms">Text SMS și ore</button>${c.afis || c.data >= azi() ? ' <button class="b" id="bafis">Afiș</button>' : ''}</h2>
     <div class="tot">${x.n}<small> din ${ani(c.tinta)}</small></div><div class="rest ${x.rest <= 0 ? 'plin' : ''}">${x.rest > 0 ? 'Mai ' + (x.rest === 1 ? 'e ' : 'sunt ') + locuri(x.rest) : x.rest === 0 ? 'Listă plină' : 'Peste țintă cu ' + ani(-x.rest)}</div>
     <div class="bar"><i style="width:${bun / max * 100}%"></i><i style="width:${(x.n - bun) / max * 100}%"></i></div>
     <div class="det">Câini: <b>${x.caini}</b> · Pisici: <b>${x.pisici}</b> · Persoane: <b>${x.pers}</b> · Animale confirmate: <b>${x.conf}</b>${x.abs ? ` · Nu au venit: <b>${x.abs === 1 ? '1 persoană' : `${x.abs} ${de(x.abs)}persoane`}, ${ani(x.absAni)}</b>` : ''}</div>`;
-  $('bedit').onclick = () => openCamp(c); $('bsms').onclick = () => openM(c); if ($('bafis')) $('bafis').onclick = () => openAfis(c);
+  $('bedit').onclick = () => openCamp(c); $('bsms').onclick = () => openM(c); if ($('bafis')) $('bafis').onclick = () => afisLa(c);
   $('warn').hidden = x.rest >= 0; $('warn').classList.toggle('bun', !x.faraLoc);
   $('warn').textContent = x.rest >= 0 ? '' : x.faraLoc ? `Atenție! Ai depășit ținta cu ${ani(-x.rest)}. ${x.faraLoc === 1 ? 'Animalul cu roșu nu are loc.' : `Cele ${ani(x.faraLoc)} cu roșu nu au loc.`}` : `Lista e plină. Ținta e depășită cu ${ani(-x.rest)}, dar toți cei înscriși au loc.`;
   /* numerele de pe comutator: persoane, fără cei care au renunțat, ca la „Persoane” */
@@ -497,7 +510,7 @@ const deIntrebatNume = () => { const v = $('inume').value, k = String(cuvinte(v)
 $('inume').addEventListener('change', () => { info(); const l = deIntrebatNume(); if (l.length && $('di').open) avertizeaza(l, false, true); });
 $('itel').addEventListener('blur', () => { $('itelw').hidden = !telGresit($('itel').value); });
 $('badd').onclick = () => openIns(null);
-const scrie = p => { deTrimisN++; sinc(); return p.catch(e => { console.error(e); alert(err(e)); }).finally(() => { deTrimisN--; sinc(); }); };
+const scrie = (p, text) => { deTrimisN++; sinc(); return p.catch(e => { console.error(e); alert(text?.(e) || err(e)); }).finally(() => { deTrimisN--; sinc(); }); };
 $('fi').onsubmit = e => {
   e.preventDefault(); const { r, c } = editI, v = { nume:$('inume').value.trim(), telefon:$('itel').value.trim(), localitate:$('iloc').value.trim(), caini:+$('ic').value || 0, pisici:+$('ip').value || 0, comentarii:$('icom').value.trim(), stare:$('ist').value };
   if (!v.nume || !v.localitate || digits(v.telefon).length < 6) { $('im').textContent = 'Completează numele, telefonul și localitatea.'; return; }
@@ -700,41 +713,58 @@ $('bxls').onclick = () => scoate('Ce pui în Excel?', () => {
 });
 function descarca(f) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); }
 
-/* ---- afișul campaniei: se face pe telefon și nu se trimite nicăieri. Ce s-a completat rămâne doar pe acest telefon:
-   afișele până la „Ieși”, iar stemele adăugate și după, ca să apară singure la următoarea campanie cu aceeași primărie. ---- */
-let A = null, editA = null, afisT = 0, afisNr = 0;
+/* ---- afișul campaniei: la campanie se salvează doar datele (câmpul „afis”), iar afișul se desenează din ele, deci ziua e mereu cea a campaniei.
+   Stemele adăugate stau în colecția „steme”, pentru toată echipa. ---- */
+let A = null, editA = null, afisT = 0, afisNr = 0, stemaT = 0;
 const afisCv = document.createElement('canvas');
-const tine = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)) || {}; localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return v === undefined ? {} : false; } };
+const steme = {}; // cheia primăriei → imaginea, sau '' dacă nu are
+/* ce s-a completat pe acest dispozitiv înainte ca afișele să se salveze la campanie */
+const vechi = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
 const frumos = t => { const d = normTel(t); return /^0\d{9}$/.test(d) ? d.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') : t.trim(); };
 const ziua = c => new Date(c.data + 'T12:00').toLocaleDateString('ro-RO', { weekday:'long', day:'numeric', month:'long' });
-const campA = () => camps.find(c => c.id === editA?.c);
-async function openAfis(c) {
-  const t = tine('s4l-afise'), v = t[c.id], u = t.ultimul || {};
-  editA = { c:c.id, poza:v?.poza, culoare:v?.culoare, fara:v?.fara || '' };
-  $('fdata').textContent = `Ziua vine din campanie: ${ziua(c)}. Se schimbă de la „Modifică”.`;
-  $('floc').value = v && v.locC === c.loc ? v.loc : c.loc; $('fpri').value = v?.primarie || ''; $('forar').value = v ? v.orar : u.orar || ''; $('fmsg').textContent = '';
+/* de unde e afișul: campania (editA.c) sau un afiș liber (editA.l), cu ziua scrisă de mână */
+const campA = () => camps.find(c => c.id === editA?.c), liberA = () => liberi.find(l => l.id === editA?.l), ziA = () => editA.c ? campA()?.data : $('fzi').value;
+const PROGRAM = 'luni–vineri, 09:00–16:00'; // la afișele noi; dacă omul îl șterge, rămâne șters
+const AFIS_REGULI = 'Administratorul trebuie să publice întâi regulile noi în Firebase.';
+const vezi = da => { $('daf').classList.toggle('vezi', da); $('daf').scrollTop = 0; };
+async function openAfis(cId, lId) {
+  editA = { c:cId || null, l:lId || null }; const c = campA(), l = liberA(), are = c?.afis || l?.afis;
+  const v = are || c && vechi('s4l-afise')[c.id], u = camps.filter(k => k.afis && k.id !== cId).at(-1)?.afis || {};
+  Object.keys(steme).forEach(k => { if (!steme[k]) delete steme[k]; }); // poate a adăugat-o între timp un coleg
+  Object.assign(editA, { baza:semnA(are, l?.data), poza:v?.poza, culoare:v?.culoare, fara:v?.fara || '', labe:v?.labe || 0, labeV:[] });
+  $('daft').textContent = c ? `Afiș: ${c.loc}, ${zi(c.data)}` : l ? `Afiș: ${l.afis.loc}, ${zi(l.data)}` : 'Afiș nou'; $('fziw').hidden = !!c; $('fzi').value = l?.data || ''; $('fdel').hidden = $('flegw').hidden = !l;
+  $('fdata').textContent = c ? `Ziua vine din campanie: ${ziua(c)}. Se schimbă de la „Modifică”.` : 'Afișul nu e pus la o campanie din aplicație. După ce îl salvezi, poți alege campania.';
+  $('fleg').innerHTML = '<option value="">Fără campanie. Alege una…</option>' + camps.filter(k => k.data >= azi()).map(k => `<option value="${esc(k.id)}">${esc(k.loc)}, ${zi(k.data)}${k.afis ? ' (are deja afiș)' : ''}</option>`).join('');
+  $('floc').value = !v ? c?.loc || '' : !c || v.locC === c.loc ? v.loc : c.loc; $('fpri').value = v?.primarie || ''; $('forar').value = are ? v.orar : v?.orar || PROGRAM; $('fmsg').textContent = '';
   const tel = v?.tel || u.tel || [{ nr:'', nume:me.nume }];
   $('ftel').innerHTML = [0, 1, 2].map(i => `<div class="tl"><input type="tel" maxlength="20" autocomplete="off" placeholder="Telefon ${i + 1}" aria-label="Telefonul ${i + 1}" value="${esc(tel[i]?.nr)}"><input maxlength="30" autocomplete="off" autocapitalize="words" placeholder="Numele" aria-label="Numele de lângă telefonul ${i + 1}" value="${esc(tel[i]?.nume)}"></div>`).join('');
   $('fst').innerHTML = $('fpz').innerHTML = $('fcu').innerHTML = ''; $('fcv').textContent = 'Se pregătește afișul…'; $('fjpg').disabled = $('fpdf').disabled = true;
-  $('daf').showModal(); $('daf').scrollTop = 0;
-  try { A ||= await import('./afis.js?v=2'); } catch (e) { console.error(e); $('fcv').textContent = 'Afișul nu s-a încărcat. Verifică internetul, închide și încearcă din nou.'; return; }
-  if (editA?.c !== c.id || !$('daf').open) return;
+  $('daf').showModal(); vezi(!!are);
+  try { A ||= await import('./afis.js?v=3'); } catch (e) { console.error(e); $('fcv').textContent = 'Afișul nu s-a încărcat. Verifică internetul, închide și încearcă din nou.'; return; }
+  if (editA?.c !== (cId || null) || editA.l !== (lId || null) || !$('daf').open) return;
   /* fiecare campanie pornește cu altă poză și altă culoare */
-  if (!A.POZE.some(p => p.id === editA.poza)) editA.poza = A.POZE[camps.indexOf(campA()) % A.POZE.length].id;
+  if (!A.POZE.some(p => p.id === editA.poza)) editA.poza = A.POZE[(c ? camps.indexOf(c) : camps.length + liberi.length) % A.POZE.length].id;
   if (!A.CULORI.some(k => k.id === editA.culoare) && !A.PROPRIU.test(editA.culoare)) editA.culoare = A.POZE.find(p => p.id === editA.poza).culoare;
-  $('fpl').innerHTML = [...new Set(['Primăria Municipiului Slatina', ...Object.values(tine('s4l-steme')).map(s => s.nume)])].map(n => `<option value="${esc(n)}">`).join('');
+  $('fpl').innerHTML = [...new Set(['Primăria Municipiului Slatina', ...camps.map(k => k.afis?.primarie).filter(Boolean)])].map(n => `<option value="${esc(n)}">`).join('');
   $('fpz').innerHTML = A.POZE.map(p => `<button type="button" data-poza="${p.id}" aria-label="${p.nume}"><img src="afis/${p.id}-mic.webp" alt=""></button>`).join('');
   $('fcu').innerHTML = A.CULORI.map(k => A.culori(k.id)).map(k => `<button type="button" data-cul="${k.id}" title="${k.nume}" aria-label="${k.nume}" style="background:linear-gradient(160deg,${k.sus},${k.jos})"></button>`).join('') + '<button type="button" class="prop" data-cul="propriu">Alege tu culorile</button>';
-  arataCuloarea();
-  afis();
+  arataCuloarea(); afis(); curat($('faf'));
 }
-/* stema: cea adăugată pe acest telefon, altfel cea știută de aplicație */
-const stemaA = () => { const p = $('fpri').value, k = A.cheie(p); return k ? { k, img:tine('s4l-steme')[k]?.img || A.stemaStiuta(p) } : { k, img:'' }; };
-const dateA = () => { const s = stemaA(); return { loc:$('floc').value.trim(), data:ziua(campA()), orar:$('forar').value.trim(), primarie:$('fpri').value.trim(), stema:editA.fara === s.k ? '' : editA.temp?.k === s.k ? editA.temp.img : s.img, poza:editA.poza, culoare:editA.culoare,
+/* cum arată datele salvate, ca să se vadă dacă le-a schimbat între timp un coleg */
+const semnA = (a, data = '') => a ? JSON.stringify([data, a.loc, a.locC, a.primarie, a.orar, a.poza, a.culoare, a.fara, a.labe || 0, (a.tel || []).map(t => [t.nr, t.nume])]) : '';
+/* stema: cea adăugată de echipă, altfel cea știută de aplicație; caut = încă se întreabă baza de date */
+const stemaA = () => { const p = $('fpri').value, k = A.cheie(p); return { k, img:k ? steme[k] || A.stemaStiuta(p) : '', caut:!!k && steme[k] === undefined }; };
+function cautaStema(k) {
+  clearTimeout(stemaT); stemaT = setTimeout(async () => {
+    let img = ''; try { const s = await getDoc(doc(db, 'steme', k.replace(/ /g, '-'))); if (s.exists()) img = s.data().img; } catch (e) { console.error(e); }
+    if (!me) return; steme[k] ??= img; afis();
+  }, 300);
+}
+const dateA = () => { const s = stemaA(); return { loc:$('floc').value.trim(), data:ziA() ? ziua({ data:ziA() }) : '…', orar:$('forar').value.trim(), primarie:$('fpri').value.trim(), stema:editA.fara === s.k ? '' : s.img, poza:editA.poza, culoare:editA.culoare, labe:editA.labe,
   tel:[...$('ftel').children].map(r => ({ nr:frumos(r.children[0].value), nume:r.children[1].value.trim() })).filter(t => t.nr) }; };
 function arataStema(d) {
-  const s = stemaA(), are = s.img || editA.temp?.k === s.k && editA.temp.img;
-  const h = !d.primarie ? '<p>Fără primărie, pe afiș rămâne doar sigla Smeura.</p>' : !s.k ? '<p>Scrie și numele localității.</p>' : d.stema ? `<img src="${esc(d.stema)}" alt="Stema"><p>Stema apare lângă sigla Smeura.</p><button type="button" class="b" data-st="alege">Schimbă</button><button type="button" class="b d" data-st="scoate">Scoate</button>` :
+  const s = stemaA(), are = s.img;
+  const h = !d.primarie ? '<p>Fără primărie, pe afiș rămâne doar sigla Smeura.</p>' : !s.k ? '<p>Scrie și numele localității.</p>' : s.caut && !are ? '<p>Caut stema…</p>' : d.stema ? `<img src="${esc(d.stema)}" alt="Stema"><p>Stema apare lângă sigla Smeura.</p><button type="button" class="b" data-st="alege">Schimbă</button><button type="button" class="b d" data-st="scoate">Scoate</button>` :
     are ? '<p>Stema e scoasă. Numele primăriei rămâne ca text, cu Smeura pe mijloc.</p><button type="button" class="b" data-st="pune">Pune stema</button>' : '<p>Nu am stema acestei primării. Fără ea, numele rămâne ca text, cu Smeura pe mijloc.</p><button type="button" class="b" data-st="alege">Adaugă poza</button>';
   if ($('fst').dataset.h !== h || !$('fst').innerHTML) { $('fst').dataset.h = h; $('fst').innerHTML = h; }
 }
@@ -748,24 +778,71 @@ function arataPropriu() {
 }
 $('fcu').addEventListener('scroll', sageti);
 function afis() {
-  if (!A || !campA() || !$('daf').open) return;
+  if (!A || editA.c && !campA() || !$('daf').open) return;
   const d = dateA(); arataStema(d);
   $('fpz').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.poza === editA.poza)); $('fcu').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cul === (A.PROPRIU.test(editA.culoare) ? 'propriu' : editA.culoare)));
   arataPropriu();
-  const t = tine('s4l-afise'), c = campA(), tel = [...$('ftel').children].map(r => ({ nr:r.children[0].value, nume:r.children[1].value }));
-  t[c.id] = { loc:$('floc').value, locC:c.loc, primarie:d.primarie, orar:d.orar, tel, poza:d.poza, culoare:d.culoare, fara:editA.fara }; t.ultimul = { orar:d.orar, tel }; tine('s4l-afise', t);
+  $('fsel').value = [editA.poza, editA.culoare, editA.fara, editA.labe].join('|'); $('flinapoi').hidden = !editA.labeV.length; arataNes(); const s = stemaA(); if (s.caut) cautaStema(s.k); else clearTimeout(stemaT);
   clearTimeout(afisT); const nr = ++afisNr;
   afisT = setTimeout(async () => {
-    try { await A.deseneaza(d, 1, afisCv); if (nr !== afisNr) return; if (!afisCv.isConnected) $('fcv').replaceChildren(afisCv); $('fjpg').disabled = $('fpdf').disabled = false; }
+    try { await A.deseneaza(d, 1, afisCv); if (nr !== afisNr) return; if (!afisCv.isConnected) $('fcv').replaceChildren(afisCv); $('fjpg').disabled = $('fpdf').disabled = stemaA().caut; }
     catch (e) { console.error(e); if (nr === afisNr) { $('fcv').textContent = 'Afișul nu s-a încărcat. Verifică internetul și încearcă din nou.'; } }
   }, 120);
 }
-$('faf').onsubmit = e => e.preventDefault();
+/* după salvare, fereastra arată afișul; dacă salvarea nu reușește, scrie() anunță, iar afișul se poate lua oricum */
+function salveazaAfis() {
+  const c = campA(), l = liberA(), d = dateA(), data = c ? '' : $('fzi').value, m = $('fmsg');
+  if (editA.c && !c) { m.textContent = 'Campania a fost ștearsă între timp.'; return; }
+  if (!c && !data) { m.textContent = 'Alege ziua campaniei.'; $('fzi').focus(); return; }
+  if (!d.loc) { m.textContent = 'Scrie unde e campania.'; $('floc').focus(); return; }
+  if (!d.tel.length) { m.textContent = 'Pune cel puțin un număr de telefon.'; $('ftel').querySelector('input').focus(); return; }
+  const rau = d.tel.map(t => [t.nr, telGresit(t.nr)]).find(x => x[1]); if (rau && !confirm(`Numărul ${rau[0]} ${rau[1]}.\n\nÎl lași așa pe afiș?`)) return;
+  const v = { loc:d.loc, locC:c?.loc || '', primarie:d.primarie, orar:d.orar, tel:d.tel, poza:d.poza, culoare:d.culoare, fara:editA.fara, labe:d.labe }, acum = semnA((c || l)?.afis, l?.data);
+  if (semnA(v, data) !== acum) {
+    if (acum !== editA.baza && !confirm('Un coleg a schimbat afișul între timp. Salvezi varianta ta peste a lui?')) return;
+    editA.baza = semnA(v, data); const text = e => e?.code === 'permission-denied' ? `Afișul nu s-a salvat. ${AFIS_REGULI} Până atunci îl poți lua ca JPG sau PDF.` : e?.code === 'not-found' ? 'Afișul nu s-a salvat: a fost șters între timp.' : '';
+    if (c) scrie(updateDoc(doc(db, 'campanii', c.id), { afis:v }), text);
+    else if (editA.l) scrie(updateDoc(doc(db, 'afise', editA.l), { data, afis:v }), text);
+    else { const n = doc(collection(db, 'afise')); editA.l = n.id; $('fdel').hidden = $('flegw').hidden = false; scrie(setDoc(n, { data, afis:v, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() }), text); }
+  }
+  $('daft').textContent = `Afiș: ${c ? c.loc : d.loc}, ${zi(c ? c.data : data)}`; m.textContent = ''; curat($('faf')); vezi(true);
+}
+$('faf').onsubmit = e => { e.preventDefault(); if (A && !$('daf').classList.contains('vezi')) salveazaAfis(); };
+$('flb').onclick = () => { editA.labeV.push(editA.labe); editA.labe = 1 + Math.floor(Math.random() * 999999); afis(); };
+$('flinapoi').onclick = () => { if (editA.labeV.length) { editA.labe = editA.labeV.pop(); afis(); } };
+$('fedit').onclick = () => { vezi(false); arataCuloarea(); };
+$('fdel').onclick = () => { const l = liberA(); if (l && confirm(`Ștergi afișul pentru ${l.afis.loc}, ${zi(l.data)}?`)) { scrie(deleteDoc(doc(db, 'afise', l.id))); $('daf').close(); } };
+/* afișul liber trece la campanie: ziua și locul devin ale ei */
+$('fleg').onchange = () => { const c = camps.find(k => k.id === $('fleg').value), l = liberA(); $('fleg').value = ''; if (c && l) leaga(l, c); };
+function leaga(l, c) {
+  if (!confirm(`Pui afișul la campania ${c.loc}, ${zi(c.data)}?${c.data !== l.data ? `\n\nPe afiș, ziua devine ${ziua(c)}.` : ''}${plain(l.afis.loc).includes(plain(c.loc)) ? '' : `\n\nAtenție: pe afiș scrie „${l.afis.loc}”. Dacă nu e bine, schimbă locul cu „Editează”.`}${c.afis ? '\n\nCampania are deja un afiș. Acela se înlocuiește.' : ''}`)) return;
+  const b = writeBatch(db), v = { ...l.afis, locC:c.loc }; b.update(doc(db, 'campanii', c.id), { afis:v }); b.delete(doc(db, 'afise', l.id)); scrie(b.commit()); $('daf').close(); $('dx').close(); c.afis = v; openAfis(c.id);
+}
+/* butonul „Afiș” din antet; dxC = campania fără afiș pentru care se alege: unul nou sau unul deja făcut */
+let dxC = null;
+function afisLa(c) { if (c.afis || !liberi.length) return openAfis(c.id); dxC = c.id; arataAfise(); }
+function arataAfise() { drawAfise(); if (!$('dx').open) $('dx').showModal(); $('dx').scrollTop = 0; }
+function drawAfise() {
+  const c = camps.find(k => k.id === dxC); $('dxt').textContent = c ? `Afiș: ${c.loc}, ${zi(c.data)}` : 'Afiș pentru ce campanie?';
+  if (c) { $('xl').innerHTML = `<button type="button" class="lx nou" data-xc="${esc(c.id)}" data-nou="1">+ Afiș nou</button><p style="margin:18px 0 0;font-weight:700">Sau alege un afiș deja făcut</p>` + liberi.map(l => `<button type="button" class="lx" data-leg="${esc(l.id)}"><span>${esc(l.afis.loc)}, ${zi(l.data)}</span><small class="ok">Alege</small></button>`).join(''); return; }
+  const rand = (k, nume, ok) => `<button type="button" class="lx" ${k}><span>${esc(nume)}</span><small class="${ok ? 'ok' : ''}">${ok ? 'Vezi afișul' : 'Fă afișul'}</small></button>`;
+  const r = c => rand(`data-xc="${esc(c.id)}"`, `${c.loc}, ${zi(c.data)}`, c.afis), trecute = camps.filter(c => c.data < azi() && c.afis).reverse();
+  $('xl').innerHTML = camps.filter(c => c.data >= azi()).map(r).join('') + liberi.map(l => rand(`data-xl="${esc(l.id)}"`, `${l.afis.loc}, ${zi(l.data)}`, true)).join('') + '<button type="button" class="lx nou" data-xl="">+ Altă campanie, care nu e încă în aplicație</button>' +
+    (trecute.length ? `<details style="margin-top:14px"><summary style="padding:10px 0;font-weight:700">Campanii trecute</summary>${trecute.map(r).join('')}</details>` : '');
+}
+$('bafise').onclick = () => { dxC = null; arataAfise(); };
+$('xl').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const c = camps.find(k => k.id === (b.dataset.xc || dxC)), l = liberi.find(l => l.id === b.dataset.leg);
+  if (b.dataset.leg) { if (c && l) leaga(l, c); return; }
+  if (c && !b.dataset.nou) return c.afis || !liberi.length ? ($('dx').close(), openAfis(c.id)) : afisLa(c);
+  $('dx').close(); openAfis(b.dataset.xc, b.dataset.xl);
+};
 $('faf').addEventListener('input', e => { if (e.target.id === 'ffis') return; if (e.target.type === 'color') editA.culoare = `${$('fc1').value}-${$('fc2').value}`; $('fmsg').textContent = ''; afis(); });
 $('faf').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  /* culoarea se schimbă odată cu poza doar dacă nu a ales omul alta */
-  if (b.dataset.poza) { const cul = id => A.POZE.find(p => p.id === id).culoare, aLui = editA.culoare !== cul(editA.poza); editA.poza = b.dataset.poza; if (!aLui) { editA.culoare = cul(editA.poza); arataCuloarea(); } afis(); }
+  /* poza schimbă doar animalele: culoarea și lăbuțele rămân cum erau */
+  if (b.dataset.poza) { editA.poza = b.dataset.poza; afis(); }
   else if (b.dataset.cul === 'propriu') { if (!A.PROPRIU.test(editA.culoare)) { const k = A.culori(editA.culoare); editA.culoare = editA.propriu || `${k.sus}-${k.jos}`; } afis(); }
   else if (b.dataset.cul) { editA.culoare = b.dataset.cul; afis(); }
   else if (b.id === 'fintoarce') { editA.culoare = editA.culoare.split('-').reverse().join('-'); afis(); }
@@ -776,21 +853,18 @@ $('faf').addEventListener('click', e => {
 $('ffis').onchange = async () => {
   const f = $('ffis').files[0], k = stemaA().k, nume = $('fpri').value.trim(); if (!f || !k) return; $('fmsg').textContent = '';
   try {
-    const img = await A.stemaDinFisier(f), t = tine('s4l-steme'); t[k] = { nume, img }; editA.fara = '';
-    if (!tine('s4l-steme', t)) { editA.temp = { k, img }; $('fmsg').textContent = 'Stema e pe afiș, dar nu mai e loc pe telefon ca s-o țin minte pentru data viitoare.'; }
+    steme[k] = await A.stemaDinFisier(f); editA.fara = '';
+    scrie(setDoc(doc(db, 'steme', k.replace(/ /g, '-')), { nume, img:steme[k], de:me.nume, deMail:me.mail, creatLa:serverTimestamp() }), e => e?.code === 'permission-denied' ? `Stema apare pe afișul acesta, dar nu s-a salvat pentru echipă. ${AFIS_REGULI}` : 'Stema nu s-a salvat pentru echipă. Verifică internetul și pune-o din nou.');
     afis();
   } catch (e) { console.error(e); $('fmsg').textContent = 'Fișierul ales nu e o poză pe care o pot citi. Încearcă un JPG sau PNG.'; }
 };
 /* pe telefon se deschide meniul de partajare (de acolo se salvează în Poze, se trimite sau se printează); pe calculator se descarcă */
 async function daAfis(fel) {
-  const d = dateA(), m = $('fmsg'), rau = d.tel.map(t => [t.nr, telGresit(t.nr)]).find(x => x[1]);
-  if (!d.loc) { m.textContent = 'Scrie unde e campania.'; $('floc').focus(); return; }
-  if (!d.tel.length) { m.textContent = 'Pune cel puțin un număr de telefon.'; $('ftel').querySelector('input').focus(); return; }
-  if (rau && !confirm(`Numărul ${rau[0]} ${rau[1]}.\n\nÎl lași așa pe afiș?`)) return;
+  const d = dateA(), m = $('fmsg');
   $('fjpg').disabled = $('fpdf').disabled = true; m.textContent = '';
   try {
     const cv = await A.deseneaza(d), b = await A[fel](cv); cv.width = cv.height = 0;
-    const f = new File([b], `Afis ${campA().data} ${plain(d.loc).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.${fel}`, { type:b.type });
+    const f = new File([b], `Afis ${ziA()} ${plain(d.loc).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.${fel}`, { type:b.type });
     if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files:[f] })) await navigator.share({ files:[f] }).catch(e => { if (e.name !== 'AbortError') descarca(f); }); else descarca(f);
   } catch (e) { console.error(e); m.textContent = 'Afișul nu s-a putut face. Verifică internetul și încearcă din nou.'; }
   $('fjpg').disabled = $('fpdf').disabled = false;
@@ -807,12 +881,12 @@ function sinc() {
 addEventListener('online', sinc); addEventListener('offline', sinc); sinc();
 
 /* ---- modificări nesalvate: avertizarea stă jos, lângă butoane, până la salvare ---- */
-const inceput = new Map(), valori = f => JSON.stringify([...f.elements].filter(i => i.matches('input,textarea,select')).map(i => i.value));
+const inceput = new Map(), valori = f => JSON.stringify([...f.elements].filter(i => i.matches('input:not([type=color]):not([type=file]),textarea,select')).map(i => i.value));
 const nesalvat = f => f.closest('dialog').open && inceput.has(f) && valori(f) !== inceput.get(f);
 const arataNes = () => inceput.forEach((_, f) => { f.querySelector('.nes').hidden = !nesalvat(f); });
 function curat(f) { inceput.set(f, valori(f)); arataNes(); }
 const potInchide = d => { const f = d.querySelector('form'); return !f || !nesalvat(f) || confirm('Ai modificări nesalvate. Dacă închizi, se pierd.\n\nÎnchizi fără să salvezi?'); };
-Object.entries({ fi:'înscrierea', fc:'campania', fm:'textul SMS și orele', fk:'răspunsul', fe:'echipa', fa:'lista neagră' }).forEach(([id, ce]) => {
+Object.entries({ fi:'înscrierea', fc:'campania', fm:'textul SMS și orele', fk:'răspunsul', fe:'echipa', fa:'lista neagră', faf:'afișul' }).forEach(([id, ce]) => {
   const f = $(id);
   f.querySelector('.act').insertAdjacentHTML('afterbegin', `<div class="nes" role="status" hidden>Modificări nesalvate: ${ce}. Apasă „${f.querySelector('.act .p').textContent}”.</div>`);
   const d = f.closest('dialog'); d.addEventListener('cancel', e => { if (e.target === d && !potInchide(d)) e.preventDefault(); });
