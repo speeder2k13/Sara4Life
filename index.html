@@ -237,6 +237,9 @@ a{color:inherit}
 .mini h3{font:800 19px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 6px}
 .mini p{margin:0;color:var(--soft);font-size:15px}
 .mini .label{color:var(--red);display:block;margin-bottom:18px}
+.mini{display:flex;flex-direction:column;align-items:flex-start}
+.mini .pill{margin-top:auto;min-height:44px;padding:0 18px;font-size:14px;background:#fff}
+.mini p:not(:last-child){margin-bottom:18px}
 
 /* contact */
 .contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,5vh,48px)}
@@ -959,9 +962,9 @@ a{color:inherit}
     <p class="lead" data-reveal style="--i:2">Nu toate costă bani. Alege ce ți se potrivește.</p>
     <div class="minis">
       <div class="mini" data-reveal><span class="label">01</span><h3>Redirecționează 3,5%</h3><p>Din impozitul pe venit, prin formularul 230. Nu te costă nimic. Detaliile vin în curând.</p></div>
-      <div class="mini" data-reveal style="--i:1"><span class="label">02</span><h3>Devino voluntar</h3><p>Ajută la campanii, la transport sau la găsirea unui stăpân.</p></div>
-      <div class="mini" data-reveal style="--i:2"><span class="label">03</span><h3>Oferă un foster</h3><p>Un loc cald pentru un animal, până își găsește familia.</p></div>
-      <div class="mini" data-reveal style="--i:3"><span class="label">04</span><h3>Distribuie</h3><p>Un share la anunțurile noastre poate ajunge exact la omul care are nevoie.</p></div>
+      <div class="mini" data-reveal style="--i:1"><span class="label">02</span><h3>Devino voluntar</h3><p>Ajută la campanii, la transport sau la găsirea unui stăpân.</p><a class="pill line" href="https://www.facebook.com/profile.php?id=61585520395277">Scrie-ne pe Facebook</a></div>
+      <div class="mini" data-reveal style="--i:2"><span class="label">03</span><h3>Oferă un foster</h3><p>Un loc cald pentru un animal, până își găsește familia.</p><a class="pill line" href="https://www.facebook.com/profile.php?id=61585520395277">Scrie-ne pe Facebook</a></div>
+      <div class="mini" data-reveal style="--i:3"><span class="label">04</span><h3>Distribuie</h3><p>Un share la anunțurile noastre poate ajunge exact la omul care are nevoie.</p><button class="pill line" id="shareBtn" type="button" aria-live="polite">Distribuie site-ul</button></div>
     </div>
     <div class="callbar" data-reveal>
       <div><span class="label">Vrei să donezi?</span><h3 class="display">Cu cardul sau prin transfer bancar. Orice sumă contează.</h3></div>
@@ -1150,6 +1153,21 @@ a{color:inherit}
   const play = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => { if (!document.hidden && current === 'acasa') showSlide(cur + 1); }, 6000); };
   chs.forEach((c) => c.addEventListener('mouseenter', () => { showSlide(+c.dataset.ch); play(); }));
   showSlide(0); play();
+
+  // ---------- „Distribuie site-ul”: meniul telefonului, iar pe laptop copiază linkul ----------
+  {
+    const btn = document.getElementById('shareBtn'), url = 'https://sara4life.ro/';
+    btn.addEventListener('click', async () => {
+      if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+        try { await navigator.share({ title: 'Sara 4 life', text: 'Sterilizări fără costuri pentru stăpâni, foster și adopții în județul Olt.', url }); return; }
+        catch (err) { if (err.name === 'AbortError') return; }
+      }
+      let ok = true;
+      try { await navigator.clipboard.writeText(url); } catch (err) { ok = false; }
+      btn.textContent = ok ? 'Link copiat ✓' : 'sara4life.ro';
+      setTimeout(() => { btn.textContent = 'Distribuie site-ul'; }, 3000);
+    });
+  }
 
   // ---------- IBAN: butonul de copiere merge doar cu un IBAN românesc complet ----------
   {
