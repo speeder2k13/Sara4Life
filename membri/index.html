@@ -68,7 +68,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{font-size:23px}
 .info{background:var(--bg);border-radius:12px;padding:11px 14px;font-size:14px;margin:14px 0 0}.info.bad{background:var(--badbg);color:var(--bad);font-weight:700}
 .act{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}.act .d{margin-right:auto}
 .ech{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.ech div{margin-right:auto;overflow-wrap:anywhere}.ech small{display:block;color:var(--soft)}
-#phead{display:none}
+#pr{display:none}
+.tipuri span+span::before{content:", "}.cr{min-width:38px;padding:2px 9px!important}.cr svg{display:block;margin:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button{border:1px solid #8c8c93;background:var(--bg);border-radius:9px;min-height:40px;padding:4px 11px;font-weight:700;font-size:14px}
+.ora{display:flex;align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}.ora b{flex:1;overflow-wrap:anywhere}.ora input{width:130px}
 /* tabel compact */
 .tabs{margin:12px 0 10px;gap:8px}.tab{padding:6px 14px;min-height:48px;border-radius:13px;font-size:15px}
 .sum{padding:12px 18px;border-radius:16px;gap:4px 24px}.tot{font-size:clamp(32px,5vw,42px)}.sum h2{font-size:18px}.sum h2 .b{min-height:36px;padding:4px 14px}.rest{font-size:18px}.bar{height:8px}.det{font-size:14px}
@@ -80,32 +83,32 @@ tr.r td:first-child{border-radius:7px 0 0 7px;font-variant-numeric:tabular-nums}
 .peste{display:inline;margin-left:6px;font-size:13px}.st{font-size:13px}
 td .b{min-height:32px;padding:2px 12px;font-size:13px}
 td a.b{display:inline-flex;align-items:center;text-decoration:none;background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
-td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space:nowrap}.st small{display:block;font-weight:400;color:var(--soft)}
+td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space:nowrap}td.c8 .b{vertical-align:middle}.st small{display:block;font-weight:400;color:var(--soft)}
 .b[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .txt{background:var(--bg);border-radius:12px;padding:11px 14px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media screen and (max-width:800px){
- #cine{order:9;width:100%}
- table,tbody{display:block}thead{display:none}
- tr.r{display:grid;grid-template-columns:auto 1fr auto;border-radius:10px;align-items:center;margin-bottom:5px;overflow:hidden;background:var(--okbg);border-left:6px solid var(--ok);padding:6px 10px;gap:0 8px}
- tr.r td,tr.r td:first-child{background:none!important;border:0!important;border-radius:0!important;padding:0}
- tr.r.x{background:var(--badbg);border-left-color:var(--red)}tr.r.m{background:linear-gradient(var(--okbg) 50%,var(--badbg) 50%);border-left-color:var(--red)}tr.r.o{background:#e9e9ec;border-left-color:#9a9aa0}
- tr.r td{grid-column:2/-1}tr.r .c0{grid-column:1;grid-row:1}tr.r .c1{grid-column:2;grid-row:1}tr.r .c8{grid-column:3;grid-row:1/3}td .b{min-height:40px;padding:2px 14px}tr.r .c8{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:190px;white-space:normal}tr.r .c2{grid-column:2;grid-row:2}
- tr.r td:empty{display:none}.c5:not(:empty)::before{content:"Programat de: ";color:var(--soft)}
- .sum{padding:12px 14px}.rest{font-size:15px}
- tr.r .c8{text-align:right} tr.r .c3,tr.r .c5{grid-column:2}tr.r .c4,tr.r .c7{grid-column:3;text-align:right}tr.r .c3,tr.r .c4{grid-row:3}tr.r .c5,tr.r .c7{grid-row:4}tr.r .c6{grid-row:5}
- .tools .b.p{flex:1 1 100%;order:-1;min-height:48px}.tools input{flex:1 1 100%}.tools select{flex:1 1 90px;min-width:0}.tools .b{padding:8px 13px;font-size:14px}
- .tab{flex:1 1 140px}
+ #cine{order:9;width:100%}.sum{padding:12px 14px}.rest{font-size:15px}.tab{flex:1 1 140px}
+ .tools{display:grid;grid-template-columns:1fr 1fr}.tools .b.p,.tools input{grid-column:1/-1}.tools .b.p{min-height:48px}.tools select{width:100%}
+ #list table,#list tbody{display:block}
+ #list thead{display:block}#list thead tr{display:grid;grid-template-columns:30px 1fr 76px 62px;gap:0 8px;padding:0 8px 0 12px}#list th{display:none;padding:0}#list th.h0,#list th.h1,#list th.h2{display:block}#list th.h2{text-align:center}
+ tr.r{display:grid;grid-template-columns:22px 1fr 76px 62px;gap:0 8px;background:#fff;border-left:6px solid var(--ok);border-bottom:1px solid var(--line);padding:9px 8px}
+ #list tbody tr:first-child{border-top-right-radius:12px}
+ tr.r td,tr.r td:first-child,tr.r td:last-child{background:none!important;border:0!important;border-radius:0!important;padding:0;text-align:left;font-size:15px;line-height:1.4}
+ tr.r.x,tr.r.m{border-left-color:var(--red)}tr.r.o{background:#ececef;border-left-color:#9a9aa0}
+ tr.r td{grid-column:2}tr.r .c0{grid-column:1;grid-row:1;color:var(--soft)}tr.r .c1{grid-row:1;font-size:16.5px}
+ tr.r .c4{grid-row:2}tr.r .c4 a{display:inline-block;padding:3px 0}tr.r .c3{grid-row:3}tr.r .c5{grid-row:4;color:var(--soft);font-size:14px}tr.r .c7{grid-row:5;font-size:14px}tr.r .c6{grid-row:6;grid-column:1/-1;margin-top:5px;padding:5px 9px!important;background:var(--bg)!important;border-radius:8px!important;font-size:14px}
+ tr.r td:empty{display:none}.c7 small{display:inline!important;margin-left:6px!important}
+ tr.r .c2{grid-column:3;grid-row:1/3;text-align:center!important}tr.r .c2 .an{display:block;font:800 25px/1.05 var(--h)}tr.r.x .an{color:var(--bad)}.dots{display:none}.c2 .peste{display:block;margin:1px 0 0;font-size:13px;line-height:1.2}
+ tr.r .c9{grid-column:3;grid-row:3/5;text-align:center!important;font-size:14px!important}.tipuri span{display:block}.tipuri span+span::before{content:none}
+ tr.r .c8{grid-column:4;grid-row:1/6;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+ tr.r .c8 .b{min-height:42px;padding:2px 6px!important;justify-content:center;border-radius:11px;font-size:13px;white-space:normal;line-height:1.1}tr.r .c8 .k{font-size:12px;letter-spacing:-.02em;padding:2px!important}
 }
 @media print{
  @page{size:A4 landscape;margin:10mm}
- *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body{background:#fff;font-size:11pt}header,.tabs,.sum,.tools,.warn,#net,.c7,.c8,#trecute,dialog{display:none!important}
- #phead{display:block;margin-bottom:8px}#phead h1{font-size:18pt}#phead p{margin:3px 0;font-weight:700}
- .wrap{max-width:none;padding:0}table{border-collapse:collapse;border-spacing:0}
- th,td,tr.r td:first-child,tr.r td:last-child{border:1px solid #999!important;border-radius:0!important;padding:4px 6px;color:#000}
- tr.r td{background:none!important;color:#000}tr.r.x td{color:#c00!important;font-weight:700}.peste{color:#c00!important;font-weight:700}
- .fara-renuntati tr.o{display:none}
- tr{break-inside:avoid}.dots{display:none}td a{text-decoration:none}
+ body{background:#fff;color:#000;font-size:11pt}#net,#login,#app,dialog{display:none!important}
+ #pr{display:block}#pr h1{font-size:18pt}#pr p{margin:3px 0 8px;font-weight:700}
+ #pr table{border-collapse:collapse;border-spacing:0;font-size:11pt}#pr th,#pr td{border:1px solid #777;padding:4px 7px;color:#000;vertical-align:middle}#pr th{text-align:center;font-size:10pt}
+ #pr tr{break-inside:avoid}#pr .m{text-align:center}#pr .n{font-weight:700}#pr .m b{font-size:13pt}#pr .tipuri span{display:block;white-space:nowrap}#pr .tipuri span+span::before{content:none}
 }
 </style>
 </head>
@@ -124,7 +127,6 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
   <header><div class="wrap"><img src="logo.svg" alt=""><strong>Înscrieri</strong><span id="cine"></span>
     <button class="b" id="bech" hidden>Echipa</button><button class="b" id="bout">Ieși</button></div></header>
   <div class="wrap">
-    <div id="phead"></div>
     <div class="tabs" id="tabs"></div>
     <section id="camp" hidden>
       <div class="sum" id="sum"></div><div id="warn" class="warn" role="alert" hidden></div>
@@ -140,9 +142,11 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
   </div>
 </div>
 
+<div id="pr"></div>
+
 <dialog id="di" aria-labelledby="dit"><form id="fi"><h2 id="dit"></h2>
   <p class="info">Întreabă: femela are <b>peste 6 luni</b> și <b>nu alăptează</b>? Masculul are <b>peste 1 an</b>? E de rasă comună?</p>
-  <label for="inume">Numele persoanei</label><input id="inume" maxlength="120" autocomplete="off" required>
+  <label for="inume">Numele persoanei (întâi numele de familie)</label><input id="inume" maxlength="120" autocomplete="off" autocapitalize="words" placeholder="Popa Ionuț" required>
   <label for="itel">Telefon</label><input id="itel" type="tel" maxlength="30" autocomplete="off" required>
   <p class="info bad" id="itelw" role="status" hidden></p>
   <label for="iloc">Localitatea de unde vine</label><input id="iloc" maxlength="120" list="locs" autocomplete="off" required><datalist id="locs"></datalist>
@@ -158,10 +162,16 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
   <label for="cloc">Localitatea</label><input id="cloc" maxlength="120" required>
   <label for="cunde">Locația (de exemplu: Stadion)</label><input id="cunde" maxlength="120"><p class="info" style="margin-top:8px">O poți schimba oricând. Cei care au primit deja SMS apar atunci cu „SMS nou”.</p>
   <label for="ctin">Număr țintă de animale</label><input id="ctin" type="number" inputmode="numeric" min="1" max="2000" required>
-  <label for="csms">Textul SMS-ului de confirmare</label><textarea id="csms" maxlength="600" style="min-height:150px"></textarea>
-  <p class="info">Se completează singure la fiecare persoană: <b>[data]</b>, <b>[locul]</b> (localitatea și locația), <b>[animale]</b> și <b>[nume]</b>. Poți adăuga ora. SMS-ul pleacă fără diacritice, ca să fie mai scurt.</p>
   <p class="msg" id="cm" role="alert"></p>
   <div class="act"><button type="button" class="b d" id="cdel">Șterge campania</button><button type="button" class="b" data-close>Renunță</button><button class="b p">Salvează</button></div></form></dialog>
+
+<dialog id="dm" aria-labelledby="dmt"><form id="fm"><h2 id="dmt">SMS de confirmare</h2>
+  <label for="mt">Textul mesajului</label><textarea id="mt" maxlength="800" style="min-height:210px" required></textarea>
+  <div class="chips" id="mch"><button type="button">[data]</button><button type="button">[locul]</button><button type="button">[ora]</button><button type="button">[animale]</button><button type="button">[nume]</button></div>
+  <p class="info">Cuvintele din paranteze se completează singure la fiecare persoană. Apasă pe unul ca să-l pui în text. SMS-ul pleacă fără diacritice.</p>
+  <label>Ora de la care vin oamenii fiecărui programator</label><div id="mo"></div>
+  <label>Cum arată</label><p class="txt" id="mp" style="margin-top:0"></p><p class="info" id="mn"></p>
+  <p class="msg" id="mm" role="alert"></p><div class="act"><button type="button" class="b" id="mstd">Textul inițial</button><button type="button" class="b" data-close>Renunță</button><button class="b p">Salvează</button></div></form></dialog>
 
 <dialog id="ds" aria-labelledby="dst"><h2 id="dst"></h2><p style="margin:10px 0 0">Mesajul s-a deschis pe telefon, cu textul de mai jos. După ce l-ai trimis, apasă „Da, l-am trimis”.</p>
   <p class="txt" id="stext"></p><div class="act"><button type="button" class="b" id="scopy">Copiază textul</button><button type="button" class="b" data-close>Nu l-am trimis</button><button type="button" class="b p" id="sda">Da, l-am trimis</button></div></dialog>
@@ -206,12 +216,13 @@ const telGresit = s => {
 };
 const STARE = { inscris:'Înscris', confirmat:'Confirmat', renuntat:'A renunțat' };
 const unde = c => c.loc + (c.locatie ? ', ' + c.locatie : '');
-const semn = c => `${c.data}|${unde(c)}`; // ce știe omul din ultimul SMS
-const schimbat = (c, r) => !!r.smsLa && r.stare !== 'renuntat' && r.smsLoc !== semn(c);
-const NOU = 'Bună ziua! S-au schimbat detaliile campaniei de sterilizare. Vă așteptăm pe [data], la [locul], cu [animale].[cere] Asociația Sara 4 life';
+const ora = (c, r) => (c.ore?.[r.deMail] || '').replace(/^0/, '');
+const semn = (c, r) => `${c.data}|${unde(c)}|${ora(c, r)}`; // ce știe omul din ultimul SMS
+const schimbat = (c, r) => !!r.smsLa && r.stare !== 'renuntat' && r.smsLoc !== semn(c, r);
 const stare = r => r.stare === 'inscris' && r.smsLa ? 'SMS trimis' : STARE[r.stare];
-const SMS = 'Bună ziua! Vă așteptăm la campania de sterilizare din [data], [locul], cu [animale]. Vă rugăm să confirmați prin SMS că veniți. Asociația Sara 4 life';
-const smsText = (c, r) => (schimbat(c, r) ? NOU.replace('[cere]', r.stare === 'inscris' ? ' Vă rugăm să confirmați prin SMS că veniți.' : '') : c.sms || SMS).replaceAll('[data]', zi(c.data)).replaceAll('[locul]', unde(c)).replaceAll('[animale]', tip(r).replace(/, /g, ' și ')).replaceAll('[nume]', r.nume).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[„”]/g, '"');
+const SMS = 'Bună ziua! Vă așteptăm la campania de sterilizare din [data], la [locul], începând cu ora [ora], cu [animale]. Vă rugăm să nu dați de mâncare animalului cu 12 ore înainte și să veniți cu el în condiții de siguranță (cușcă). Vă rugăm să confirmați prin SMS că veniți. Asociația Sara 4 life';
+const umple = (s, c, r) => { const v = { data:zi(c.data), locul:unde(c), locatia:unde(c), ora:ora(c, r) || '[ora]', animale:tip(r).replace(/, /g, ' și '), nume:r.nume }; return s.replace(/\[(data|locul|locatia|ora|animale|nume)\]/g, (_, k) => v[k]).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[„”]/g, '"').replace(/[–—]/g, '-'); };
+const smsText = (c, r) => (schimbat(c, r) ? 'ATENTIE, s-au schimbat detaliile! ' : '') + umple(c.sms || SMS, c, r);
 const err = e => e?.code === 'permission-denied' ? 'Nu ai voie să faci asta. Verifică dacă ești în echipă.' : 'Nu s-a salvat. Verifică internetul și încearcă din nou.';
 
 let me = null, admin = false, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null;
@@ -251,7 +262,7 @@ $('uitat').onclick = async () => {
 $('bout').onclick = () => signOut(auth);
 
 /* ---- date ---- */
-function stop() { off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; sel = null; me = null; admin = false; document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('phead').innerHTML = $('sum').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
+function stop() { off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; sel = null; me = null; admin = false; document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
 const lost = e => { console.error(e); if (!me) return; $('gol').hidden = false; $('gol').textContent = e.code === 'permission-denied' ? 'Nu mai ai acces la date. Vorbește cu administratorul.' : 'S-a întrerupt legătura cu baza de date. Reîncarcă pagina.'; $('camp').hidden = true; };
 function start() {
   off.push(onSnapshot(collection(db, 'campanii'), s => {
@@ -261,7 +272,7 @@ function start() {
     if (!camps.some(c => c.id === sel)) sel = (camps.find(c => c.data >= azi()) || {}).id || null;
     draw();
   }, lost));
-  if (admin) off.push(onSnapshot(collection(db, 'membri'), s => { team = s.docs.map(d => ({ mail:d.id, ...d.data() })); drawTeam(); const m = team.find(t => t.mail === me?.mail); if (m) { me.nume = m.nume; $('cine').textContent = m.nume; } }, lost));
+  off.push(onSnapshot(collection(db, 'membri'), s => { team = s.docs.map(d => ({ mail:d.id, ...d.data() })); drawTeam(); const m = team.find(t => t.mail === me?.mail); if (m) { me.nume = m.nume; $('cine').textContent = m.nume; } }, e => admin ? lost(e) : console.error(e)));
 }
 function listen(id) {
   if (subs[id]) return;
@@ -297,11 +308,11 @@ function draw() {
   const c = cur(); $('camp').hidden = !c; $('gol').hidden = !!c;
   if (!c) { $('gol').textContent = 'Nu e nicio campanie deschisă. Apasă „+ Campanie nouă” și pune data, locul și ținta.'; return; }
   const x = calc(c), bun = Math.min(x.n, c.tinta), max = Math.max(x.n, c.tinta);
-  $('sum').innerHTML = `<h2>${esc(unde(c))}, ${zi(c.data)} <button class="b" id="bedit">Modifică</button></h2>
+  $('sum').innerHTML = `<h2>${esc(unde(c))}, ${zi(c.data)} <button class="b" id="bedit">Modifică</button> <button class="b" id="bsms">Text SMS și ore</button></h2>
     <div class="tot">${x.n}<small> din ${ani(c.tinta)}</small></div><div class="rest ${x.rest <= 0 ? 'plin' : ''}">${x.rest > 0 ? 'Mai ' + (x.rest === 1 ? 'e ' : 'sunt ') + locuri(x.rest) : x.rest === 0 ? 'Listă plină' : 'Peste țintă cu ' + ani(-x.rest)}</div>
     <div class="bar"><i style="width:${bun / max * 100}%"></i><i style="width:${(x.n - bun) / max * 100}%"></i></div>
     <div class="det">Câini: <b>${x.caini}</b> · Pisici: <b>${x.pisici}</b> · Persoane: <b>${x.pers}</b> · Animale confirmate: <b>${x.conf}</b></div>`;
-  $('bedit').onclick = () => openCamp(c);
+  $('bedit').onclick = () => openCamp(c); $('bsms').onclick = () => openM(c);
   $('warn').hidden = x.rest >= 0; $('warn').textContent = x.rest < 0 ? `Atenție! Ai depășit ținta cu ${ani(-x.rest)}. Ce e cu roșu nu are loc.` : '';
   drawList(c, x);
 }
@@ -309,15 +320,20 @@ function vis(x) {
   const f = $('flt').value, q = plain($('q').value.trim()), qd = q.replace(/\D/g, '');
   return x.list.filter(r => (!f || (f === 'peste' ? r.peste > 0 : f === 'farasms' ? r.stare === 'inscris' && !r.smsLa || schimbat(cur(), r) : f === 'asteapta' ? r.stare === 'inscris' && !!r.smsLa : r.stare === f)) && (!mine || r.deMail === me.mail) && (!q || plain([r.nume, r.localitate, r.comentarii, r.de].join(' ')).includes(q) || (qd.length > 2 && r.telefon.replace(/\D/g, '').includes(qd))));
 }
+const tipuri = r => `<span class="tipuri">${tip(r).split(', ').map(s => `<span>${s}</span>`).join('')}</span>`;
+const alfabetic = l => [...l].sort((a, b) => a.nume.localeCompare(b.nume, 'ro', { sensitivity:'base' }));
 function drawList(c, x) {
   const v = vis(x), q0 = $('q').value.trim();
   $('list').innerHTML = !rows[c.id] ? '<div class="gol">Se încarcă…</div>' : !v.length ? `<div class="gol">${x.list.length ? mine && !$('flt').value && !q0 ? 'Nu ai înscris încă pe nimeni la această campanie.' : 'Nimeni nu se potrivește cu ce ai ales.' : 'Încă nu e nimeni înscris. Apasă „+ Adaugă înscriere” când sună prima persoană.'}</div>` :
-  `<table class="${$('flt').value === 'renuntat' ? '' : 'fara-renuntati'}"><thead><tr><th>Nr.</th><th>Nume</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th><th class="c7">Stare</th><th class="c8"></th></tr></thead><tbody>${v.map(r => `<tr class="r ${r.stare === 'renuntat' ? 'o' : r.peste && r.ok ? 'm' : r.peste ? 'x' : ''}">
+  `<table><thead><tr><th class="h0">Nr.</th><th class="h1">Nume</th><th class="h2">Total</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th><th>Stare</th><th></th></tr></thead><tbody>${v.map(r => `<tr class="r ${r.stare === 'renuntat' ? 'o' : r.peste && r.ok ? 'm' : r.peste ? 'x' : ''}">
     <td class="c0">${r.nr}</td><td class="c1 nm">${esc(r.nume)}</td>
-    <td class="c2"><span class="an">${r.k}</span> (${tip(r)})${r.stare === 'renuntat' ? '' : `<span class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(r.ok, 20))}${'<i class="x"></i>'.repeat(Math.min(r.peste, 20))}</span>`}${r.peste ? `<div class="peste">${r.ok ? r.ok + (r.ok === 1 ? ' are loc, ' : ' au loc, ') : ''}${r.peste} peste țintă</div>` : ''}</td>
-    <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(r.telefon.replace(/[^\d+]/g, ''))}">${esc(r.telefon)}</a>${telGresit(r.telefon) ? '<span class="peste">verifică nr.</span>' : ''}</td><td class="c5">${esc(r.de)}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${stare(r)}${schimbat(c, r) ? '<small class="peste" style="margin:0;display:block">detalii schimbate</small>' : r.stare === 'inscris' && r.smsLa?.toDate ? `<small>${r.smsLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'short' })}${r.smsDe && r.smsDe !== r.de ? ', ' + esc(r.smsDe) : ''}</small>` : ''}</td>
-    <td class="c8">${r.stare === 'inscris' && r.smsLa ? `<button class="b k" data-k="${esc(r.id)}" aria-label="Confirmă ${esc(r.nume)}">Confirmă</button> ` : ''}${r.stare === 'inscris' && !r.smsLa || schimbat(c, r) ? `<a class="b" data-sms="${esc(r.id)}" aria-label="Trimite SMS la ${esc(r.nume)}" href="sms:${esc(r.telefon.replace(/[^\d+]/g, ''))}?&amp;body=${encodeURIComponent(smsText(c, r))}">${r.smsLa ? 'SMS nou' : 'SMS'}</a> ` : ''}<button class="b" data-e="${esc(r.id)}" aria-label="Modifică ${esc(r.nume)}">Modifică</button></td></tr>`).join('')}</tbody></table>`;
-  const f = $('flt'); $('phead').innerHTML = `<h1>Sara 4 life · ${esc(unde(c))}, ${zi(c.data)}</h1><p>Total: ${x.n} din ${ani(c.tinta)} (câini: ${x.caini}, pisici: ${x.pisici})${x.rest < 0 ? ` · PESTE ȚINTĂ CU ${-x.rest}` : ''}${f.value || mine ? ` · Lista: ${[mine && 'înscriși de ' + esc(me.nume), f.value && f.selectedOptions[0].text].filter(Boolean).join(', ')}, ${ani(v.reduce((s, r) => s + r.k, 0))}` : ''}</p>`;
+    <td class="c2"><span class="an">${r.k}</span>${r.stare === 'renuntat' ? '' : `<span class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(r.ok, 20))}${'<i class="x"></i>'.repeat(Math.min(r.peste, 20))}</span>`}${r.peste ? `<span class="peste">${r.peste} peste</span>` : ''}</td><td class="c9">${tipuri(r)}</td>
+    <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(r.telefon.replace(/[^\d+]/g, ''))}">${esc(r.telefon)}</a>${telGresit(r.telefon) ? '<span class="peste">verifică nr.</span>' : ''}</td><td class="c5">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${stare(r)}${schimbat(c, r) ? '<small class="peste" style="margin:0;display:block">detalii schimbate</small>' : r.stare === 'inscris' && r.smsLa?.toDate ? `<small>${r.smsLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'short' })}${r.smsDe && r.smsDe !== r.de ? ', ' + esc(r.smsDe) : ''}</small>` : ''}</td>
+    <td class="c8">${r.stare === 'inscris' && r.smsLa ? `<button class="b k" data-k="${esc(r.id)}" aria-label="Confirmă ${esc(r.nume)}">Confirmă</button> ` : ''}${r.stare === 'inscris' && !r.smsLa || schimbat(c, r) ? `<a class="b" data-sms="${esc(r.id)}" aria-label="Trimite SMS la ${esc(r.nume)}" href="sms:${esc(r.telefon.replace(/[^\d+]/g, ''))}?&amp;body=${encodeURIComponent(smsText(c, r))}">${r.smsLa ? 'SMS nou' : 'SMS'}</a> ` : ''}<button class="b cr" data-e="${esc(r.id)}" title="Modifică" aria-label="Modifică ${esc(r.nume)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></td></tr>`).join('')}</tbody></table>`;
+  /* foaia de print: alfabetic, fără culori, fără ținte și fără cei care au renunțat */
+  const f = $('flt'), a = alfabetic(v).filter(r => f.value === 'renuntat' || r.stare !== 'renuntat'), s = k => a.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + esc(me.nume), f.value && f.selectedOptions[0].text].filter(Boolean).join(', ');
+  $('pr').innerHTML = `<h1>Sara 4 life · ${esc(unde(c))}, ${zi(c.data)}</h1><p>Total: ${ani(s('k'))} (câini: ${s('caini')}, pisici: ${s('pisici')}) · Persoane: ${a.length}${doar ? ` · Doar: ${doar}` : ''}</p>
+    <table><thead><tr><th>Nr.</th><th>Nume</th><th>Total</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th></tr></thead><tbody>${a.map((r, i) => `<tr><td class="m">${i + 1}</td><td class="n">${esc(r.nume)}</td><td class="m"><b>${r.k}</b></td><td>${tipuri(r)}</td><td class="m">${esc(r.localitate)}</td><td class="m">${esc(r.telefon)}</td><td class="m">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td>${esc(r.comentarii)}</td></tr>`).join('')}</tbody></table>`;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
@@ -368,9 +384,11 @@ $('idel').onclick = () => { const { r, c } = editI; if (confirm(`Ștergi definit
 /* ---- SMS: se deschide Mesaje pe telefonul celui care apasă; aplicația nu trimite nimic singură ---- */
 $('list').addEventListener('click', e => {
   const a = e.target.closest('a[data-sms]'); if (!a) return;
-  const c = cur(), r = calc(c).list.find(x => x.id === a.dataset.sms), w = telGresit(r.telefon);
+  const c = cur(), r = calc(c).list.find(x => x.id === a.dataset.sms);
+  if ((c.sms || SMS).includes('[ora]') && !ora(c, r)) { e.preventDefault(); openM(c); $('mm').textContent = `Pune întâi ora pentru ${r.de}.`; return; }
+  const w = telGresit(r.telefon);
   if (w && !confirm(`Numărul ${r.telefon} ${w}. Trimiți totuși?`) || r.peste && !confirm(`${r.nume} are ${r.peste === 1 ? '1 animal' : ani(r.peste)} peste țintă. Trimiți totuși SMS de confirmare?`)) { e.preventDefault(); return; }
-  editS = { c:c.id, r, semn:semn(c) }; $('dst').textContent = `Ai trimis SMS-ul către ${r.nume}?`; $('stext').textContent = smsText(c, r); $('scopy').textContent = 'Copiază textul'; $('ds').showModal();
+  editS = { c:c.id, r, semn:semn(c, r) }; $('dst').textContent = `Ai trimis SMS-ul către ${r.nume}?`; $('stext').textContent = smsText(c, r); $('scopy').textContent = 'Copiază textul'; $('ds').showModal();
 });
 $('scopy').onclick = async () => { try { await navigator.clipboard.writeText($('stext').textContent); $('scopy').textContent = 'Copiat'; } catch { $('scopy').textContent = 'Nu s-a putut copia'; } };
 $('sda').onclick = () => { scrie(updateDoc(doc(db, 'campanii', editS.c, 'inscrieri', editS.r.id), { smsLa:serverTimestamp(), smsDe:me.nume, smsLoc:editS.semn })); $('ds').close(); };
@@ -392,14 +410,41 @@ $('fk').onsubmit = e => {
 };
 $('knu').onclick = () => { if (confirm(`${editK.r.nume} nu mai vine? Locul se eliberează.`)) raspuns({ stare:'renuntat' }); };
 
+/* întreabă înainte de o schimbare pe care unii oameni o știu deja altfel din SMS */
+function anunt(vechi, nou) {
+  const n = (rows[vechi.id] || []).filter(r => r.smsLa && r.stare !== 'renuntat' && !schimbat(vechi, r) && schimbat(nou, r)).length;
+  return !n || confirm(`${n === 1 ? '1 persoană a primit' : `${n} ${de(n)}persoane au primit`} deja SMS cu detaliile vechi. După salvare apare la ${n === 1 ? 'ea' : 'fiecare'} butonul „SMS nou”.\n\nSalvezi?`);
+}
+
+/* ---- textul SMS și orele ---- */
+let editM = null;
+function openM(c) {
+  editM = c; const p = new Map(team.map(t => [t.mail, t.nume])); (rows[c.id] || []).forEach(r => { if (!p.has(r.deMail)) p.set(r.deMail, r.de); }); if (!p.has(me.mail)) p.set(me.mail, me.nume);
+  $('mt').value = c.sms || SMS; $('mm').textContent = '';
+  $('mo').innerHTML = [...p].map(([m, n], i) => `<div class="ora"><b id="on${i}">${esc(n)}</b><input type="time" data-o="${esc(m)}" aria-labelledby="on${i}" value="${esc(c.ore?.[m] || '')}"></div>`).join('');
+  prev(); $('dm').showModal(); $('dm').scrollTop = 0;
+}
+const ore = () => ({ ...editM.ore, ...Object.fromEntries([...$('mo').querySelectorAll('input')].map(i => [i.dataset.o, i.value])) });
+function prev() {
+  const l = rows[editM.id] || [], r = l.find(x => x.deMail === me.mail) || l[0] || { nume:'Popa Ionuț', caini:1, pisici:2, deMail:me.mail }, s = umple($('mt').value, { ...editM, ore:ore() }, r), n = s.length <= 160 ? 1 : Math.ceil(s.length / 153);
+  $('mp').textContent = s; $('mn').textContent = `Pentru ${r.nume}: ${s.length} ${de(s.length)}caractere, adică ${n === 1 ? '1 SMS' : n + ' SMS-uri'} din abonament.`;
+}
+$('mt').oninput = $('mo').oninput = () => { $('mm').textContent = ''; prev(); };
+$('mch').onclick = e => { const b = e.target.closest('button'); if (!b) return; const m = $('mt'); m.setRangeText(b.textContent, m.selectionStart, m.selectionEnd, 'end'); m.focus(); prev(); };
+$('mstd').onclick = () => { $('mt').value = SMS; prev(); };
+$('fm').onsubmit = e => {
+  e.preventDefault(); const v = { sms:$('mt').value.trim(), ore:ore() }; if (!v.sms) return;
+  if (!anunt(editM, { ...editM, ...v })) return;
+  scrie(updateDoc(doc(db, 'campanii', editM.id), v)); $('dm').close();
+};
+
 /* ---- campanie ---- */
-function openCamp(c) { editC = c; $('dct').textContent = c ? 'Modifică campania' : 'Campanie nouă'; $('cdata').value = c?.data || ''; $('cloc').value = c?.loc || ''; $('cunde').value = c?.locatie || ''; $('ctin').value = c?.tinta || ''; $('csms').value = c?.sms || SMS; $('cdel').hidden = !c || !admin; $('cm').textContent = ''; $('dc').showModal(); }
+function openCamp(c) { editC = c; $('dct').textContent = c ? 'Modifică campania' : 'Campanie nouă'; $('cdata').value = c?.data || ''; $('cloc').value = c?.loc || ''; $('cunde').value = c?.locatie || ''; $('ctin').value = c?.tinta || ''; $('cdel').hidden = !c || !admin; $('cm').textContent = ''; $('dc').showModal(); }
 $('fc').onsubmit = e => {
-  e.preventDefault(); const v = { data:$('cdata').value, loc:$('cloc').value.trim(), tinta:+$('ctin').value }, sms = $('csms').value.trim();
-  if (sms && sms !== SMS || editC?.sms) v.sms = sms;
+  e.preventDefault(); const v = { data:$('cdata').value, loc:$('cloc').value.trim(), tinta:+$('ctin').value };
+  const ult = camps.filter(k => k.ore || k.sms).at(-1); if (!editC && ult) { if (ult.sms) v.sms = ult.sms; if (ult.ore) v.ore = ult.ore; }
   const l = $('cunde').value.trim(); if (l || editC?.locatie) v.locatie = l;
-  if (editC) { const n = (rows[editC.id] || []).filter(r => r.smsLa && r.stare !== 'renuntat' && r.smsLoc !== semn({ ...editC, locatie:'', ...v })).length; if (n && semn(editC) !== semn({ ...editC, ...v }) && !confirm(`${n === 1 ? '1 persoană a primit' : `${n} ${de(n)}persoane au primit`} deja SMS cu detaliile vechi. După salvare apare la ${n === 1 ? 'ea' : 'fiecare'} butonul „SMS nou”.\n\nSalvezi?`)) return; }
-  if (!v.data || !v.loc || !Number.isInteger(v.tinta) || v.tinta < 1) { $('cm').textContent = 'Completează data, locul și ținta.'; return; }
+  if (editC && !anunt(editC, { ...editC, locatie:'', ...v })) return;
   if (editC) scrie(updateDoc(doc(db, 'campanii', editC.id), v)); else { const d = doc(collection(db, 'campanii')); sel = d.id; scrie(setDoc(d, v)); }
   $('dc').close();
 };
@@ -423,13 +468,13 @@ $('fe').onsubmit = async e => { e.preventDefault(); const m = $('ee').value.trim
 /* ---- print și Excel ---- */
 $('bprint').onclick = () => { $('q').value = ''; draw(); window.print(); };
 $('bxls').onclick = () => {
-  const c = cur(), x = calc(c); $('q').value = ''; draw(); const v = vis(x);
-  const t = [[`Sara 4 life · ${unde(c)}, ${zi(c.data)}`], [`Total animale: ${x.n} din ${c.tinta}${x.rest < 0 ? ` (peste țintă cu ${-x.rest})` : ''}`], [], ['Nr.', 'Nume', 'Total animale', 'Câini', 'Pisici', 'Localitate', 'Telefon', 'Programat de', 'Comentarii', 'Stare', 'Au loc', 'Peste țintă'],
-    ...v.map(r => [r.nr, r.nume, r.k, r.caini, r.pisici, r.localitate, r.telefon, r.de, r.comentarii, stare(r), r.ok, r.peste])];
+  const c = cur(), x = calc(c); $('q').value = ''; draw(); const v = alfabetic(vis(x));
+  const t = [[`Sara 4 life · ${unde(c)}, ${zi(c.data)}`], [`Total animale: ${x.n} (câini: ${x.caini}, pisici: ${x.pisici})`], [], ['Nr.', 'Nume', 'Total animale', 'Câini', 'Pisici', 'Localitate', 'Telefon', 'Programat de', 'Comentarii', 'Stare', 'Au loc', 'Peste țintă'],
+    ...v.map((r, i) => [i + 1, r.nume, r.k, r.caini, r.pisici, r.localitate, r.telefon, r.de + (ora(c, r) ? ', ora ' + ora(c, r) : ''), r.comentarii, stare(r), r.ok, r.peste])];
   const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(t, (i, j) => {
     if (i < 2) return 'titlu'; if (i === 3) return 'cap'; if (i < 4) return '';
     const r = v[i - 4], c = j < 9 && j !== 1 && j !== 8 || j > 9 ? 'c' : 's';
-    return c + (r.stare === 'renuntat' ? 'Taiat' : r.peste && (!r.ok || j === 2 || j === 11) ? 'Rosu' : 'Negru');
+    return c + (r.stare === 'renuntat' ? 'Taiat' : r.peste && j === 11 ? 'Rosu' : 'Negru');
   }));
   a.download = `Inscrieri ${c.data} ${plain(c.loc).replace(/[^a-z0-9]+/g, '-')}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
 };
