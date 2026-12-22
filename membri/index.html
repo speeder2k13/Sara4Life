@@ -48,7 +48,8 @@ textarea{min-height:76px;resize:vertical}
 .bar{grid-column:1/-1;height:12px;border-radius:9px;background:var(--bg);overflow:hidden;display:flex}.bar i{background:var(--ok)}.bar i+i{background:var(--red)}
 .det{grid-column:1/-1;color:var(--soft)}
 .warn{background:var(--red);color:#fff;border-radius:16px;padding:14px 18px;font-weight:700;margin-top:12px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tools input{flex:1 1 180px;width:auto;border-radius:99px}.tools select{width:auto;border-radius:99px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tools input{flex:1 1 180px;width:auto;border-radius:99px}.tools select{width:190px;border-radius:99px;text-overflow:ellipsis}
+.cine2{display:flex;gap:3px;padding:3px;background:#fff;border:1px solid #8c8c93;border-radius:99px}.cine2 .b{flex:1 1 0;min-height:40px;padding:4px 14px;border-color:transparent}.cine2 .b[aria-pressed=false]{background:none;color:var(--soft)}.tools select.ales{border:2px solid var(--ink);font-weight:700}
 table{width:100%;border-collapse:separate;border-spacing:0 6px}
 th{text-align:left;font-size:13px;color:var(--soft);padding:4px 10px}
 td{padding:10px;vertical-align:top;overflow-wrap:anywhere}
@@ -97,7 +98,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 .st small.peste{color:var(--bad);font-weight:700}.romb{display:inline-block;margin-left:6px;font-size:17px;line-height:1;color:var(--ink);cursor:help}#ntel{font-weight:700;color:inherit}#nl .ech{align-items:flex-start}#nl .ech p{margin:4px 0 0;font-size:15px;white-space:pre-wrap}#nl .ech .b{padding:6px 14px;font-size:14px}#nl .bt{display:flex;flex-direction:column;gap:6px;margin:0}
 @media screen and (max-width:800px){
  header nav{width:100%;gap:6px;flex-wrap:wrap}header nav .b{flex:1 1 auto;padding:6px 7px;font-size:14px}.lat{display:none}.ing{display:inline}.sum{padding:12px 14px}.rest{font-size:15px}.tab{flex:1 1 140px}
- .tools{display:grid;grid-template-columns:1fr 1fr}.tools .b.p,.tools input{grid-column:1/-1}.tools .b.p{min-height:48px}.tools select{width:100%}
+ .tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto}.tools .b.p,.tools input,.cine2{grid-column:1/-1}.tools>.b:not(.p){padding:9px 13px}.cine2 .b{padding:4px 6px}.tools .b.p{min-height:48px}.tools select{width:100%}
  #list table,#list tbody{display:block}
  #list thead{display:block}#list thead tr{display:grid;grid-template-columns:30px 1fr 76px 62px;gap:0 8px;padding:0 8px 0 12px}#list th{display:none;padding:0}#list th.h0,#list th.h1,#list th.h2{display:block}#list th.h2{text-align:center}
  tr.r{display:grid;grid-template-columns:22px 1fr 76px 62px;gap:0 8px;background:#fff;border-left:6px solid var(--ok);border-bottom:1px solid var(--line);padding:9px 8px}
@@ -144,8 +145,8 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
       <div class="sum" id="sum"></div><div id="warn" class="warn" role="alert" hidden></div>
       <div class="tools"><button class="b p" id="badd">+ Adaugă înscriere</button>
         <input id="q" type="search" placeholder="Caută nume, telefon, localitate" aria-label="Caută">
-        <button class="b" id="bmine" aria-pressed="false">Înscriși de mine</button>
-        <select id="flt" aria-label="Arată"><option value="">Toți</option><option value="confirmat">Doar confirmați</option><option value="farasms">De trimis SMS</option><option value="asteapta">SMS trimis, așteaptă răspuns</option><option value="peste">Peste țintă</option><option value="renuntat">Au renunțat</option><option value="absent">Nu au venit</option></select>
+        <div class="cine2" role="group" aria-label="Ale cui înscrieri vezi"><button class="b" id="btoti" aria-pressed="true">Toată lista<span></span></button><button class="b" id="bmine" aria-pressed="false">Doar ale mele<span></span></button></div>
+        <select id="flt" aria-label="Arată după stare"><option value="">Toate stările</option><option value="confirmat">Doar confirmați</option><option value="farasms">De trimis SMS</option><option value="asteapta">SMS trimis, așteaptă răspuns</option><option value="peste">Peste țintă</option><option value="renuntat">Au renunțat</option><option value="absent">Nu au venit</option></select>
         <button class="b" id="bprint">Printează</button><button class="b" id="bxls" aria-label="Exportă în Excel">Excel</button></div>
       <div id="list"></div>
     </section>
@@ -186,6 +187,9 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <label for="atel">Telefon</label><input id="atel" type="tel" maxlength="30" autocomplete="off" required>
   <label for="amot">Motivul (doar fapte, fără jigniri)</label><textarea id="amot" maxlength="1000" placeholder="A confirmat și nu a venit, cu 5 animale." required></textarea>
   <p class="msg" id="am" role="alert"></p><div class="act"><button type="button" class="b" data-close>Renunță</button><button class="b p">Salvează</button></div></form></dialog>
+
+<dialog id="dl" aria-labelledby="dlt" aria-describedby="dlp"><h2 id="dlt"></h2><p id="dlp" style="margin:14px 0 0"></p>
+  <div class="act" style="flex-direction:column"><button type="button" class="b p" id="ltot"></button><button type="button" class="b" id="lales"></button><button type="button" class="lnk" data-close>Renunță</button></div></dialog>
 
 <dialog id="dc" aria-labelledby="dct"><form id="fc"><h2 id="dct"></h2>
   <label for="cdata">Data campaniei</label><input id="cdata" type="date" required>
@@ -384,6 +388,9 @@ function draw() {
     <div class="det">Câini: <b>${x.caini}</b> · Pisici: <b>${x.pisici}</b> · Persoane: <b>${x.pers}</b> · Animale confirmate: <b>${x.conf}</b>${x.abs ? ` · Nu au venit: <b>${x.abs === 1 ? '1 persoană' : `${x.abs} ${de(x.abs)}persoane`}, ${ani(x.absAni)}</b>` : ''}</div>`;
   $('bedit').onclick = () => openCamp(c); $('bsms').onclick = () => openM(c);
   $('warn').hidden = x.rest >= 0; $('warn').textContent = x.rest < 0 ? `Atenție! Ai depășit ținta cu ${ani(-x.rest)}. Ce e cu roșu nu are loc.` : '';
+  /* numerele de pe comutator: persoane, fără cei care au renunțat, ca la „Persoane” */
+  const nr = f => rows[c.id] ? ` (${x.list.filter(r => r.stare !== 'renuntat' && f(r)).length})` : '';
+  $('btoti').lastChild.textContent = nr(() => true); $('bmine').lastChild.textContent = nr(r => r.deMail === me.mail); $('flt').classList.toggle('ales', !!$('flt').value);
   drawList(c, x);
 }
 function vis(x) {
@@ -408,7 +415,7 @@ function drawList(c, x) {
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.id) { sel = t.dataset.id; listen(sel); $('q').value = ''; $('flt').value = ''; draw(); if (t.closest('#tabs2')) scrollTo(0, 0); }
+  if (t.dataset.id) { sel = t.dataset.id; listen(sel); $('q').value = ''; $('flt').value = ''; setMine(false); draw(); if (t.closest('#tabs2')) scrollTo(0, 0); }
   else if (t.dataset.a) { const r = rows[sel].find(r => r.id === t.dataset.a); scrie(updateDoc(doc(db, 'campanii', sel, 'inscrieri', r.id), { absent:r.absent ? deleteField() : true })); }
   else if (t.dataset.n) dinInscriere(rows[sel].find(r => r.id === t.dataset.n), cur());
   else if (t.dataset.nm) openN(neagra.get(t.dataset.nm));
@@ -418,8 +425,9 @@ document.addEventListener('click', e => {
   else if ('close' in t.dataset) { const d = t.closest('dialog'); if (potInchide(d)) d.close(); }
   else if (t.dataset.s) { const i = $(t.dataset.s); i.value = Math.max(0, Math.min(50, (+i.value || 0) + +t.dataset.v)); info(); kinfo(); }
 });
-function setMine(v) { mine = v; $('bmine').setAttribute('aria-pressed', v); }
-$('bmine').onclick = () => { setMine(!mine); draw(); };
+function setMine(v) { mine = v; $('bmine').setAttribute('aria-pressed', v); $('btoti').setAttribute('aria-pressed', !v); }
+$('btoti').onclick = () => { setMine(false); draw(); };
+$('bmine').onclick = () => { setMine(true); draw(); };
 $('q').oninput = $('flt').onchange = () => draw();
 
 /* ---- înscriere ---- */
@@ -629,9 +637,20 @@ $('bech').onclick = () => openTeam();
 $('fe').onsubmit = async e => { e.preventDefault(); const m = $('ee').value.trim().toLowerCase(), n = $('en').value.trim(); if (!n) return; if (!master && roluri[m]) { $('emsg').textContent = `Datele de ${roluri[m].toLowerCase()} le schimbă doar masterul.`; return; } try { await setDoc(doc(db, 'membri', m), { nume:n }); $('en').value = $('ee').value = ''; $('emsg').textContent = ''; curat($('fe')); } catch (x) { $('emsg').textContent = err(x); } };
 
 /* ---- print și Excel ---- */
-$('bprint').onclick = () => { $('q').value = ''; draw(); window.print(); };
-$('bxls').onclick = () => {
-  const c = cur(), x = calc(c); $('q').value = ''; draw(); const f = $('flt'), v = alfabetic(vis(x)).filter(r => f.value === 'renuntat' || r.stare !== 'renuntat'), s = k => v.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + me.nume, f.value && f.selectedOptions[0].text].filter(Boolean).join(', ');
+const peFoaie = x => alfabetic(vis(x)).filter(r => $('flt').value === 'renuntat' || r.stare !== 'renuntat');
+/* dacă pe ecran nu e toată lista, întreabă întâi, ca nimeni să nu scoată din greșeală o listă incompletă */
+function scoate(intrebare, fa) {
+  $('q').value = ''; draw(); const f = $('flt'), x = calc(cur()), n = peFoaie(x).length, tot = () => { setMine(false); f.value = ''; draw(); };
+  if (!mine && !f.value) return fa();
+  if (f.value !== 'renuntat' && n === x.pers) { tot(); return fa(); }
+  $('dlt').textContent = intrebare; $('dlp').textContent = `Acum ai ales ${[mine && '„Doar ale mele”', f.value && `„${f.selectedOptions[0].text}”`].filter(Boolean).join(' și ')}, deci pe ecran nu e toată lista.`;
+  $('ltot').textContent = `Toată lista (${x.pers})`; $('lales').textContent = `Doar ce am ales (${n})`;
+  $('ltot').onclick = () => { $('dl').close(); tot(); fa(); }; $('lales').onclick = () => { $('dl').close(); fa(); };
+  $('dl').showModal();
+}
+$('bprint').onclick = () => scoate('Ce printezi?', () => window.print());
+$('bxls').onclick = () => scoate('Ce pui în Excel?', () => {
+  const c = cur(), x = calc(c), f = $('flt'), v = peFoaie(x), s = k => v.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + me.nume, f.value && f.selectedOptions[0].text].filter(Boolean).join(', ');
   const t = [[`Sara 4 life · ${unde(c)}, ${zi(c.data)}`], [`Total animale: ${s('k')} (câini: ${s('caini')}, pisici: ${s('pisici')})${doar ? ` · Doar: ${doar}` : ''}`], [], ['Nr.', 'Nume', 'Total animale', 'Câini', 'Pisici', 'Localitate', 'Telefon', 'Programat de', 'Comentarii', 'Stare', 'Au loc', 'Peste țintă'],
     ...v.map((r, i) => [i + 1, r.nume + semnNume(r), r.k, r.caini, r.pisici, r.localitate, r.telefon + semnTel(r), r.de + (ora(c, r) ? ', ora ' + ora(c, r) : ''), r.comentarii, stare(r) + (r.absent && r.stare !== 'renuntat' ? ', nu a venit' : ''), r.ok, r.peste])];
   const foaie = xlsx(t, (i, j) => {
@@ -644,7 +663,7 @@ $('bxls').onclick = () => {
   // în aplicația de pe ecranul telefonului, descărcarea simplă se blochează; se deschide meniul de partajare
   if (matchMedia('(display-mode: standalone)').matches && navigator.canShare?.({ files:[fis] })) { navigator.share({ files:[fis] }).catch(() => {}); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(foaie); a.download = nume; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
-};
+});
 /* ---- starea sincronizării, sus: verde doar când serverul a confirmat tot ---- */
 const asteapta = () => deTrimisN > 0;
 function sinc() {
