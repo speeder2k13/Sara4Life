@@ -343,6 +343,10 @@ a{color:inherit}
 .news__lead{display:flex;gap:24px;align-items:flex-start;text-decoration:none}
 .news__lead>div{flex:1}
 .news__kick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 14px;color:var(--soft);font:700 14px var(--sans)}
+.news__kick b.plina,.nc__plina{background:var(--ink)!important;text-transform:uppercase;letter-spacing:.03em}
+.nc__t .nc__plina{display:inline-block;margin-top:7px;padding:6px 10px;border-radius:8px;color:#fff;font:800 13px/1.15 var(--display)}
+/* ajunge ștampila de pe afiș; mesajul rămâne doar pentru cititoarele de ecran */
+.news__kick.cu-stampila,.nc__t .nc__plina.cu-stampila{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .news__kick b{background:var(--red);color:#fff;padding:7px 13px;border-radius:999px}
 .news__lead h2{font-size:clamp(28px,3.1vw,46px);line-height:1.04;transition:color .2s}
 .news__lead:hover h2{color:var(--red)}
@@ -376,10 +380,20 @@ a{color:inherit}
   .stage__pin .teaser.is-camp{background:var(--red);color:#fff}
   .stage__pin .teaser.is-camp .label{color:var(--red2);background:#fff}
   .stage__pin .teaser.is-camp .teaser__go{background:#fff;color:var(--red2)}
+  /* toate campaniile sunt pline: banda e neagră, cu mesajul mare */
+  .stage__pin .teaser.plina{background:var(--ink)}
+  .stage__pin .teaser.plina .label{padding:0;background:none;color:#fff;font-size:19px;line-height:1.15;letter-spacing:0}
+  .stage__pin .teaser.plina p{color:#e4e0e0}
+  .stage__pin .teaser.plina .teaser__go{color:var(--ink)}
+  .stage__pin .teaser small{display:block;margin-top:3px;font:600 13px/1.35 var(--sans);letter-spacing:0}
+  .stage__pin .teaser p span{display:block}
+  .stage__pin .teaser p span+span{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.3)}
   .stage__pin .slides{order:3}
   .stage__pin .hero__bottom>.wrap>div{order:4;margin:20px clamp(18px,4vw,48px) 0}
   .news__img{width:96px}
   .news__lead{gap:16px}
+  /* pe telefon campania stă doar în banda de sub titlu; aici rămân noutățile */
+  .news .news__lead[href="#campanii"]{display:none}
 }
 
 /* campaign posters on the Sterilizări page, and the "new campaign" teaser on Acasă */
@@ -1455,11 +1469,15 @@ a{color:inherit}
       const next=cal[0];
       if(next){
         tEl.href='#campanii'; tEl.classList.add('is-camp');
-        document.getElementById('teaserDate').textContent=cal.length>1?'Campanii noi':'Campanie nouă';
-        document.getElementById('teaserTitle').textContent=sd(next.data,next.pana)+' · '+next.loc+(next.plina?' · listă plină':'')+(cal.length>1?(cal.length===2?' și încă o campanie':' și încă '+(cal.length-1)+' campanii'):'');
-        if(next.afis){tImg.src=next.afis;tImg.hidden=false}else tImg.hidden=true;
+        // banda (doar pe telefon) arată toate campaniile, întâi cele la care mai sunt locuri; dacă nu e niciuna, mesajul „Nu mai sunt locuri”
+        const cu=cal.filter(c=>!c.plina), toate=[...cu,...cal.filter(c=>c.plina)], prima=toate[0], alte=toate.length-3;
+        tEl.classList.toggle('plina',!cu.length);
+        document.getElementById('teaserDate').textContent=!cu.length?'Nu mai sunt locuri':cu.length>1?'Campanii noi':'Campanie nouă';
+        document.getElementById('teaserTitle').innerHTML=toate.slice(0,3).map(c=>{const sub=c.plina?(cu.length?'Nu mai sunt locuri':''):c.din?'Programări din '+c.din:'';
+          return `<span>${esc(sd(c.data,c.pana)+' · '+c.loc)}${sub?`<small>${esc(sub)}</small>`:''}</span>`}).join('')+(alte>0?`<span>${alte===1?'și încă o campanie':'și încă '+alte+' campanii'}</span>`:'');
+        if(prima.afis){tImg.src=prima.afis;tImg.hidden=false}else tImg.hidden=true;
       } else {
-        tEl.href='#noutati'; tEl.classList.remove('is-camp'); tImg.hidden=true;
+        tEl.href='#noutati'; tEl.classList.remove('is-camp','plina'); tImg.hidden=true;
         document.getElementById('teaserDate').textContent='Ultima noutate · '+fd(tz.data);
         document.getElementById('teaserTitle').textContent=tz.titlu;
       }
@@ -1467,14 +1485,14 @@ a{color:inherit}
       const nh=n=>n===lead?'#noutati':'#n-'+esc(n.id);
       const nl=(href,kick,when,title,deck,cta,img,plin)=>{const el=document.getElementById('newsLead');el.setAttribute('href',href);
         const im=img?`<img class="news__img" src="${esc(img)}" alt="">`:'';
-        el.innerHTML=`<div><p class="news__kick"><b>${kick}</b>${esc(when)}</p><h2 class="display">${tt(title)}</h2><p class="news__deck">${esc(deck)}</p><span class="pill red">${cta}</span></div>`+(img&&plin?`<span class="news__poster poster">${im}${STAMP}</span>`:im)};
+        el.innerHTML=`<div><p class="news__kick${img&&plin?' cu-stampila':''}"><b${plin?' class="plina"':''}>${kick}</b>${esc(when)}</p><h2 class="display">${tt(title)}</h2><p class="news__deck">${esc(deck)}</p><span class="pill red">${cta}</span></div>`+(img&&plin?`<span class="news__poster poster">${im}${STAMP}</span>`:im)};
       const multe=cal.length>1, nlEl=document.getElementById('newsLead'); nlEl.classList.toggle('multe-c',multe);
       if(multe){
         const c3=cal.slice(0,3), rest=cal.length-3; nlEl.setAttribute('href','#campanii');
-        nlEl.innerHTML=`<p class="news__kick"><b>Campanii noi</b></p><div class="nc" style="--n:${c3.length};--l:${c3.length>2?220:250}px">${c3.map(c=>{const im=c.afis?`<img class="news__img" src="${esc(c.afis)}" alt="">`:`<span class="nc__gol">${esc(sd(c.data,c.pana))}</span>`;
-          return `<div class="nc__c">${c.afis&&c.plina?`<span class="news__poster poster">${im}${STAMP}</span>`:im}<span class="nc__t"><b>${esc(sd(c.data,c.pana))}</b><strong>${esc(c.loc)}</strong>${c.plina||c.nota?`<small>${c.plina?'Toate locurile sunt ocupate':esc(c.nota)}</small>`:''}${c.din&&!c.plina?`<small class="nc__din">Programări din ${esc(c.din)}</small>`:''}</span></div>`}).join('')}</div><span class="pill red">${rest>0?'Vezi toate campaniile':'Vezi campaniile'}</span>`;
+        nlEl.innerHTML=`<p class="news__kick"><b>${cal.every(c=>c.plina)?'Campanii':'Campanii noi'}</b></p><div class="nc" style="--n:${c3.length};--l:${c3.length>2?220:250}px">${c3.map(c=>{const im=c.afis?`<img class="news__img" src="${esc(c.afis)}" alt="">`:`<span class="nc__gol">${esc(sd(c.data,c.pana))}</span>`;
+          return `<div class="nc__c">${c.afis&&c.plina?`<span class="news__poster poster">${im}${STAMP}</span>`:im}<span class="nc__t"><b>${esc(sd(c.data,c.pana))}</b><strong>${esc(c.loc)}</strong>${c.plina?`<span class="nc__plina${c.afis?' cu-stampila':''}">Nu mai sunt locuri</span>`:c.nota?`<small>${esc(c.nota)}</small>`:''}${c.din&&!c.plina?`<small class="nc__din">Programări din ${esc(c.din)}</small>`:''}</span></div>`}).join('')}</div><span class="pill red">${rest>0?'Vezi toate campaniile':'Vezi campaniile'}</span>`;
       }
-      else if(next) nl('#campanii','Campanie nouă',next.plina?'Listă plină':'',sd(next.data,next.pana)+' · '+next.loc,
+      else if(next) nl('#campanii',next.plina?'Nu mai sunt locuri':'Campanie nouă','',sd(next.data,next.pana)+' · '+next.loc,
         (next.nota?String(next.nota).replace(/[.\s]*$/,'. '):'')+(next.plina?'Toate locurile sunt ocupate.':'Programările se fac la numerele din anunțul campaniei.'),'Vezi campania',next.afis,next.plina);
       else nl(nh(tz),'Ultima noutate',fd(tz.data),tz.titlu,tz.subtitlu||'','Citește știrea');
       if(next&&!multe&&next.din&&!next.plina) nlEl.querySelector('.news__deck').innerHTML=`<b>Programările încep din ${esc(next.din)}</b>, la numerele din anunțul campaniei.`;
@@ -1484,7 +1502,7 @@ a{color:inherit}
       cg.classList.toggle('multe',multe);cg.classList.toggle('trei',cal.length>2);
       cg.innerHTML=cal.length?cal.map(c=>{
         const tel=!c.plina&&c.tel||[];
-        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${c.din&&!c.plina?`<p class="camp__din">Programări din ${esc(c.din)}</p>`:''}${tel.length?`<div class="camp__tel">${!c.din?'Programări':c.orar?'Se sună':''}${c.orar?' '+esc(c.orar).replace(/–/g,'\u2060–\u2060'):''}<div class="camp__nr">${tel.map(t=>`<a href="tel:${esc(t.nr.replace(/[^+\d]/g,''))}">${esc(t.nr)}${t.nume?`<span>${esc(t.nume)}</span>`:''}</a>`).join('')}</div></div>`:''}${c.plina?'<span class="full">listă plină</span>':''}</div>`;
+        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${c.din&&!c.plina?`<p class="camp__din">Programări din ${esc(c.din)}</p>`:''}${tel.length?`<div class="camp__tel">${!c.din?'Programări':c.orar?'Se sună':''}${c.orar?' '+esc(c.orar).replace(/–/g,'\u2060–\u2060'):''}<div class="camp__nr">${tel.map(t=>`<a href="tel:${esc(t.nr.replace(/[^+\d]/g,''))}">${esc(t.nr)}${t.nume?`<span>${esc(t.nume)}</span>`:''}</a>`).join('')}</div></div>`:''}${c.plina&&!c.afis?'<span class="full">Nu mai sunt locuri</span>':''}</div>`;
         if(!c.afis) return `<div class="camp">${body}</div>`;
         const img=`<img src="${esc(c.afis)}" alt="${esc((c.afis_alt||('Afișul campaniei de sterilizare din '+c.loc))+(c.plina?'. Nu mai sunt locuri.':''))}" loading="lazy">`, poster=c.plina?`<span class="poster">${img}${STAMP}</span>`:img;
         // cu numere de telefon, doar afișul e link: numerele se apasă separat
