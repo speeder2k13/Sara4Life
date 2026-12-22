@@ -19,7 +19,7 @@ header img{height:120px;display:block;margin-bottom:18px}
 h1,h2,h3{font-family:var(--h);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(27px,4.4vw,36px);margin-bottom:22px}h3{font-size:21px;margin:30px 0 14px}
 .row h3{margin-top:0}
-p{margin:0 0 16px;max-width:62ch}header p{margin:14px 0 0}
+p{margin:0 0 16px;max-width:62ch}header p{margin:14px 0 0}header .inapoi{margin:0 0 16px;font-weight:700}
 a{color:var(--red);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 nav{background:var(--bg);border-radius:18px;padding:10px 22px;margin-top:26px}
 nav a{display:block;padding:10px 0;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}nav a:last-child{border:0}
@@ -42,14 +42,14 @@ footer.wrap{border-top:1px solid var(--line);padding-top:22px;padding-bottom:40p
 @media print{@page{size:A4;margin:14mm}
 body{font-size:11pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:none;padding:0}
 header.wrap{padding:0 0 14px}section>p{break-after:avoid}header img{height:80px;margin-bottom:10px}h1{font-size:25pt}h2{font-size:18pt;margin-bottom:12px}h3{font-size:13pt;margin:14px 0 8px}
-nav{display:none}section{padding:14px 0 12px;border-top-width:3px}p,.note{margin-bottom:9px}
+nav,.inapoi{display:none}section{padding:14px 0 12px;border-top-width:3px}p,.note{margin-bottom:9px}
 .row{display:grid;grid-template-columns:1fr 56mm;gap:9mm;margin-bottom:12px;align-items:start}.figs figure:first-child{margin-top:0}figure{margin-top:8px}figure img{max-width:56mm;border-radius:8px}.wide img{max-width:125mm}figcaption{font-size:9.5pt}.wide figcaption{display:none}
 ol>li{padding:1px 0 0 32px;margin-bottom:7px;min-height:24px}ol>li::before{width:23px;height:23px;font-size:10pt;line-height:23px}
 h2,h3{break-after:avoid}li,figure,.note,dt,dd{break-inside:avoid}.row{break-inside:avoid}.reg li{padding:7px 0}footer.wrap{font-size:10pt;padding:8px 0}a{color:inherit}}
 </style>
 </head>
 <body>
-<header class="wrap"><img src="logo.svg" alt="Sara 4 life">
+<header class="wrap"><p class="inapoi"><a href="./">← Înapoi la înscrieri</a></p><img src="logo.svg" alt="Sara 4 life">
 <h1>Cum înscrii oamenii la sterilizări</h1>
 <p>Ghid pentru voluntarii care răspund la telefon. Persoanele și numerele din imagini sunt inventate.</p>
 <nav aria-label="Cuprins"><a href="#intri">Intri prima dată</a><a href="#suna">Când sună cineva</a><a href="#culori">Ce înseamnă culorile</a><a href="#sms">Cu 3 zile înainte: trimiți SMS</a><a href="#raspuns">Când răspunde omul</a><a href="#print">Lista de print</a><a href="#reguli">Reguli simple</a></nav></header>
@@ -70,7 +70,7 @@ h2,h3{break-after:avoid}li,figure,.note,dt,dd{break-inside:avoid}.row{break-insi
 <section id="print"><h2>Lista de print</h2>
 <ol><li>Deschide sara4life.ro/membri pe un calculator și alege campania.</li><li>Pentru lista întreagă, <b class="bt">Înscriși de mine</b> trebuie să fie alb, iar în lista de alături să scrie „Toți”. Altfel se printează doar o parte din oameni.</li><li>Apasă <b class="bt">Printează</b>.</li></ol><p>Lista iese în ordine alfabetică, pe foaie A4 pe lat. Cei care au renunțat nu apar.</p><p class="note">Pe foaie sunt nume și numere de telefon. Nu o lăsa la vedere și distruge-o după campanie.</p><figure class="wide"><img src="ghid/lista-print.png" width="1471" height="555" loading="eager" alt="Lista printată, în ordine alfabetică, cu persoane inventate"><figcaption><a href="ghid/lista-print.png">Vezi imaginea mare</a></figcaption></figure></section>
 <section id="reguli"><h2>Reguli simple</h2>
-<ul class="reg"><li><b>Parola e doar a ta.</b> Nu o da nimănui, nici colegilor. Fiecare are contul lui.</li>
+<ul class="reg"><li><b>Parola e doar a ta.</b> Nu o da nimănui, nici colegilor. Fiecare are contul lui. O schimbi din aplicație, sus, la <b class="bt">Setări</b>.</li>
  <li><b>Lista rămâne în echipă.</b> Nu trimite altora lista sau poze cu ecranul. Oamenii <span class="nb">ne-au</span> dat numărul doar pentru campanie.</li>
  <li><b>Dacă pică internetul</b> și apare sus „Fără internet”, nu închide pagina. Cât timp lângă o persoană scrie „se salvează…”, datele ei nu au ajuns încă la colegi.</li>
  <li><b>Dacă aplicația nu se deschide deloc</b>, notează pe hârtie numele, telefonul, localitatea și animalele. Treci-le în aplicație imediat ce ai internet.</li>
