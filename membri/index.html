@@ -465,7 +465,7 @@ $('idel').onclick = () => { const { r, c } = editI; if (confirm(`Ștergi definit
 
 /* ---- lista neagră: cheia e numărul, ultimele 9 cifre, ca 07…, +40… și 0040… să fie același om ---- */
 const inNeagra = t => { const d = digits(t); return d.length === 9 && neagra?.get(d) || null; };
-const semnNeagra = r => inNeagra(r.telefon) ? ' \u25B2' : ''; // ▲ la print și în Excel: semn discret, fără explicație pe foaie, ca să știe doar echipa
+const semnNeagra = r => inNeagra(r.telefon) ? ' \u25A0' : ''; // ■ la print și în Excel: semn discret, fără explicație pe foaie, ca să știe doar echipa
 const cand = n => `Adăugat de ${n.de}${n.creatLa?.toDate ? ', ' + n.creatLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'long', year:'numeric' }) : ''}`;
 let laSalvare = false;
 function avertizeaza(n, salvare) {
