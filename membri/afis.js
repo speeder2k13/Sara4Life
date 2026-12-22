@@ -1,6 +1,6 @@
 /* Afișul campaniei, desenat direct în pagină (canvas), ca să iasă la fel pe orice telefon și calculator.
    Șablonul e cel ales de Ionuț: /mnt/project-files/afise-modele/sursa/ (modelul „sablon”). Aici sunt aceleași măsuri, pe 1080 × 1528. */
-import { POZE, CULORI } from './afis/modele.js?v=2';
+import { POZE, CULORI } from './afis/modele.js?v=3';
 export { POZE, CULORI };
 
 const L = 1080, H = 1528, NEGRU = '#1a1a1a';
