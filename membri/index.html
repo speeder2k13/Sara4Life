@@ -223,7 +223,7 @@ const ora = (c, r) => (c.ore?.[r.deMail] || '').replace(/^0/, '');
 const semn = (c, r) => `${c.data}|${unde(c)}|${ora(c, r)}`; // ce știe omul din ultimul SMS
 const schimbat = (c, r) => !!r.smsLa && r.stare !== 'renuntat' && r.smsLoc !== semn(c, r);
 const stare = r => r.stare === 'inscris' && r.smsLa ? 'SMS trimis' : STARE[r.stare];
-const SMS = 'Sara 4 life: vă așteptăm [zi], de la ora [ora], [locul], cu [animale]. Fără mâncare 12 ore înainte, veniți cu cușcă. Confirmați prin SMS.';
+const SMS = 'Sara 4 life: sterilizare [zi], ora [ora], [locul], [animale]. Fără mâncare 12 ore înainte, veniți cu cușcă. Vă rugăm confirmați prin SMS.';
 const SMS_LUNG = 'Bună ziua! Vă așteptăm la campania de sterilizare din [data], la [locul], începând cu ora [ora], cu [animale]. Vă rugăm să nu dați de mâncare animalului cu 12 ore înainte și să veniți cu el în condiții de siguranță (cușcă). Vă rugăm să confirmați prin SMS că veniți. Asociația Sara 4 life';
 /* un SMS simplu are 160 de caractere; peste atât se trimite în părți de 153, pe care telefonul le lipește */
 const parti = s => { const u = /[^\x00-\x7f]/.test(s), n = s.length; return n <= (u ? 70 : 160) ? 1 : Math.ceil(n / (u ? 67 : 153)); };
