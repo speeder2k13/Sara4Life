@@ -384,28 +384,30 @@ a{color:inherit}
 @media(max-width:620px){.costs__body{grid-template-columns:minmax(0,1fr)}}
 
 /* Despre noi: poza, povestea pe capitole și cum lucrăm */
-.ab-top{align-items:center}
 .ab-fig{margin:0}
-.ab-fig img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:24% 45%;border-radius:28px;background:var(--sand)}
+.ab-fig img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:24% 45%;border-radius:28px;background:var(--sand)}
 .ab-fig figcaption{margin-top:8px;font-size:13px;color:var(--soft)}
 .view[data-view=despre] .band{padding:clamp(56px,9vh,104px) 0}
-.ab-story h2.display{max-width:20ch}
-.ab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:clamp(28px,5vh,48px)}
+.view[data-view=despre]>#despre{padding-top:clamp(108px,14vh,136px)}
+.ab-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,80px)}
+.ab-intro,.ab-story{grid-column:1}
+.ab-side{grid-column:2;grid-row:1/span 2;align-self:start;position:sticky;top:110px;display:grid;gap:18px}
+.ab-story{margin-top:clamp(24px,4vh,36px)}
+.ab-story .hero__cta{margin-top:28px}
 .ab-ch{list-style:none;margin:0;padding:0}
 .ab-ch li{padding:0 0 28px 28px;border-left:2px solid #d6d6da;position:relative}
 .ab-ch li:last-child{border-left-color:transparent;padding-bottom:0}
 .ab-ch li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--red)}
 .ab-ch h3{font:800 20px/1.25 var(--display);letter-spacing:-.02em;margin:0 0 6px}
 .ab-ch p{margin:0;font-size:17px;max-width:60ch}
-.ab-grid .quote{position:sticky;top:110px}
 .view[data-view=despre] .note a{color:var(--red2);font-weight:700}
-.ab-money{margin-top:clamp(32px,5vh,56px);background:var(--sand);border-radius:28px;padding:clamp(22px,3vw,32px)}
+.ab-money{margin-top:clamp(32px,5vh,56px);background:#fff;border-radius:28px;padding:clamp(22px,3vw,32px)}
 .ab-money h3{font:800 20px/1.25 var(--display);letter-spacing:-.02em;margin:0 0 6px}
 .ab-money p{margin:0 0 10px}
 .ab-money p:last-child{margin:0}
 .ab-money .vals{margin-top:12px;gap:8px}
 .ab-money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,5vw,80px)}
-@media(max-width:860px){.ab-grid,.ab-money{grid-template-columns:minmax(0,1fr)}.ab-grid .quote{position:static}}
+@media(max-width:860px){.ab-grid,.ab-money{grid-template-columns:minmax(0,1fr)}.ab-side{display:contents}.ab-intro,.ab-fig,.ab-story,.ab-grid .quote{grid-column:1;grid-row:auto}.ab-fig{margin-top:22px}.ab-grid .quote{order:1;margin-top:28px}}
 /* short white veil for jumps from the menu, so a jump never plays the film */
 .veil{position:fixed;inset:0;z-index:45;background:#fff;opacity:0;pointer-events:none;transition:opacity .22s cubic-bezier(.65,0,.35,1)}
 .veil.on{opacity:1}
@@ -653,37 +655,29 @@ a{color:inherit}
 
 <div class="view" data-view="despre" hidden>
 <section class="band" id="despre" aria-labelledby="despre-title">
-  <div class="wrap">
-    <div class="two ab-top">
-      <div>
-        <p class="label eyebrow" data-reveal>Despre noi</p>
-        <h2 class="display" id="despre-title" data-reveal style="--i:1">Un grup de oameni din <span class="r">Olt</span></h2>
-        <p class="lead" data-reveal style="--i:2">Suntem Asociația Sara 4 life. Aducem sterilizări fără costuri pentru câini și pisici, cu sau fără stăpân, cât mai aproape de oamenii din județ.</p>
-        <div class="hero__cta" data-reveal style="--i:3"><a class="pill red" href="#ajuta">Donează</a><a class="pill line" href="#campanii">Vezi campaniile</a></div>
-      </div>
-      <figure class="ab-fig" data-reveal style="--i:2"><img id="abImg" alt="Câine de rasă comună cu zgardă roșie, pe un drum de sat" width="1600" height="900"><figcaption>Imagine ilustrativă</figcaption></figure>
+  <div class="wrap ab-grid">
+    <div class="ab-intro">
+      <p class="label eyebrow" data-reveal>Povestea noastră</p>
+      <h2 class="display" id="despre-title" data-reveal style="--i:1">Un grup de oameni din <span class="r">Olt</span></h2>
+      <p class="lead" data-reveal style="--i:2">În fiecare zi, pe străzile din județul nostru, sunt vieți pe lângă care cei mai mulți trec fără să le observe. Câini și pisici născuți afară, fără adăpost, fără hrană, fără îngrijire, prinși într-un cerc care se repetă la nesfârșit.</p>
     </div>
-  </div>
-</section>
-
-<section class="band sand ab-story" aria-labelledby="poveste-title">
-  <div class="wrap">
-    <p class="label eyebrow" data-reveal>Povestea noastră</p>
-    <h2 class="display" id="poveste-title" data-reveal style="--i:1">Vieți pe lângă care <span class="r">mulți trec</span> fără să le vadă</h2>
-    <div class="ab-grid">
+    <div class="ab-side">
+      <figure class="ab-fig" data-reveal style="--i:2"><img id="abImg" alt="Câine de rasă comună cu zgardă roșie, pe un drum de sat" width="1600" height="900"><figcaption>Imagine ilustrativă</figcaption></figure>
+      <blockquote class="quote" data-reveal>„Un grup de oameni ce contribuie cu un mic bine într-o mare de lume.”<small>Echipa Sara 4 life</small></blockquote>
+    </div>
+    <div class="ab-story">
       <ol class="ab-ch">
-        <li data-reveal><h3>Ce vedem în fiecare zi</h3><p>Câini și pisici născuți afară, care cresc fără adăpost, fără hrană și fără îngrijire. Nu ei au ales viața asta. Sunt prinși într-un cerc care se repetă la nesfârșit.</p></li>
         <li data-reveal><h3>Cum am pornit</h3><p>Am fost întâi un grup de oameni care voiau să facă un bine mic, dar constant, apoi ne-am constituit ca asociație. Sediul e la Oporelu, iar printre fondatori sunt oameni din Slatina și din Beria.</p></li>
         <li data-reveal><h3>Ce am ales să facem</h3><p>De doi ani încercăm să rupem cercul acesta, prevenind suferința înainte să înceapă. Animalele străzii provin din curțile și casele noastre, așa că cel mai mare ajutor e sterilizarea.</p></li>
         <li data-reveal><h3>Unde am ajuns</h3><p>Prin campaniile din județul Olt am ajutat deja peste 1.500 de animale. În spatele numărului sunt povești: un câine care nu va mai naște într-un șanț, iarna, sau o pisică ce nu va mai lupta să-și țină puii în viață.</p></li>
         <li data-reveal><h3>Ce urmează</h3><p>Vrem să ajungem la următoarele 1.500. Nu avem finanțări mari, ne bazăm pe oameni care cred, ca noi, că empatia nu e opțională.</p></li>
       </ol>
-      <blockquote class="quote" data-reveal>„Un grup de oameni ce contribuie cu un mic bine într-o mare de lume.”<small>Echipa Sara 4 life</small></blockquote>
+      <div class="hero__cta" data-reveal><a class="pill red" href="#ajuta">Donează</a><a class="pill line" href="#campanii">Vezi campaniile</a></div>
     </div>
   </div>
 </section>
 
-<section class="band" aria-labelledby="impreuna-title">
+<section class="band sand" aria-labelledby="impreuna-title">
   <div class="wrap">
     <p class="label eyebrow" data-reveal>Cum lucrăm</p>
     <h2 class="display" id="impreuna-title" data-reveal style="--i:1">Nu facem asta <span class="r">singuri</span></h2>
