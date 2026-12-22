@@ -252,6 +252,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <label for="fpri">Primăria (dacă e campanie cu o primărie)</label><input id="fpri" maxlength="90" list="fpl" autocomplete="off" placeholder="Primăria Municipiului Slatina"><datalist id="fpl"></datalist>
   <div class="info" id="fst" style="margin-top:8px"></div><input type="file" id="ffis" accept="image/*" hidden>
   <label>Telefoane pentru programări</label><div id="ftel"></div>
+  <label for="fdin">Programările încep din (nu e obligatoriu)</label><input id="fdin" type="date"><p class="info" style="margin-top:8px">Ziua de la care se poate suna. Apare colorat pe afiș și pe site.</p>
   <label for="forar">Când se poate suna (nu e obligatoriu)</label><input id="forar" maxlength="50" autocomplete="off" placeholder="gol = nu apare pe afiș"></div>
   <div id="fprev"><div id="fcv" role="img" aria-label="Cum arată afișul">Se pregătește afișul…</div><div id="fdes"><button type="button" class="b" id="fjpg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Descarcă JPG</button><button type="button" class="b" id="fpdf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Descarcă PDF</button><button type="button" class="b" id="fedit"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Editează</button><div id="flegw"><label for="fleg">Campania</label><select id="fleg"></select></div></div></div></div>
   <input type="hidden" id="fsel"><p class="msg" id="fmsg" role="alert"></p>
@@ -771,6 +772,13 @@ const ziua = c => new Date(c.data + 'T12:00').toLocaleDateString('ro-RO', { week
 /* de unde e afișul: campania (editA.c) sau un afiș liber (editA.l), cu ziua scrisă de mână */
 const campA = () => camps.find(c => c.id === editA?.c), liberA = () => liberi.find(l => l.id === editA?.l), ziA = () => editA.c ? campA()?.data : $('fzi').value;
 const PROGRAM = 'luni–vineri, 09:00–16:00'; // la afișele noi; dacă omul îl șterge, rămâne șters
+/* data de la care se poate suna se salvează la începutul programului („din 4 ianuarie, luni–vineri…”), fără an: e cea dinaintea campaniei */
+const LUNI = [...Array(12)].map((_, i) => new Date(2024, i, 15).toLocaleDateString('ro-RO', { month:'long' }));
+const dinText = iso => `din ${+iso.slice(8)} ${LUNI[iso.slice(5, 7) - 1]}`;
+function dinOrar(t, data) {
+  const m = /^din (\d{1,2}) ([a-zăâîșț]+)(?:, (.+))?$/.exec(t || ''), l = m ? LUNI.indexOf(m[2]) + 1 : 0; if (!l) return ['', t || ''];
+  const z = `-${String(l).padStart(2, '0')}-${m[1].padStart(2, '0')}`, a = +(data || azi()).slice(0, 4); return [(data && a + z > data ? a - 1 : a) + z, m[3] || ''];
+}
 const AFIS_REGULI = 'Administratorul trebuie să publice întâi regulile noi în Firebase.';
 const vezi = da => { $('daf').classList.toggle('vezi', da); $('daf').scrollTop = 0; };
 async function openAfis(cId, lId) {
@@ -781,12 +789,12 @@ async function openAfis(cId, lId) {
   $('daft').textContent = c ? `Afiș: ${c.loc}, ${zi(c.data)}` : l ? `Afiș: ${l.afis.loc}, ${zi(l.data)}` : 'Afiș nou'; $('fziw').hidden = !!c; $('fzi').value = l?.data || ''; $('fdel').hidden = $('flegw').hidden = !l;
   $('fdata').textContent = c ? `Ziua vine din campanie: ${ziua(c)}. Se schimbă de la „Modifică”.` : 'Afișul nu e pus la o campanie din aplicație. După ce îl salvezi, poți alege campania.';
   $('fleg').innerHTML = '<option value="">Fără campanie. Alege una…</option>' + camps.filter(k => k.data >= azi()).map(k => `<option value="${esc(k.id)}">${esc(k.loc)}, ${zi(k.data)}${k.afis ? ' (are deja afiș)' : ''}</option>`).join('');
-  $('floc').value = !v ? c?.loc || '' : !c || v.locC === c.loc ? v.loc : c.loc; $('fpri').value = v?.primarie || ''; $('forar').value = are ? v.orar : v?.orar || PROGRAM; $('fmsg').textContent = '';
+  $('floc').value = !v ? c?.loc || '' : !c || v.locC === c.loc ? v.loc : c.loc; $('fpri').value = v?.primarie || ''; [$('fdin').value, $('forar').value] = dinOrar(are ? v.orar : v?.orar || PROGRAM, c?.data || l?.data || ''); $('fmsg').textContent = '';
   const tel = v?.tel || u.tel || [{ nr:'', nume:me.nume }];
   $('ftel').innerHTML = [0, 1, 2].map(i => `<div class="tl"><input type="tel" maxlength="20" autocomplete="off" placeholder="Telefon ${i + 1}" aria-label="Telefonul ${i + 1}" value="${esc(tel[i]?.nr)}"><input maxlength="30" autocomplete="off" autocapitalize="words" placeholder="Numele" aria-label="Numele de lângă telefonul ${i + 1}" value="${esc(tel[i]?.nume)}"></div>`).join('');
   $('fst').innerHTML = $('fpz').innerHTML = $('fcu').innerHTML = ''; $('fcv').textContent = 'Se pregătește afișul…'; $('fjpg').disabled = $('fpdf').disabled = true;
   $('daf').showModal(); vezi(!!are);
-  try { A ||= await import('./afis.js?v=3'); } catch (e) { console.error(e); $('fcv').textContent = 'Afișul nu s-a încărcat. Verifică internetul, închide și încearcă din nou.'; return; }
+  try { A ||= await import('./afis.js?v=4'); } catch (e) { console.error(e); $('fcv').textContent = 'Afișul nu s-a încărcat. Verifică internetul, închide și încearcă din nou.'; return; }
   if (editA?.c !== (cId || null) || editA.l !== (lId || null) || !$('daf').open) return;
   /* fiecare campanie pornește cu altă poză și altă culoare */
   if (!A.POZE.some(p => p.id === editA.poza)) editA.poza = A.POZE[(c ? camps.indexOf(c) : camps.length + liberi.length) % A.POZE.length].id;
@@ -806,7 +814,7 @@ function cautaStema(k) {
     if (!me) return; steme[k] ??= img; afis();
   }, 300);
 }
-const dateA = () => { const s = stemaA(); return { loc:$('floc').value.trim(), data:ziA() ? ziua({ data:ziA() }) : '…', orar:$('forar').value.trim(), primarie:$('fpri').value.trim(), stema:editA.fara === s.k ? '' : s.img, poza:editA.poza, culoare:editA.culoare, labe:editA.labe,
+const dateA = () => { const s = stemaA(); return { loc:$('floc').value.trim(), data:ziA() ? ziua({ data:ziA() }) : '…', orar:[$('fdin').value && dinText($('fdin').value), $('forar').value.trim()].filter(Boolean).join(', '), primarie:$('fpri').value.trim(), stema:editA.fara === s.k ? '' : s.img, poza:editA.poza, culoare:editA.culoare, labe:editA.labe,
   tel:[...$('ftel').children].map(r => ({ nr:frumos(r.children[0].value), nume:r.children[1].value.trim() })).filter(t => t.nr) }; };
 function arataStema(d) {
   const s = stemaA(), are = s.img;
@@ -841,6 +849,8 @@ function salveazaAfis() {
   if (editA.c && !c) { m.textContent = 'Campania a fost ștearsă între timp.'; return; }
   if (!c && !data) { m.textContent = 'Alege ziua campaniei.'; $('fzi').focus(); return; }
   if (!d.loc) { m.textContent = 'Scrie unde e campania.'; $('floc').focus(); return; }
+  if ($('fdin').value && $('fdin').value >= ziA()) { m.textContent = 'Programările trebuie să înceapă înainte de ziua campaniei.'; $('fdin').focus(); return; }
+  if (d.orar.length > 50) { m.textContent = 'Scrie mai scurt când se poate suna.'; $('forar').focus(); return; }
   if (!d.tel.length) { m.textContent = 'Pune cel puțin un număr de telefon.'; $('ftel').querySelector('input').focus(); return; }
   const rau = d.tel.map(t => [t.nr, telGresit(t.nr)]).find(x => x[1]); if (rau && !confirm(`Numărul ${rau[0]} ${rau[1]}.\n\nÎl lași așa pe afiș?`)) return;
   const v = { loc:d.loc, locC:c?.loc || '', primarie:d.primarie, orar:d.orar, tel:d.tel, poza:d.poza, culoare:d.culoare, fara:editA.fara, labe:d.labe }, acum = semnA((c || l)?.afis, l?.data);
@@ -936,7 +946,7 @@ async function publica(c, plin) {
   if (seLucreaza.has(c.id)) return;
   const s = ses; seLucreaza.add(c.id); draw();
   try {
-    A ||= await import('./afis.js?v=3');
+    A ||= await import('./afis.js?v=4');
     const a = c.afis, p = peAfis(c), k = A.cheie(a.primarie); let stema = '';
     if (k && a.fara !== k) { if (!steme[k]) { const d = await getDoc(doc(db, 'steme', k.replace(/ /g, '-'))); steme[k] = d.exists() ? d.data().img : ''; } stema = steme[k] || A.stemaStiuta(a.primarie); }
     const cv = await A.deseneaza({ ...p, data:ziua(c), primarie:a.primarie, stema, poza:a.poza, culoare:a.culoare, labe:a.labe || 0 }, 1);
