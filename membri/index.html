@@ -79,10 +79,8 @@ dialog form>.act{position:sticky;bottom:-24px;z-index:1;background:#fff;margin:1
 .ech{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.ech div{margin-right:auto;overflow-wrap:anywhere}.ech small{display:block;color:var(--soft)}.ech .rol{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;vertical-align:1px}
 .ech .bife{display:flex;gap:14px;margin:0 8px 0 0}.ech .bife label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer}.ech .bife input{flex:none;width:23px;height:23px;min-height:0;margin:0;padding:0;accent-color:var(--ok);cursor:pointer}
 #de{width:min(640px,calc(100vw - 20px))}#el .b{padding:6px 14px}
-/* pe telefon: numele sus, iar sub el, pe un singur rând, bifele și „Scoate” */
-@media (max-width:600px){#el .cu{flex-wrap:wrap;gap:0 8px}#el .cu>div:first-child{flex:1 0 100%}#el .bife{margin-right:auto}}
-@media (max-width:374px){#el .cu{column-gap:6px}#el .bife{gap:9px}#el .bife label{gap:5px;font-size:13.5px}#el .b{padding:6px 9px;font-size:13.5px}}
-@media (max-width:340px){#el .cu{column-gap:4px}#el .bife{gap:7px}#el .bife label{gap:4px;font-size:13px}#el .bife input{width:20px;height:20px}#el .b{padding:6px 8px;font-size:13px}}
+/* pe telefon: „Scoate” lângă nume, iar bifele pe un rând dedesubt */
+@media (max-width:600px){#el .ech{padding:6px 0}#el .cu{flex-wrap:wrap;gap:0 10px}#el .cu>div:first-child{flex:1 1 0}#el .cu .bife{order:1;flex:1 0 100%;gap:24px;margin:-2px 0 -4px}#el .b{min-height:40px}}
 #pr{display:none}
 .tipuri span+span::before{content:", "}.cr{min-width:38px;padding:2px 9px!important}.cr svg{display:block;margin:auto}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button{border:1px solid #8c8c93;background:var(--bg);border-radius:9px;min-height:40px;padding:4px 11px;font-weight:700;font-size:14px}
