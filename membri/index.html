@@ -64,8 +64,10 @@ td .b{min-height:40px;padding:6px 14px;font-size:14px}
 .st{font-size:14px;font-weight:700}
 .gol{background:#fff;border-radius:22px;padding:34px 22px;text-align:center;color:var(--soft)}
 #net{background:var(--ink);color:#fff;text-align:center;padding:10px 16px;font-weight:700}
-#sinc{position:sticky;top:0;z-index:3;background:var(--okbg);color:var(--ok);font-weight:700;font-size:14px;border-bottom:1px solid var(--line)}#sinc .wrap{padding-top:6px;padding-bottom:6px}
+#lipit{position:sticky;top:0;z-index:3}#sinc{background:var(--okbg);color:var(--ok);font-weight:700;font-size:14px;border-bottom:1px solid var(--line)}#sinc .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px}
 #sinc.trimite{background:#fff3d6;color:#7a4d00}#sinc.rupt{background:var(--ink);color:#fff}
+#nou{background:#fff;border-bottom:1px solid var(--line);font-weight:700;font-size:15px;line-height:1.3}#nou .wrap{display:flex;align-items:center;justify-content:center;gap:8px 16px;padding-top:7px;padding-bottom:7px}#nou .b{flex:none}
+.ver{flex:none;font-size:13px;font-weight:400;color:var(--soft)}#sinc.rupt .ver{color:#c9c9cf}#login .ver{margin:16px 0 0;text-align:center}
 .nes{flex:0 0 100%;background:var(--red);color:#fff;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.3;text-align:center}
 dialog{border:0;border-radius:24px;padding:24px;width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{font-size:23px}
@@ -156,12 +158,14 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <p class="msg" id="lm" role="alert"></p><button class="b p" style="width:100%">Intră</button></form>
   <button class="b" id="retry" type="button" style="width:100%;margin-top:10px" hidden>Reîncearcă</button>
   <button class="lnk" id="uitat" type="button">Am uitat parola</button><br><a class="lnk" href="ghid.html#intri" style="display:inline-block">Cum se folosește aplicația</a>
+  <p class="ver"></p>
 </main>
 
 <div id="app" hidden>
   <header><div class="wrap"><img src="logo.svg" alt=""><strong>Înscrieri</strong><button class="b" id="bafise"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Afiș</button><span id="cine"></span>
     <nav><a class="b" href="ghid.html"><span class="lat">Cum se folosește</span><span class="ing">Ghid</span></a><button class="b" id="bneg"><span aria-hidden="true">◆ </span>Lista neagră</button><button class="b" id="bech" hidden>Echipa</button><button class="b rot" id="bset" title="Setări" aria-label="Setări"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.09 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.17-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="b" id="bout">Ieși</button></nav></div></header>
-  <div id="sinc" role="status"><div class="wrap" id="sinct"></div></div>
+  <div id="lipit"><div id="sinc"><div class="wrap"><span id="sinct" role="status"></span><span class="ver"></span></div></div>
+  <div id="nou" hidden><div class="wrap"><span id="nout" role="status"></span><button type="button" class="b p" id="bnou">Actualizează</button></div></div></div>
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
     <section id="camp" hidden>
@@ -279,6 +283,9 @@ import { xlsx } from "./xlsx.js?v=2";
 // Aceste valori sunt publice prin natura lor; accesul la date e păzit de conturi și de regulile Firestore.
 const app = initializeApp({ apiKey:"AIzaSyAwPVcr8HOwReXEUCo9X9QPAJwOdj5h-Oo", authDomain:"sara4life-inscrieri.firebaseapp.com", projectId:"sara4life-inscrieri", storageBucket:"sara4life-inscrieri.firebasestorage.app", messagingSenderId:"560776442729", appId:"1:560776442729:web:260c89995c6a36a7f003f8" });
 const auth = initializeAuth(app, { persistence:[indexedDBLocalPersistence, browserLocalPersistence] }), db = getFirestore(app);
+
+/* Numărul versiunii. NU se schimbă de mână: îl crește singur .github/workflows/versiune.yml după fiecare Merge care atinge aplicația. */
+const VERSIUNE = '1.0';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -898,6 +905,31 @@ Object.entries({ fi:'înscrierea', fc:'campania', fm:'textul SMS și orele', fk:
 });
 ['input', 'change', 'click'].forEach(t => document.addEventListener(t, arataNes));
 addEventListener('beforeunload', e => { if (asteapta() || [...inceput.keys()].some(nesalvat)) e.preventDefault(); });
+
+/* ---- versiunea: aplicația se uită singură dacă pe site e alta mai nouă și atunci arată banda „Actualizează” ---- */
+document.querySelectorAll('.ver').forEach(e => { e.textContent = 'v' + VERSIUNE; });
+const peSite = async cache => { const r = await fetch(location.pathname, { cache }); if (!r.ok) throw Error(r.status); return (await r.text()).match(/^const VERSIUNE = '([\d.]+)'/m)?.[1]; };
+const spuneNou = t => { $('nout').textContent = t; };
+let vazutLa = 0, seActualizeaza = false;
+async function cauta() {
+  if (document.hidden || !navigator.onLine || seActualizeaza || Date.now() - vazutLa < 6e4) return;
+  vazutLa = Date.now();
+  try { const v = await peSite('no-cache'); if (!seActualizeaza && v) { if (v !== VERSIUNE) spuneNou(`Versiune nouă: ${v}`); $('nou').hidden = v === VERSIUNE; } } catch { vazutLa = 0; }
+}
+$('bnou').onclick = async () => {
+  const b = $('bnou'); if (seActualizeaza) return; seActualizeaza = b.disabled = true;
+  const gata = t => { spuneNou(t); seActualizeaza = b.disabled = false; };
+  /* întâi ajunge pe server ce s-a salvat, abia apoi se reîncarcă pagina */
+  if (asteapta()) spuneNou('Se trimite întâi ce ai salvat…');
+  for (let i = 0; asteapta() && i < 40; i++) await new Promise(r => setTimeout(r, 500));
+  if (asteapta()) return gata('Ce ai salvat nu s-a trimis încă. Încearcă din nou când ai internet.');
+  spuneNou('Se actualizează…');
+  /* fără internet nu se reîncarcă, altfel ar rămâne pagina goală */
+  try { await peSite('reload'); } catch { return gata('Nu ai internet. Încearcă din nou puțin mai târziu.'); }
+  if (asteapta() || document.querySelector('dialog[open]')) return gata('Termină întâi ce ai început, apoi apasă din nou.');
+  location.reload();
+};
+document.addEventListener('visibilitychange', cauta); addEventListener('online', () => { vazutLa = 0; cauta(); }); setInterval(cauta, 6e5); cauta();
 </script>
 </body>
 </html>

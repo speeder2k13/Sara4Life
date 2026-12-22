@@ -1,0 +1,37 @@
+# Crește numărul versiunii din aplicația de înscrieri (membri/index.html) după fiecare Merge care schimbă aplicația.
+# Aplicația deschisă pe telefoane vede numărul nou și arată banda „Actualizează”.
+name: Versiunea aplicației
+on:
+  push:
+    branches: [main]
+    paths: ['membri/**', '!membri/ghid.html', '!membri/ghid/**']
+permissions:
+  contents: write
+  pages: write
+concurrency: versiune
+jobs:
+  versiune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Crește numărul, dacă aplicația s-a schimbat de la ultima versiune
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=membri/index.html
+          ultima=$(git log --first-parent -m -1 --format=%H -G"^const VERSIUNE = '" -- $f)
+          if git diff --quiet "$ultima" HEAD -- membri ':!membri/ghid.html' ':!membri/ghid'; then echo "Numărul e deja la zi."; exit 0; fi
+          # 1.0, 1.1 … 1.9, 2.0
+          perl -i -pe "s/^(const VERSIUNE = ')(\d+)\.(\d)(')/\$1.sprintf('%.1f', (\$2*10+\$3+1)\/10).\$4/e" $f
+          nou=$(grep -oP "^const VERSIUNE = '\K[\d.]+" $f)
+          git diff --quiet && { echo "Nu am găsit numărul versiunii."; exit 1; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qam "Aplicația de înscrieri: versiunea $nou"
+          git push
+          # un commit făcut de robot nu pornește singur publicarea site-ului
+          if [ "$GITHUB_REF_NAME" = main ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
