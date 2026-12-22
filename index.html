@@ -242,9 +242,9 @@ a{color:inherit}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s cubic-bezier(.65,0,.35,1)}
 .sl.on{opacity:1}
 .sl img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:70% 50%}
-.sl.on img{animation:kb 7.5s linear both}
+.sl.on img,.sl.out img{animation:kb 7.5s linear both}
 .sl[data-flip] img{transform:scaleX(-1);transform-origin:50% 50%}
-.sl[data-flip].on img{animation-name:kbf}
+.sl[data-flip].on img,.sl[data-flip].out img{animation-name:kbf}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes kbf{from{transform:scale(-1,1)}to{transform:scale(-1.08,1.08)}}
 .rail{opacity:1!important;pointer-events:auto!important;top:auto!important;bottom:clamp(110px,16vh,170px);transform:none!important}
@@ -265,7 +265,7 @@ a{color:inherit}
   .slides{position:relative;order:2;inset:auto;aspect-ratio:4/3;margin:18px clamp(18px,4vw,48px) 0;border-radius:24px}
   .hero__bottom{position:static;order:3;padding:20px 0 0}
 }
-@media(prefers-reduced-motion:reduce){.sl.on img{animation:none}.sl{transition:none}}
+@media(prefers-reduced-motion:reduce){.sl.on img,.sl.out img{animation:none}.sl{transition:none}}
 
 /* campaign posters on the Sterilizări page, and the "new campaign" teaser on Acasă */
 .campwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch;margin-top:clamp(28px,5vh,48px)}
@@ -914,7 +914,13 @@ a{color:inherit}
   let cur = 0, timer = null;
   const showSlide = (i) => {
     cur = (i + slides.length) % slides.length;
-    slides.forEach((sl, k) => sl.classList.toggle('on', k === cur));
+    // fotografia care pleacă își păstrează mărimea până dispare de tot (clasa "out")
+    slides.forEach((sl, k) => {
+      const was = sl.classList.contains('on'), now = k === cur;
+      if (was === now) return;
+      clearTimeout(sl._t); sl.classList.toggle('out', was); sl.classList.toggle('on', now);
+      if (was) sl._t = setTimeout(() => sl.classList.remove('out'), 1600);
+    });
     chs.forEach((c) => c.toggleAttribute('data-on', +c.dataset.ch === cur));
   };
   const play = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => { if (!document.hidden && current === 'acasa') showSlide(cur + 1); }, 6000); };
