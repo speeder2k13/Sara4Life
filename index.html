@@ -488,7 +488,7 @@ a{color:inherit}
 /* „Nu mai sunt locuri”: ștampila peste afiș, pornită din aplicația de membri */
 .poster{position:relative;display:block;overflow:hidden;container-type:inline-size}
 .poster img{display:block}
-.poster .stamp{position:absolute;left:4%;top:25.7%;width:92%;height:auto;aspect-ratio:1000/166;flex:none;object-fit:fill;background:none;border-radius:0;box-shadow:none;transform:rotate(-3.2deg);filter:drop-shadow(0 1cqw 1.6cqw rgba(0,0,0,.38))}
+.poster .stamp{position:absolute;left:4%;top:25.7%;width:92%;height:auto;aspect-ratio:1000/166;flex:none;object-fit:fill;background:none!important;border-radius:0;box-shadow:none;transform:rotate(-3.2deg);filter:drop-shadow(0 1cqw 1.6cqw rgba(0,0,0,.38))}
 .news__poster{flex:none;border-radius:16px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5);width:clamp(110px,13vw,180px)}
 .news__poster .news__img{width:100%;border-radius:0;box-shadow:none}
 .camp__tel{margin:10px 0 0;font-size:14.5px;color:var(--ink2)}
@@ -1407,7 +1407,19 @@ a{color:inherit}
     const meta=n=>[fd(n.data),n.localitate].filter(Boolean).map(esc).join(' · ');
     const link=n=>`<a class="gz-src" href="${esc(n.link||FB)}" target="_blank" rel="noopener">Vezi postarea pe Facebook →</a>`;
     const paras=n=>(Array.isArray(n.rezumat)?n.rezumat:[n.rezumat]).filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
-    const STAMP='<img class="stamp" src="poze/nu-mai-sunt-locuri.svg" alt="">';
+    const STAMP='<img class="stamp" src="poze/nu-mai-sunt-locuri.svg?v=2" alt="">';
+    // ștampila și pe afișul mărit: linkul primește o imagine cu ea desenată, în același loc ca în .poster .stamp
+    const incarca=src=>new Promise((da,nu)=>{const i=new Image();i.onload=()=>da(i);i.onerror=nu;i.src=src});
+    const stampilate=new Map();
+    const stampileaza=src=>{
+      if(!stampilate.has(src)) stampilate.set(src,Promise.all([incarca(src),incarca('poze/nu-mai-sunt-locuri.svg?v=2')]).then(([a,t])=>new Promise((da,nu)=>{
+        const w=a.naturalWidth,h=a.naturalHeight,sw=w*.92,sh=sw*.166,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        const c=cv.getContext('2d');c.drawImage(a,0,0);c.translate(w/2,h*.257+sh/2);c.rotate(-3.2*Math.PI/180);
+        c.shadowColor='rgba(0,0,0,.38)';c.shadowBlur=w*.032;c.shadowOffsetY=w*.01;c.drawImage(t,-sw/2,-sh/2,sw,sh);
+        cv.toBlob(b=>{cv.width=cv.height=0;b?da(URL.createObjectURL(b)):nu()},'image/jpeg',.9);
+      })));
+      return stampilate.get(src);
+    };
     const render=d=>{
       const all=(d.noutati||[]).slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));
       if(!all.length) return;
@@ -1473,6 +1485,7 @@ a{color:inherit}
         // cu numere de telefon, doar afișul e link: numerele se apasă separat
         return tel.length?`<div class="camp"><a class="camp__afis" href="${esc(c.afis)}" target="_blank" rel="noopener">${poster}</a>${body}</div>`:`<a class="camp" href="${esc(c.afis)}" target="_blank" rel="noopener">${poster}${body}</a>`;
       }).join(''):`<div class="camps__empty"><p>Acum nu sunt campanii anunțate. Le anunțăm pe Facebook și aici, cu afișul fiecărei campanii și numărul pentru programări.</p><a class="pill red" href="${FB}">Urmărește-ne pe Facebook</a></div>`;
+      cg.querySelectorAll('a').forEach(a=>{if(a.querySelector('.stamp'))stampileaza(a.getAttribute('href')).then(u=>{a.href=u}).catch(()=>{})});
     };
     try{render(JSON.parse(document.getElementById('noutatiRezerva').textContent))}catch(err){}
     if(own(location.hostname)){
