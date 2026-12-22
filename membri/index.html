@@ -137,6 +137,7 @@ td .b{min-height:32px;padding:2px 12px;font-size:13px}
   <p class="info">Întreabă: femela are <b>peste 6 luni</b> și <b>nu alăptează</b>? Masculul are <b>peste 1 an</b>? E de rasă comună?</p>
   <label for="inume">Numele persoanei</label><input id="inume" maxlength="120" autocomplete="off" required>
   <label for="itel">Telefon</label><input id="itel" type="tel" maxlength="30" autocomplete="off" required>
+  <p class="info bad" id="itelw" role="status" hidden></p>
   <label for="iloc">Localitatea de unde vine</label><input id="iloc" maxlength="120" list="locs" autocomplete="off" required><datalist id="locs"></datalist>
   <div class="two"><div><label for="ic">Câini</label><div class="step"><button type="button" data-s="ic" data-v="-1" aria-label="Un câine mai puțin">−</button><input id="ic" type="number" inputmode="numeric" min="0" max="50" value="0"><button type="button" data-s="ic" data-v="1" aria-label="Un câine în plus">+</button></div></div>
   <div><label for="ip">Pisici</label><div class="step"><button type="button" data-s="ip" data-v="-1" aria-label="O pisică mai puțin">−</button><input id="ip" type="number" inputmode="numeric" min="0" max="50" value="0"><button type="button" data-s="ip" data-v="1" aria-label="O pisică în plus">+</button></div></div></div>
@@ -176,6 +177,14 @@ const tip = r => [r.caini && (r.caini === 1 ? '1 câine' : `${r.caini} ${de(r.ca
 const zi = d => new Date(d + 'T12:00').toLocaleDateString('ro-RO', { day:'numeric', month:'long', year:'numeric' });
 const azi = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const digits = s => String(s || '').replace(/\D/g, '').slice(-9);
+/* Numerele românești au 10 cifre și încep cu 0 (sau +40 și 9 cifre). Cele străine, cu + sau 00, nu se verifică. */
+const telGresit = s => {
+  let d = String(s || '').replace(/[^\d+]/g, ''); if (!d) return '';
+  d = d.replace(/^(\+40|0040)0?/, '0'); if (/^40\d{9}$/.test(d)) d = '0' + d.slice(2);
+  if (/^(\+|00)/.test(d)) return '';
+  if (d.length !== 10) return `are ${d.length} ${de(d.length)}cifre în loc de 10`;
+  return d[0] === '0' ? '' : 'nu începe cu 0';
+};
 const STARE = { inscris:'Înscris', confirmat:'Confirmat', renuntat:'A renunțat' };
 const err = e => e?.code === 'permission-denied' ? 'Nu ai voie să faci asta. Verifică dacă ești în echipă.' : 'Nu s-a salvat. Verifică internetul și încearcă din nou.';
 
@@ -279,7 +288,7 @@ function drawList(c, x) {
   `<table><thead><tr><th>Nr.</th><th>Nume</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th><th>Stare</th><th class="c8"></th></tr></thead><tbody>${v.map(r => `<tr class="r ${r.stare === 'renuntat' ? 'o' : r.peste && r.ok ? 'm' : r.peste ? 'x' : ''}">
     <td class="c0">${r.nr}</td><td class="c1 nm">${esc(r.nume)}</td>
     <td class="c2"><span class="an">${r.k}</span> (${tip(r)})${r.stare === 'renuntat' ? '' : `<span class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(r.ok, 20))}${'<i class="x"></i>'.repeat(Math.min(r.peste, 20))}</span>`}${r.peste ? `<div class="peste">${r.ok ? r.ok + (r.ok === 1 ? ' are loc, ' : ' au loc, ') : ''}${r.peste} peste țintă</div>` : ''}</td>
-    <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(r.telefon.replace(/[^\d+]/g, ''))}">${esc(r.telefon)}</a></td><td class="c5">${esc(r.de)}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${STARE[r.stare]}</td>
+    <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(r.telefon.replace(/[^\d+]/g, ''))}">${esc(r.telefon)}</a>${telGresit(r.telefon) ? '<span class="peste">verifică nr.</span>' : ''}</td><td class="c5">${esc(r.de)}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${STARE[r.stare]}</td>
     <td class="c8"><button class="b" data-e="${esc(r.id)}" aria-label="Modifică ${esc(r.nume)}">Modifică</button></td></tr>`).join('')}</tbody></table>`;
   const f = $('flt'); $('phead').innerHTML = `<h1>Sara 4 life · ${esc(c.loc)}, ${zi(c.data)}</h1><p>Total: ${x.n} din ${ani(c.tinta)} (câini: ${x.caini}, pisici: ${x.pisici})${x.rest < 0 ? ` · PESTE ȚINTĂ CU ${-x.rest}` : ''}${f.value ? ` · Lista: ${f.selectedOptions[0].text}, ${ani(v.reduce((s, r) => s + r.k, 0))}` : ''}</p>`;
 }
@@ -307,16 +316,20 @@ function info() {
   const lib = Math.max(0, c.tinta - inainte), p = $('ist').value === 'renuntat' ? 0 : Math.max(0, k - lib);
   i.className = 'info' + (p ? ' bad' : '');
   i.textContent = p ? `Atenție! ${lib ? `Are loc doar pentru ${ani(lib)}` : 'Lista e plină'}: ${p === 1 ? '1 animal va fi' : ani(p) + ' vor fi'} peste țintă.` : r ? 'Toate animalele au loc.' : `Mai ${lib === 1 ? 'e' : 'sunt'} ${locuri(lib)}.`;
+  const w = telGresit($('itel').value), tw = $('itelw'); if (!w) tw.hidden = true; else if (document.activeElement !== $('itel') || !tw.hidden) tw.hidden = false;
+  tw.textContent = w ? `Verifică numărul: ${w}.` : '';
   const d = digits($('itel').value), a = d.length > 8 && (rows[c.id] || []).find(x => x.id !== r?.id && x.stare !== 'renuntat' && digits(x.telefon) === d);
   $('idup').hidden = !a; if (a) $('idup').textContent = `Numărul acesta e deja înscris: ${a.nume}, ${ani(a.caini + a.pisici)}.`;
 }
 ['ic', 'ip', 'itel', 'ist'].forEach(i => $(i).addEventListener('input', info));
+$('itel').addEventListener('blur', () => { $('itelw').hidden = !telGresit($('itel').value); });
 $('badd').onclick = () => openIns(null);
 const scrie = p => p.catch(e => { console.error(e); alert(err(e)); });
 $('fi').onsubmit = e => {
   e.preventDefault(); const { r, c } = editI, v = { nume:$('inume').value.trim(), telefon:$('itel').value.trim(), localitate:$('iloc').value.trim(), caini:+$('ic').value || 0, pisici:+$('ip').value || 0, comentarii:$('icom').value.trim(), stare:$('ist').value };
   if (!v.nume || !v.localitate || digits(v.telefon).length < 6) { $('im').textContent = 'Completează numele, telefonul și localitatea.'; return; }
   if (![v.caini, v.pisici].every(n => Number.isInteger(n) && n >= 0 && n <= 50) || v.caini + v.pisici < 1) { $('im').textContent = 'Pune cel puțin un câine sau o pisică.'; return; }
+  const w = telGresit(v.telefon); if (w && v.telefon !== r?.telefon && !confirm(`Numărul ${v.telefon} ${w}.\n\nÎl salvezi așa?`)) { $('itel').focus(); return; }
   const col = collection(db, 'campanii', c, 'inscrieri');
   scrie(r ? updateDoc(doc(col, r.id), v) : addDoc(col, { ...v, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() })); $('di').close();
 };
