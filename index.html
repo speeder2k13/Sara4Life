@@ -281,14 +281,54 @@ a{color:inherit}
   .slides{position:relative;order:2;inset:auto;aspect-ratio:4/3;margin:18px clamp(18px,4vw,48px) 0;border-radius:24px}
   .hero__bottom{position:static;order:3;padding:20px 0 0}
 }
-/* telefon: când e o campanie anunțată, caseta stă imediat sub titlu, înaintea fotografiei */
-@media(max-width:767px){
-  .stage__pin:has(.teaser.is-camp) :is(.hero__bottom,.hero__bottom>.wrap){display:contents}
-  .stage__pin:has(.teaser.is-camp) .teaser{order:2;margin:18px clamp(18px,4vw,48px) 0}
-  .stage__pin:has(.teaser.is-camp) .slides{order:3}
-  .stage__pin:has(.teaser.is-camp) .hero__bottom>.wrap>div{order:4;margin:20px clamp(18px,4vw,48px) 0}
-}
 @media(prefers-reduced-motion:reduce){.sl.on img,.sl.out img{animation:none}.sl{transition:none}}
+
+/* Noutăți pe Acasă: pe laptop fotografia se termină mai sus, ca știrea să se vadă din primul ecran;
+   pe telefon, o bandă scurtă stă imediat sub titlu, iar secțiunea completă vine sub fotografie */
+.news{padding:clamp(26px,4.6vh,44px) 0 clamp(48px,8vh,88px)}
+.news+.sheet{margin-top:0;border-radius:0;box-shadow:none;padding-top:clamp(56px,8vh,88px);background:var(--sand)}
+.news__grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
+.news__lead{display:flex;gap:24px;align-items:flex-start;text-decoration:none}
+.news__lead>div{flex:1}
+.news__kick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 14px;color:var(--soft);font:700 14px var(--sans)}
+.news__kick b{background:var(--red);color:#fff;padding:7px 13px;border-radius:999px}
+.news__lead h2{font-size:clamp(28px,3.1vw,46px);line-height:1.04;transition:color .2s}
+.news__lead:hover h2{color:var(--red)}
+.news__deck{margin:14px 0 20px;color:var(--soft);font-size:17px;max-width:54ch}
+.news__img{flex:none;width:clamp(110px,13vw,180px);border-radius:16px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
+.news__more h3{font:800 18px/1.2 var(--display);letter-spacing:-.02em;margin:6px 0 14px}
+.news__more ul{list-style:none;margin:0;padding:0}
+.news__more li a{display:block;padding:13px 0;border-top:1px solid var(--line);text-decoration:none;font:700 16px/1.35 var(--display);letter-spacing:-.01em}
+.news__more li a:hover{color:var(--red)}
+.news__more small{display:block;margin-bottom:3px;color:var(--soft);font:600 13px var(--sans);letter-spacing:0}
+.news__all{display:flex;align-items:center;min-height:48px;border-top:1px solid var(--line);color:var(--red2);font-weight:700;text-decoration:none}
+.news__all:hover{text-decoration:underline}
+@media(max-width:860px){.news__grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:768px){
+  .teaser{display:none}
+  .stage,.stage__pin{height:max(585px,calc(100svh - clamp(130px,23svh,230px)))!important}
+  .hero__top{padding-top:clamp(96px,14svh,170px)}
+  .hero h1{font-size:clamp(40px,min(5vw,9svh),80px)}
+  .hero__tag{margin-top:12px}
+  .hero__line{max-width:54ch}
+  .hero__bottom{padding-bottom:calc(5svh + 22px)}
+  .rail{bottom:calc(5svh + 22px)!important}
+}
+@media(max-width:767px){
+  .stage__pin{padding-bottom:calc(5svh + 28px)}
+  .stage__pin :is(.hero__bottom,.hero__bottom>.wrap){display:contents}
+  .stage__pin .teaser{order:2;margin:18px clamp(18px,4vw,48px) 0;background:var(--sand);box-shadow:none;border-radius:20px;padding:12px 12px 12px 16px}
+  .stage__pin .teaser>div{flex:1}
+  .stage__pin .teaser .label{letter-spacing:.05em}
+  .stage__pin .teaser__go{width:44px;height:44px;background:var(--red)}
+  .stage__pin .teaser.is-camp{background:var(--red);color:#fff}
+  .stage__pin .teaser.is-camp .label{color:var(--red2);background:#fff}
+  .stage__pin .teaser.is-camp .teaser__go{background:#fff;color:var(--red2)}
+  .stage__pin .slides{order:3}
+  .stage__pin .hero__bottom>.wrap>div{order:4;margin:20px clamp(18px,4vw,48px) 0}
+  .news__img{width:96px}
+  .news__lead{gap:16px}
+}
 
 /* campaign posters on the Sterilizări page, and the "new campaign" teaser on Acasă */
 .campwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch;margin-top:clamp(28px,5vh,48px)}
@@ -490,6 +530,14 @@ a{color:inherit}
       <a class="rail__ch" href="#adoptii" data-ch="2"><span class="label nm">Foster</span><span class="label ix">02</span></a>
       <a class="rail__ch" href="#ajuta" data-ch="3"><span class="label nm">Donații</span><span class="label ix">03</span></a>
     </nav>
+  </div>
+</section>
+
+<!-- ============ noutăți: ultima știre sau campania anunțată, apoi știrile de dinainte ============ -->
+<section class="sheet news" id="stiri" aria-label="Noutăți">
+  <div class="wrap news__grid">
+    <a class="news__lead" id="newsLead" href="#noutati"><div><p class="news__kick"><b>Noutăți</b></p><h2 class="display">Vezi ce e nou la asociație</h2></div></a>
+    <div class="news__more" id="newsMore"><a class="news__all" href="#noutati">Toate noutățile →</a></div>
   </div>
 </section>
 
@@ -930,6 +978,7 @@ a{color:inherit}
   const resolve = (hash) => {
     const n = (hash || '').replace('#', '');
     if (ALIAS[n]) return ALIAS[n];
+    if (n.startsWith('n-')) return ['noutati', n]; // o știre anume din Gazetă
     if (views.some((v) => v.dataset.view === n)) return [n, null];
     return null;
   };
@@ -939,7 +988,7 @@ a{color:inherit}
     navA.forEach((a) => a.classList.toggle('cur', a.getAttribute('href') === '#' + name));
     lenis && lenis.resize();
     const t = anchor && document.getElementById(anchor);
-    const y = t ? Math.max(0, t.getBoundingClientRect().top + scrollY) : 0;
+    const y = t ? Math.max(0, t.getBoundingClientRect().top + scrollY - (name === 'noutati' ? 110 : 0)) : 0;
     if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
     snapFilm = true;
     document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => {
@@ -1057,13 +1106,13 @@ a{color:inherit}
         `<div class="gz-cols">${paras(lead)}</div>${link(lead)}`;
       const cal=(d.calendar||[]).filter(c=>(c.pana||c.data)>=today).sort((a,b)=>String(a.data).localeCompare(String(b.data)));
       document.getElementById('gzSide').innerHTML=
-        briefs.map(n=>`<div class="gz-brief"><div class="gz-kick">${esc(n.categorie||'Pe scurt')}</div><h3>${tt(n.titlu)}</h3>${paras(n)}${link(n)}</div>`).join('')+
-        notices.map(n=>`<div class="gz-notice"><div class="gz-kick">${esc(n.categorie||'Anunț important')}</div><h3>${tt(n.titlu)}</h3>${paras(n)}</div>`).join('')+
+        briefs.map(n=>`<div class="gz-brief" id="n-${esc(n.id)}"><div class="gz-kick">${esc(n.categorie||'Pe scurt')}</div><h3>${tt(n.titlu)}</h3>${paras(n)}${link(n)}</div>`).join('')+
+        notices.map(n=>`<div class="gz-notice" id="n-${esc(n.id)}"><div class="gz-kick">${esc(n.categorie||'Anunț important')}</div><h3>${tt(n.titlu)}</h3>${paras(n)}</div>`).join('')+
         `<div class="gz-cal"><div class="gz-kick" style="color:#ff5a66">Calendar</div><h3>Următoarele campanii</h3>`+
         (cal.length?`<ul>${cal.map(c=>`<li><span class="d">${esc(sd(c.data,c.pana))}</span><span>${esc(c.loc)}${c.plina?'<span class="full">listă plină</span>':''}${c.nota?' · '+esc(c.nota):''}</span></li>`).join('')}</ul>`:`<p style="margin:0">Datele următoarelor campanii le anunțăm pe Facebook.</p>`)+
         `<p>Programările se fac la numerele din anunțul fiecărei campanii.</p></div>`+
         `<div class="gz-don"><div class="gz-kick">Sprijină campaniile</div><h3>Fiecare donație ajută la o nouă campanie</h3><p>Donațiile se fac în siguranță prin WhyDonate.</p><a class="btn red" href="#ajuta">Donează</a></div>`;
-      document.getElementById('gzRow').innerHTML=older.map(n=>`<article class="gz-item"><div class="gz-kick">${esc(n.categorie||'Noutăți')}</div><h3>${tt(n.titlu)}</h3><div class="gz-meta">${meta(n)}</div>${paras(n)}${link(n)}</article>`).join('');
+      document.getElementById('gzRow').innerHTML=older.map(n=>`<article class="gz-item" id="n-${esc(n.id)}"><div class="gz-kick">${esc(n.categorie||'Noutăți')}</div><h3>${tt(n.titlu)}</h3><div class="gz-meta">${meta(n)}</div>${paras(n)}${link(n)}</article>`).join('');
       document.getElementById('gzAct').textContent=fd(d.actualizat)||fd(all[0].data);
       const tz=all[0], tEl=document.getElementById('teaser'), tImg=document.getElementById('teaserImg');
       const next=cal[0];
@@ -1077,6 +1126,14 @@ a{color:inherit}
         document.getElementById('teaserDate').textContent='Ultima noutate · '+fd(tz.data);
         document.getElementById('teaserTitle').textContent=tz.titlu;
       }
+      // Acasă: secțiunea de noutăți de sub fotografie
+      const nh=n=>n===lead?'#noutati':'#n-'+esc(n.id);
+      const nl=(href,kick,when,title,deck,cta,img)=>{const el=document.getElementById('newsLead');el.setAttribute('href',href);
+        el.innerHTML=`<div><p class="news__kick"><b>${kick}</b>${esc(when)}</p><h2 class="display">${tt(title)}</h2><p class="news__deck">${esc(deck)}</p><span class="pill red">${cta}</span></div>`+(img?`<img class="news__img" src="${esc(img)}" alt="">`:'')};
+      if(next) nl('#campanii','Campanie nouă',next.plina?'Listă plină':'',sd(next.data,next.pana)+' · '+next.loc,
+        (next.nota?String(next.nota).replace(/[.\s]*$/,'. '):'')+'Programările se fac la numerele din anunțul campaniei.'+(cal[1]?' Urmează și '+cal.slice(1,3).map(c=>sd(c.data,c.pana)+' · '+c.loc).join(', ')+'.':''),'Vezi campania',next.afis);
+      else nl(nh(tz),'Ultima noutate',fd(tz.data),tz.titlu,tz.subtitlu||'','Citește știrea');
+      document.getElementById('newsMore').innerHTML=`<h3>${next?'Ultimele noutăți':'Noutăți recente'}</h3><ul>${all.slice(next?0:1,next?3:4).map(n=>`<li><a href="${nh(n)}"><small>${fd(n.data)}</small>${tt(n.titlu)}</a></li>`).join('')}</ul><a class="news__all" href="#noutati">Toate noutățile →</a>`;
       const cg=document.getElementById('campsGrid');
       document.getElementById('campwrap').classList.toggle('nocamp',!cal.length);
       cg.innerHTML=cal.length?cal.map(c=>{
