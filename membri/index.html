@@ -94,7 +94,7 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
 .b[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .txt{background:var(--bg);border-radius:12px;padding:11px 14px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pressed=true]{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-.st small.peste{color:var(--bad);font-weight:700}#ntel{font-weight:700;color:inherit}#nl .ech{align-items:flex-start}#nl .ech p{margin:4px 0 0;font-size:15px;white-space:pre-wrap}#nl .ech .b{padding:6px 14px;font-size:14px}#nl .bt{display:flex;flex-direction:column;gap:6px;margin:0}
+.st small.peste{color:var(--bad);font-weight:700}.romb{display:inline-block;margin-left:6px;font-size:17px;line-height:1;color:var(--ink);cursor:help}#ntel{font-weight:700;color:inherit}#nl .ech{align-items:flex-start}#nl .ech p{margin:4px 0 0;font-size:15px;white-space:pre-wrap}#nl .ech .b{padding:6px 14px;font-size:14px}#nl .bt{display:flex;flex-direction:column;gap:6px;margin:0}
 @media screen and (max-width:800px){
  header nav{width:100%;gap:6px;flex-wrap:wrap}header nav .b{flex:1 1 auto;padding:6px 7px;font-size:14px}.lat{display:none}.ing{display:inline}.sum{padding:12px 14px}.rest{font-size:15px}.tab{flex:1 1 140px}
  .tools{display:grid;grid-template-columns:1fr 1fr}.tools .b.p,.tools input{grid-column:1/-1}.tools .b.p{min-height:48px}.tools select{width:100%}
@@ -118,7 +118,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
  body{background:#fff;color:#000;font-size:11pt}#net,#login,#app,dialog{display:none!important}
  #pr{display:block}#pr h1{font-size:18pt}#pr p{margin:3px 0 8px;font-weight:700}
  #pr table{border-collapse:collapse;border-spacing:0;font-size:11pt}#pr th,#pr td{border:1px solid #777;padding:4px 7px;color:#000;vertical-align:middle}#pr th{text-align:center;font-size:10pt}
- #pr tr{break-inside:avoid}#pr .m{text-align:center}#pr .n{font-weight:700}#pr .m b{font-size:13pt}#pr .tipuri span{display:block;white-space:nowrap}#pr .tipuri span+span::before{content:none}
+ #pr tr{break-inside:avoid}#pr .m{text-align:center}#pr .n{font-weight:700}#pr .inc{border:1.5pt solid #000;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}#pr .m b{font-size:13pt}#pr .tipuri span{display:block;white-space:nowrap}#pr .tipuri span+span::before{content:none}
 }
 </style>
 </head>
@@ -136,7 +136,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 
 <div id="app" hidden>
   <header><div class="wrap"><img src="logo.svg" alt=""><strong>Înscrieri</strong><span id="cine"></span>
-    <nav><a class="b" href="ghid.html"><span class="lat">Cum se folosește</span><span class="ing">Ghid</span></a><button class="b" id="bneg">Lista neagră</button><button class="b" id="bset">Setări</button><button class="b" id="bech" hidden>Echipa</button><button class="b" id="bout">Ieși</button></nav></div></header>
+    <nav><a class="b" href="ghid.html"><span class="lat">Cum se folosește</span><span class="ing">Ghid</span></a><button class="b" id="bneg"><span aria-hidden="true">◆ </span>Lista neagră</button><button class="b" id="bset">Setări</button><button class="b" id="bech" hidden>Echipa</button><button class="b" id="bout">Ieși</button></nav></div></header>
   <div id="sinc" role="status"><div class="wrap" id="sinct"></div></div>
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
@@ -169,12 +169,12 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <p class="info" id="iinfo" role="status"></p><p class="info bad" id="idup" hidden></p><p class="msg" id="im" role="alert"></p>
   <div class="act"><button type="button" class="b d" id="idel">Șterge</button><button type="button" class="b" data-close>Renunță</button><button class="b p">Salvează</button></div></form></dialog>
 
-<dialog id="dw" role="alertdialog" aria-labelledby="dwt" aria-describedby="wmot"><h2 id="dwt">Atenție! Numărul e în lista neagră</h2>
+<dialog id="dw" role="alertdialog" aria-labelledby="dwt" aria-describedby="wmot"><h2 id="dwt"></h2>
   <p style="margin:14px 0 0"><b id="wnume"></b><br><a id="ntel"></a></p><p class="info bad" id="wmot" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><p style="margin:10px 0 0;color:var(--soft);font-size:14px" id="wde"></p>
-  <p style="margin:14px 0 0">Vrei totuși să adaugi persoana?</p>
+  <p style="margin:14px 0 0" id="wq"></p>
   <div class="act"><button type="button" class="b" id="wnu">Nu, renunț</button><button type="button" class="b p" id="wda">Da, adaug totuși</button></div></dialog>
 
-<dialog id="dn" aria-labelledby="dnt"><h2 id="dnt">Lista neagră</h2><p class="info">Când cineva din echipă scrie un număr de aici la o înscriere, aplicația îl avertizează. Lista o vede doar echipa.</p>
+<dialog id="dn" aria-labelledby="dnt"><h2 id="dnt"><span aria-hidden="true">◆ </span>Lista neagră</h2><p class="info">Când cineva din echipă scrie un număr sau un nume de aici la o înscriere, aplicația îl avertizează. Lista o vede doar echipa.</p>
   <div id="nl"></div><div class="act"><button type="button" class="b" data-close>Închide</button><button type="button" class="b p" id="nnou">+ Adaugă un număr</button></div></dialog>
 
 <dialog id="da" aria-labelledby="dat"><form id="fa"><h2 id="dat"></h2><p class="info" id="aex" hidden>E deja în listă. Poți completa motivul.</p>
@@ -225,7 +225,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, serverTimestamp, deleteField, FieldPath } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { xlsx } from "./xlsx.js";
+import { xlsx } from "./xlsx.js?v=2";
 
 // Aceste valori sunt publice prin natura lor; accesul la date e păzit de conturi și de regulile Firestore.
 const app = initializeApp({ apiKey:"AIzaSyAwPVcr8HOwReXEUCo9X9QPAJwOdj5h-Oo", authDomain:"sara4life-inscrieri.firebaseapp.com", projectId:"sara4life-inscrieri", storageBucket:"sara4life-inscrieri.firebasestorage.app", messagingSenderId:"560776442729", appId:"1:560776442729:web:260c89995c6a36a7f003f8" });
@@ -263,7 +263,7 @@ const umple = (s, c, r) => { const v = { data:zi(c.data), zi:c.data.slice(8) + '
 const smsText = (c, r) => (schimbat(c, r) ? 'NOU! ' : '') + umple(c.sms || SMS, c, r);
 const err = e => e?.code === 'not-found' ? 'Înscrierea a fost ștearsă între timp de un coleg.' : e?.code === 'permission-denied' ? 'Nu ai voie să faci asta. Verifică dacă ești în echipă.' : 'Nu s-a salvat. Verifică internetul și încearcă din nou.';
 
-let me = null, admin = false, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, editN = null, negOk = '', negVazut = '', legat = false, pierdut = false, deTrimisN = 0;
+let me = null, admin = false, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, deTrimisN = 0;
 
 /* ---- cont ---- */
 onAuthStateChanged(auth, async u => {
@@ -390,14 +390,14 @@ function drawList(c, x) {
   if ($('flt').value === 'absent') v.sort((a, b) => b.k - a.k); // întâi cei cu multe animale
   $('list').innerHTML = !rows[c.id] ? '<div class="gol">Se încarcă…</div>' : !v.length ? `<div class="gol">${x.list.length ? mine && !$('flt').value && !q0 ? 'Nu ai înscris încă pe nimeni la această campanie.' : 'Nimeni nu se potrivește cu ce ai ales.' : 'Încă nu e nimeni înscris. Apasă „+ Adaugă înscriere” când sună prima persoană.'}</div>` :
   `<table><thead><tr><th class="h0">Nr.</th><th class="h1">Nume</th><th class="h2">Total</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th><th>Stare</th><th></th></tr></thead><tbody>${v.map(r => `<tr class="r ${r.stare === 'renuntat' ? 'o' : r.peste && r.ok ? 'm' : r.peste ? 'x' : ''}">
-    <td class="c0">${r.nr}</td><td class="c1 nm">${esc(r.nume)}</td>
+    <td class="c0">${r.nr}</td><td class="c1 nm">${esc(r.nume)}${numeNeagra(r.nume).length ? '<span class="romb" role="img" aria-label="Același nume ca în lista neagră" title="Același nume ca în lista neagră">◆</span>' : ''}</td>
     <td class="c2"><span class="an">${r.k}</span>${r.stare === 'renuntat' ? '' : `<span class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(r.ok, 20))}${'<i class="x"></i>'.repeat(Math.min(r.peste, 20))}</span>`}${r.peste ? `<span class="peste">${r.peste} peste</span>` : ''}</td><td class="c9">${tipuri(r)}</td>
-    <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(normTel(r.telefon))}">${esc(r.telefon)}</a>${telGresit(r.telefon) ? '<span class="peste">verifică nr.</span>' : ''}${inNeagra(r.telefon) ? '<span class="peste">lista neagră</span>' : ''}</td><td class="c5">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${r.pend ? '<small class="peste" style="margin:0;display:block">se salvează…</small>' : ''}${stare(r)}${r.absent && r.stare !== 'renuntat' ? '<small class="peste" style="margin:0;display:block">nu a venit</small>' : trecut ? '' : schimbat(c, r) ? '<small class="peste" style="margin:0;display:block">detalii schimbate</small>' : r.stare === 'confirmat' && !r.smsLa ? '<small class="peste" style="margin:0;display:block">SMS netrimis</small>' : r.stare === 'inscris' && r.smsLa?.toDate ? `<small>${r.smsLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'short' })}${r.smsDe && r.smsDe !== r.de ? ', ' + esc(r.smsDe) : ''}</small>` : ''}</td>
-    <td class="c8">${c.data <= azi() && r.stare !== 'renuntat' && (trecut || r.stare === 'confirmat') ? `<button class="b" data-a="${esc(r.id)}" aria-pressed="${!!r.absent}" aria-label="Nu a venit: ${esc(r.nume)}">Nu a venit</button> ` : ''}${r.absent && r.stare !== 'renuntat' && !inNeagra(r.telefon) ? `<button class="b n" data-n="${esc(r.id)}" aria-label="Adaugă în lista neagră: ${esc(r.nume)}">Lista neagră</button> ` : ''}${!trecut && r.stare === 'inscris' && r.smsLa ? `<button class="b k" data-k="${esc(r.id)}" aria-label="Confirmă ${esc(r.nume)}">Confirmă</button> ` : ''}${!trecut && !r.absent && deTrimis(c, r) ? `<a class="b" data-sms="${esc(r.id)}" aria-label="Trimite SMS la ${esc(r.nume)}" href="sms:${esc(normTel(r.telefon))}?&amp;body=${encodeURIComponent(smsText(c, r))}">${r.smsLa ? 'SMS nou' : 'SMS'}</a> ` : ''}<button class="b cr" data-e="${esc(r.id)}" title="Modifică" aria-label="Modifică ${esc(r.nume)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></td></tr>`).join('')}</tbody></table>`;
+    <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(normTel(r.telefon))}">${esc(r.telefon)}</a>${telGresit(r.telefon) ? '<span class="peste">verifică nr.</span>' : ''}${inNeagra(r.telefon) ? '<span class="romb" role="img" aria-label="Numărul e în lista neagră" title="Numărul e în lista neagră">◆</span>' : ''}</td><td class="c5">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${r.pend ? '<small class="peste" style="margin:0;display:block">se salvează…</small>' : ''}${stare(r)}${r.absent && r.stare !== 'renuntat' ? '<small class="peste" style="margin:0;display:block">nu a venit</small>' : trecut ? '' : schimbat(c, r) ? '<small class="peste" style="margin:0;display:block">detalii schimbate</small>' : r.stare === 'confirmat' && !r.smsLa ? '<small class="peste" style="margin:0;display:block">SMS netrimis</small>' : r.stare === 'inscris' && r.smsLa?.toDate ? `<small>${r.smsLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'short' })}${r.smsDe && r.smsDe !== r.de ? ', ' + esc(r.smsDe) : ''}</small>` : ''}</td>
+    <td class="c8">${c.data <= azi() && r.stare !== 'renuntat' && (trecut || r.stare === 'confirmat') ? `<button class="b" data-a="${esc(r.id)}" aria-pressed="${!!r.absent}" aria-label="Nu a venit: ${esc(r.nume)}">Nu a venit</button> ` : ''}${r.absent && r.stare !== 'renuntat' && !inNeagra(r.telefon) ? `<button class="b n" data-n="${esc(r.id)}" aria-label="Adaugă în lista neagră: ${esc(r.nume)}">◆ Lista neagră</button> ` : ''}${!trecut && r.stare === 'inscris' && r.smsLa ? `<button class="b k" data-k="${esc(r.id)}" aria-label="Confirmă ${esc(r.nume)}">Confirmă</button> ` : ''}${!trecut && !r.absent && deTrimis(c, r) ? `<a class="b" data-sms="${esc(r.id)}" aria-label="Trimite SMS la ${esc(r.nume)}" href="sms:${esc(normTel(r.telefon))}?&amp;body=${encodeURIComponent(smsText(c, r))}">${r.smsLa ? 'SMS nou' : 'SMS'}</a> ` : ''}<button class="b cr" data-e="${esc(r.id)}" title="Modifică" aria-label="Modifică ${esc(r.nume)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></td></tr>`).join('')}</tbody></table>`;
   /* foaia de print: alfabetic, fără culori, fără ținte și fără cei care au renunțat */
   const f = $('flt'), a = alfabetic(v).filter(r => f.value === 'renuntat' || r.stare !== 'renuntat'), s = k => a.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + esc(me.nume), f.value && f.selectedOptions[0].text, q0 && 'căutarea ' + esc(q0)].filter(Boolean).join(', ');
   $('pr').innerHTML = `<h1>Sara 4 life · ${esc(unde(c))}, ${zi(c.data)}</h1><p>Total: ${ani(s('k'))} (câini: ${s('caini')}, pisici: ${s('pisici')}) · Persoane: ${a.length}${doar ? ` · Doar: ${doar}` : ''}</p>
-    <table><thead><tr><th>Nr.</th><th>Nume</th><th>Total</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th></tr></thead><tbody>${a.map((r, i) => `<tr><td class="m">${i + 1}</td><td class="n">${esc(r.nume)}</td><td class="m"><b>${r.k}</b></td><td>${tipuri(r)}</td><td class="m">${esc(r.localitate)}</td><td class="m">${esc(r.telefon)}</td><td class="m">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td>${esc(r.comentarii)}</td></tr>`).join('')}</tbody></table>`;
+    <table><thead><tr><th>Nr.</th><th>Nume</th><th>Total</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th></tr></thead><tbody>${a.map((r, i) => `<tr><td class="m">${i + 1}</td><td class="n">${marcat(r) ? `<span class="inc">${esc(r.nume)}</span>` : esc(r.nume)}${semnNume(r)}</td><td class="m"><b>${r.k}</b></td><td>${tipuri(r)}</td><td class="m">${esc(r.localitate)}</td><td class="m">${esc(r.telefon)}${semnTel(r)}</td><td class="m">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td>${esc(r.comentarii)}</td></tr>`).join('')}</tbody></table>`;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
@@ -417,7 +417,7 @@ $('q').oninput = $('flt').onchange = () => draw();
 
 /* ---- înscriere ---- */
 function openIns(r) {
-  editI = { r, c:sel }; negOk = negVazut = ''; $('dit').textContent = r ? 'Modifică înscrierea' : 'Înscriere nouă';
+  editI = { r, c:sel }; negOk = negVazut = numeOk = ''; $('dit').textContent = r ? 'Modifică înscrierea' : 'Înscriere nouă';
   $('inume').value = r?.nume || ''; $('itel').value = r?.telefon || ''; $('iloc').value = r?.localitate || ''; $('ic').value = r?.caini ?? 0; $('ip').value = r?.pisici ?? 0; $('icom').value = r?.comentarii || ''; $('ist').value = r?.stare || 'inscris';
   $('stw').hidden = $('idel').hidden = !r; $('ires').hidden = !(r?.smsLa && r.stare !== 'renuntat'); $('im').textContent = '';
   $('locs').innerHTML = [...new Set(Object.values(rows).flat().map(x => x.localitate))].sort().map(l => `<option value="${esc(l)}">`).join('');
@@ -434,7 +434,7 @@ function info() {
   if (r && !p && $('ist').value !== 'renuntat' && k > vechi && tot > c.tinta) { i.className = 'info bad'; i.textContent = `Atenție! Lista ajunge peste țintă cu ${ani(tot - c.tinta)}, iar ultimii înscriși rămân fără loc.`; }
   const w = telGresit($('itel').value), tw = $('itelw'); if (!w) tw.hidden = true; else if (document.activeElement !== $('itel') || !tw.hidden) tw.hidden = false;
   tw.textContent = w ? `Verifică numărul: ${w}.` : '';
-  const ng = inNeagra($('itel').value), np = $('ineg'); np.hidden = !ng && !!neagra; np.textContent = ng ? `E în lista neagră: ${ng.motiv}` : 'Lista neagră nu s-a încărcat, deci numărul nu e verificat.';
+  const ng = inNeagra($('itel').value), nn = numeNeagra($('inume').value)[0], np = $('ineg'); np.hidden = !ng && !nn && !!neagra; np.textContent = ng ? `Numărul e în lista neagră: ${ng.motiv}` : nn ? `Același nume ca în lista neagră (${nn.telefon}). Verifică dacă e aceeași persoană.` : 'Lista neagră nu s-a încărcat, deci numărul nu e verificat.';
   $('ineag').hidden = !r || !!inNeagra(r.telefon);
   const d = digits($('itel').value), a = d.length > 8 && (rows[c.id] || []).find(x => x.id !== r?.id && x.stare !== 'renuntat' && digits(x.telefon) === d);
   $('idup').hidden = !a; if (a) $('idup').textContent = `Numărul acesta e deja înscris: ${a.nume}, ${ani(a.caini + a.pisici)}.`;
@@ -442,7 +442,10 @@ function info() {
 ['ic', 'ip', 'itel', 'ist'].forEach(i => $(i).addEventListener('input', info));
 /* avertismentul apare imediat ce numărul e complet și încă o dată la salvare, dacă nu s-a răspuns la el */
 const deIntrebat = () => { const n = inNeagra($('itel').value); return n && n.id !== negOk && n.id !== digits(editI.r?.telefon) ? n : null; };
-$('itel').addEventListener('input', () => { const n = deIntrebat(); if (!n) negVazut = ''; else if (n.id !== negVazut) avertizeaza(n, false); });
+$('itel').addEventListener('input', () => { const n = deIntrebat(); if (!n) negVazut = ''; else if (n.id !== negVazut) avertizeaza([n], false); });
+/* numele se verifică după ce e scris tot; dacă și numărul e al aceleiași persoane, ajunge avertismentul pentru număr */
+const deIntrebatNume = () => { const v = $('inume').value, k = String(cuvinte(v)); return k === numeOk || k === String(cuvinte(editI.r?.nume)) ? [] : numeNeagra(v).filter(n => n.id !== digits($('itel').value)); };
+$('inume').addEventListener('change', () => { info(); const l = deIntrebatNume(); if (l.length && $('di').open) avertizeaza(l, false, true); });
 $('itel').addEventListener('blur', () => { $('itelw').hidden = !telGresit($('itel').value); });
 $('badd').onclick = () => openIns(null);
 const scrie = p => { deTrimisN++; sinc(); return p.catch(e => { console.error(e); alert(err(e)); }).finally(() => { deTrimisN--; sinc(); }); };
@@ -450,7 +453,8 @@ $('fi').onsubmit = e => {
   e.preventDefault(); const { r, c } = editI, v = { nume:$('inume').value.trim(), telefon:$('itel').value.trim(), localitate:$('iloc').value.trim(), caini:+$('ic').value || 0, pisici:+$('ip').value || 0, comentarii:$('icom').value.trim(), stare:$('ist').value };
   if (!v.nume || !v.localitate || digits(v.telefon).length < 6) { $('im').textContent = 'Completează numele, telefonul și localitatea.'; return; }
   if (![v.caini, v.pisici].every(n => Number.isInteger(n) && n >= 0 && n <= 50) || v.caini + v.pisici < 1) { $('im').textContent = 'Pune cel puțin un câine sau o pisică.'; return; }
-  const ng = deIntrebat(); if (ng) { avertizeaza(ng, true); return; }
+  const ng = deIntrebat(); if (ng) { avertizeaza([ng], true); return; }
+  const nn = deIntrebatNume(); if (nn.length) { avertizeaza(nn, true, true); return; }
   const w = telGresit(v.telefon); if (w && v.telefon !== r?.telefon && !confirm(`Numărul ${v.telefon} ${w}.\n\nÎl salvezi așa?`)) { $('itel').focus(); return; }
   const col = collection(db, 'campanii', c, 'inscrieri');
   const d = r && Object.fromEntries(Object.entries(v).filter(([k, x]) => x !== r[k]));
@@ -465,14 +469,24 @@ $('idel').onclick = () => { const { r, c } = editI; if (confirm(`Ștergi definit
 
 /* ---- lista neagră: cheia e numărul, ultimele 9 cifre, ca 07…, +40… și 0040… să fie același om ---- */
 const inNeagra = t => { const d = digits(t); return d.length === 9 && neagra?.get(d) || null; };
+/* Numele se compară fără diacritice și majuscule, în orice ordine; dacă unul are un prenume în plus, ajung două cuvinte comune. */
+const cuvinte = t => plain(t).split(/[^a-z]+/).filter(Boolean).sort();
+const acelasiNume = (a, b) => { const [x, y] = [cuvinte(a), cuvinte(b)].sort((m, n) => m.length - n.length); return x.length > 0 && (x.length === y.length || x.length > 1) && x.every(w => y.includes(w)); };
+const numeNeagra = t => neagra ? [...neagra.values()].filter(n => acelasiNume(n.nume, t)) : [];
+/* la print și în Excel: numele încadrat dacă s-a potrivit ceva, iar ◆ lângă ce s-a potrivit; fără explicație pe foaie, ca să știe doar echipa */
+const semnTel = r => inNeagra(r.telefon) ? ' \u25C6' : '', semnNume = r => numeNeagra(r.nume).length ? ' \u25C6' : '', marcat = r => !!(semnTel(r) || semnNume(r));
 const cand = n => `Adăugat de ${n.de}${n.creatLa?.toDate ? ', ' + n.creatLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'long', year:'numeric' }) : ''}`;
-let laSalvare = false;
-function avertizeaza(n, salvare) {
-  laSalvare = salvare; negVazut = n.id; $('wnume').textContent = n.nume; $('ntel').textContent = 'Sună: ' + n.telefon; $('ntel').href = 'tel:' + normTel(n.telefon); $('wmot').textContent = n.motiv; $('wde').textContent = cand(n);
+let laSalvare = false, wNume = false;
+function avertizeaza(l, salvare, nume) { // nume: s-a potrivit doar numele, deci poate fi altcineva
+  const n = l[0]; laSalvare = salvare; wNume = nume; if (!nume) negVazut = n.id;
+  $('dwt').textContent = nume ? 'Același nume ca în lista neagră' : 'Atenție! Numărul e în lista neagră';
+  $('wnume').textContent = n.nume; $('ntel').textContent = (nume ? 'Numărul din listă: ' : 'Sună: ') + n.telefon; $('ntel').href = 'tel:' + normTel(n.telefon);
+  $('wmot').textContent = n.motiv + l.slice(1).map(x => `\n\n${x.nume}, ${x.telefon}: ${x.motiv}`).join(''); $('wmot').className = 'info' + (nume ? '' : ' bad'); $('wde').textContent = cand(n);
+  $('wq').textContent = nume ? 'Poate fi doar o coincidență. Verifică dacă e aceeași persoană. O adaugi?' : 'Vrei totuși să adaugi persoana?'; $('wda').textContent = nume ? 'Da, adaug' : 'Da, adaug totuși';
   $('wda').dataset.nr = n.id; $('dw').showModal(); $('wnu').focus();
 }
-$('wda').onclick = () => { negOk = $('wda').dataset.nr; $('dw').close(); if (laSalvare) $('fi').requestSubmit(); };
-$('wnu').onclick = () => { $('dw').close(); if (editI.r) { $('itel').value = editI.r.telefon; negVazut = ''; info(); } else $('di').close(); };
+$('wda').onclick = () => { if (wNume) numeOk = String(cuvinte($('inume').value)); else negOk = $('wda').dataset.nr; $('dw').close(); if (laSalvare) $('fi').requestSubmit(); };
+$('wnu').onclick = () => { $('dw').close(); if (!editI.r) { $('di').close(); return; } if (wNume) $('inume').value = editI.r.nume; else { $('itel').value = editI.r.telefon; negVazut = ''; } info(); };
 function drawNeagra() {
   const l = neagra && [...neagra.values()].sort((a, b) => a.nume.localeCompare(b.nume, 'ro', { sensitivity:'base' })); $('nnou').hidden = !l;
   $('nl').innerHTML = !l ? '<p class="info bad">Lista neagră nu s-a încărcat. Reîncarcă pagina. Dacă nu merge nici așa, administratorul trebuie să publice regulile noi în Firebase.</p>' : !l.length ? '<p style="margin:16px 0 0">Nu e nimeni în listă.</p>' :
@@ -601,10 +615,11 @@ $('bprint').onclick = () => { $('q').value = ''; draw(); window.print(); };
 $('bxls').onclick = () => {
   const c = cur(), x = calc(c); $('q').value = ''; draw(); const f = $('flt'), v = alfabetic(vis(x)).filter(r => f.value === 'renuntat' || r.stare !== 'renuntat'), s = k => v.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + me.nume, f.value && f.selectedOptions[0].text].filter(Boolean).join(', ');
   const t = [[`Sara 4 life · ${unde(c)}, ${zi(c.data)}`], [`Total animale: ${s('k')} (câini: ${s('caini')}, pisici: ${s('pisici')})${doar ? ` · Doar: ${doar}` : ''}`], [], ['Nr.', 'Nume', 'Total animale', 'Câini', 'Pisici', 'Localitate', 'Telefon', 'Programat de', 'Comentarii', 'Stare', 'Au loc', 'Peste țintă'],
-    ...v.map((r, i) => [i + 1, r.nume, r.k, r.caini, r.pisici, r.localitate, r.telefon, r.de + (ora(c, r) ? ', ora ' + ora(c, r) : ''), r.comentarii, stare(r) + (r.absent && r.stare !== 'renuntat' ? ', nu a venit' : ''), r.ok, r.peste])];
+    ...v.map((r, i) => [i + 1, r.nume + semnNume(r), r.k, r.caini, r.pisici, r.localitate, r.telefon + semnTel(r), r.de + (ora(c, r) ? ', ora ' + ora(c, r) : ''), r.comentarii, stare(r) + (r.absent && r.stare !== 'renuntat' ? ', nu a venit' : ''), r.ok, r.peste])];
   const foaie = xlsx(t, (i, j) => {
     if (i < 2) return 'titlu'; if (i === 3) return 'cap'; if (i < 4) return '';
     const r = v[i - 4], c = j < 9 && j !== 1 && j !== 8 || j > 9 ? 'c' : 's';
+    if (j === 1 && r.stare !== 'renuntat' && marcat(r)) return 'sIncadrat';
     return c + (r.stare === 'renuntat' ? 'Taiat' : r.peste && j === 11 ? 'Rosu' : 'Negru');
   });
   const nume = `Inscrieri ${c.data} ${plain(c.loc).replace(/[^a-z0-9]+/g, '-')}.xlsx`, fis = new File([foaie], nume, { type:foaie.type });
