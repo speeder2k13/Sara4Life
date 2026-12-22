@@ -261,7 +261,7 @@ a{color:inherit}
   .ct-go{display:grid;place-items:center;grid-column:2;grid-row:1/span 2;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);font-size:19px}
 }
 @media(min-width:861px){
-  .view[data-view=contact]>#contact{padding-top:clamp(108px,14vh,136px);padding-bottom:clamp(40px,7vh,72px)}
+  .view[data-view=contact]>#contact{padding-bottom:clamp(40px,7vh,72px)}
   .ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);min-height:min(700px,calc(100svh - 200px))}
   .ct-main{display:flex;flex-direction:column;justify-content:center}
   .contact{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:clamp(22px,4vh,40px)}
@@ -304,7 +304,8 @@ a{color:inherit}
 
 /* separate pages: only one view shows at a time */
 .view:not([data-view=acasa]){min-height:100svh}
-.view:not([data-view=acasa])>section:first-child{padding-top:clamp(120px,17vh,170px)}
+.view:not([data-view=acasa])>section:first-child{padding-top:92px}
+.view[data-view=adoptii]>section:first-child{padding-top:clamp(120px,17vh,170px)}
 .adopt__img{border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
 .adopt__img img{width:100%;height:100%;object-fit:cover}
 .notes.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,5vh,48px)}
@@ -433,7 +434,7 @@ a{color:inherit}
 .camps__empty p{margin:0;max-width:56ch}
 /* Sterilizări: ambulanța, estompată pe fundal, în spatele titlului și al pașilor */
 #campanii{overflow:hidden;overflow:clip}
-.camp-zone{--sus:clamp(120px,17vh,170px);position:relative;z-index:0}
+.camp-zone{--sus:92px;position:relative;z-index:0}
 .camp-bg{position:absolute;z-index:-1;top:calc(-1*var(--sus));left:50%;width:100vw;max-width:none;margin-left:-50vw;height:calc(330px + var(--sus));object-fit:cover;object-position:0 0;opacity:.21;filter:saturate(.6);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .camp-head .lead{color:var(--ink2)}
 .who{background:var(--ink);color:#fff;border-left:8px solid var(--red);border-radius:20px;padding:16px 18px;margin-top:18px;box-shadow:0 18px 40px -26px rgba(0,0,0,.6)}
@@ -449,8 +450,6 @@ a{color:inherit}
   .camp-zone:has(>.campwrap:not(.nocamp)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(360px,30%));grid-template-rows:auto 1fr;column-gap:clamp(32px,4vw,60px)}
   .camp-zone:has(.camp+.camp){grid-template-columns:minmax(0,1fr) minmax(0,clamp(380px,34%,440px));column-gap:clamp(28px,3vw,44px)}
   .camp-zone:has(>.campwrap:not(.nocamp))>.camp-head{grid-column:1;grid-row:1}
-  .view #campanii.band{padding-top:112px}
-  .camp-zone{--sus:112px}
   .camp-bg{height:calc(100% + var(--sus) + 40px);object-position:0 25%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
   .camp-head .eyebrow{margin-bottom:10px}
   .camp-head h2.display{font-size:clamp(34px,3.2vw,50px)}
@@ -587,7 +586,7 @@ a{color:inherit}
 .ab-fig img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:28px;background:var(--sand)}
 .ab-fig figcaption{margin-top:8px;font-size:13px;color:var(--soft)}
 .view[data-view=despre] .band{padding:clamp(56px,9vh,104px) 0}
-.view[data-view=despre]>#despre{padding-top:clamp(108px,14vh,136px)}
+.view[data-view=despre]>#despre{padding-top:92px}
 .ab-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,80px)}
 .ab-intro,.ab-story{grid-column:1}
 .ab-side{grid-column:2;grid-row:1/span 2;align-self:start;position:sticky;top:110px;display:grid;gap:18px}
@@ -626,7 +625,6 @@ a{color:inherit}
 
 /* Noutăți: pagină în stil de ziar, cu fonturile și culorile site-ului */
 .gz{background:#fff}
-.view[data-view=noutati]>#noutati{padding-top:92px}
 .gz-top{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font:700 13px Montserrat,sans-serif;color:#1a1a1a;border-bottom:1px solid #1a1a1a;padding-bottom:8px}
 .gz-top a{color:#1a1a1a;padding:14px 0;margin:-14px 0}
 .gz-mast{display:flex;align-items:center;justify-content:center;gap:16px;padding:18px 0 12px;border-bottom:4px double #1a1a1a}
