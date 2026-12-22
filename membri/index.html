@@ -397,7 +397,7 @@ function drawList(c, x) {
   /* foaia de print: alfabetic, fără culori, fără ținte și fără cei care au renunțat */
   const f = $('flt'), a = alfabetic(v).filter(r => f.value === 'renuntat' || r.stare !== 'renuntat'), s = k => a.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + esc(me.nume), f.value && f.selectedOptions[0].text, q0 && 'căutarea ' + esc(q0)].filter(Boolean).join(', ');
   $('pr').innerHTML = `<h1>Sara 4 life · ${esc(unde(c))}, ${zi(c.data)}</h1><p>Total: ${ani(s('k'))} (câini: ${s('caini')}, pisici: ${s('pisici')}) · Persoane: ${a.length}${doar ? ` · Doar: ${doar}` : ''}</p>
-    <table><thead><tr><th>Nr.</th><th>Nume</th><th>Total</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th></tr></thead><tbody>${a.map((r, i) => `<tr><td class="m">${i + 1}</td><td class="n">${esc(r.nume)}</td><td class="m"><b>${r.k}</b></td><td>${tipuri(r)}</td><td class="m">${esc(r.localitate)}</td><td class="m">${esc(r.telefon)}</td><td class="m">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td>${esc(r.comentarii)}</td></tr>`).join('')}</tbody></table>`;
+    <table><thead><tr><th>Nr.</th><th>Nume</th><th>Total</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th></tr></thead><tbody>${a.map((r, i) => `<tr><td class="m">${i + 1}</td><td class="n">${esc(r.nume + semnNeagra(r))}</td><td class="m"><b>${r.k}</b></td><td>${tipuri(r)}</td><td class="m">${esc(r.localitate)}</td><td class="m">${esc(r.telefon)}</td><td class="m">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}</td><td>${esc(r.comentarii)}</td></tr>`).join('')}</tbody></table>`;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
@@ -465,6 +465,7 @@ $('idel').onclick = () => { const { r, c } = editI; if (confirm(`Ștergi definit
 
 /* ---- lista neagră: cheia e numărul, ultimele 9 cifre, ca 07…, +40… și 0040… să fie același om ---- */
 const inNeagra = t => { const d = digits(t); return d.length === 9 && neagra?.get(d) || null; };
+const semnNeagra = r => inNeagra(r.telefon) ? ' \u25B2' : ''; // ▲ la print și în Excel: semn discret, fără explicație pe foaie, ca să știe doar echipa
 const cand = n => `Adăugat de ${n.de}${n.creatLa?.toDate ? ', ' + n.creatLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'long', year:'numeric' }) : ''}`;
 let laSalvare = false;
 function avertizeaza(n, salvare) {
@@ -601,7 +602,7 @@ $('bprint').onclick = () => { $('q').value = ''; draw(); window.print(); };
 $('bxls').onclick = () => {
   const c = cur(), x = calc(c); $('q').value = ''; draw(); const f = $('flt'), v = alfabetic(vis(x)).filter(r => f.value === 'renuntat' || r.stare !== 'renuntat'), s = k => v.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + me.nume, f.value && f.selectedOptions[0].text].filter(Boolean).join(', ');
   const t = [[`Sara 4 life · ${unde(c)}, ${zi(c.data)}`], [`Total animale: ${s('k')} (câini: ${s('caini')}, pisici: ${s('pisici')})${doar ? ` · Doar: ${doar}` : ''}`], [], ['Nr.', 'Nume', 'Total animale', 'Câini', 'Pisici', 'Localitate', 'Telefon', 'Programat de', 'Comentarii', 'Stare', 'Au loc', 'Peste țintă'],
-    ...v.map((r, i) => [i + 1, r.nume, r.k, r.caini, r.pisici, r.localitate, r.telefon, r.de + (ora(c, r) ? ', ora ' + ora(c, r) : ''), r.comentarii, stare(r) + (r.absent && r.stare !== 'renuntat' ? ', nu a venit' : ''), r.ok, r.peste])];
+    ...v.map((r, i) => [i + 1, r.nume + semnNeagra(r), r.k, r.caini, r.pisici, r.localitate, r.telefon, r.de + (ora(c, r) ? ', ora ' + ora(c, r) : ''), r.comentarii, stare(r) + (r.absent && r.stare !== 'renuntat' ? ', nu a venit' : ''), r.ok, r.peste])];
   const foaie = xlsx(t, (i, j) => {
     if (i < 2) return 'titlu'; if (i === 3) return 'cap'; if (i < 4) return '';
     const r = v[i - 4], c = j < 9 && j !== 1 && j !== 8 || j > 9 ? 'c' : 's';
