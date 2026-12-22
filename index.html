@@ -446,20 +446,22 @@ a{color:inherit}
   .campwrap:not(.nocamp) .steps span{font-size:15.5px;color:var(--ink2)}
 }
 /* două sau mai multe campanii: fiecare pe un rând, cu afișul în stânga și detaliile lângă el, ca să se vadă toate deodată */
-.campwrap .camps__grid.multe{gap:12px;grid-auto-rows:1fr}
+.campwrap .camps__grid.multe{gap:12px;grid-auto-rows:1fr;align-items:stretch}
 .campwrap .multe .camp{flex-direction:row;height:auto;min-height:100px;border-radius:22px}
 .multe .camp__afis,.multe a.camp>img,.multe a.camp>.poster{flex:none;width:var(--pw);aspect-ratio:1080/1528}
 .multe .camp__afis>*{width:100%;height:100%}
 .campwrap .multe .camp img:not(.stamp){width:100%;height:100%;max-height:none;object-fit:cover;object-position:center}
 .campwrap .multe a.camp>img:not(.stamp){width:var(--pw);height:auto}
 .multe .camp__body{flex:1;min-width:0;padding:12px 12px 12px 14px;margin-block:auto}
-.multe .camp__tel a{font-size:16px;gap:0 7px}.multe .camp__tel a span{font-size:14px}
-.multe{--pw:150px}
+.multe .camp__nr{grid-template-columns:minmax(0,1fr)}.multe .camp__tel a{align-content:center;font-size:17px}.multe .camp__tel a span{font-size:14px}
+.multe{--pw:156px}
+@media(max-width:560px){.multe .camp__body{padding:10px 8px 10px 12px}.multe .camp__tel{margin-top:7px;line-height:1.45;font-size:14px}.multe .camp__tel a{min-height:39px;line-height:1.12}}
+@media(min-width:561px) and (max-width:1000px){.multe .camp__nr{grid-template-columns:max-content minmax(0,1fr)}}
 @media(min-width:561px){.multe{--pw:190px}.multe .camp__body{padding:16px 22px}}
 @media(min-width:1001px){
   .multe{--pw:210px}.multe.trei{--pw:140px}
   .camps__grid:not(.multe) .camp__tel{display:none}
-  .multe .camp__tel a{min-height:30px;font-size:18px}.multe.trei .camp__tel{margin-top:6px}.multe.trei .camp__tel a{min-height:26px;font-size:16px}
+  .multe .camp__tel a{min-height:42px;font-size:18px}.multe.trei .camp__nr{grid-template-columns:max-content minmax(0,1fr)}.multe.trei .camp__tel{margin-top:6px}.multe.trei .camp__tel a{min-height:26px;font-size:16px}
 }
 @media(min-width:1001px) and (max-width:1200px){.campwrap .camps__grid.multe{align-items:start;align-content:start;grid-auto-rows:auto;flex:none}.multe{--pw:170px}}
 /* Acasă, două sau trei campanii */
@@ -490,9 +492,10 @@ a{color:inherit}
 .news__poster{flex:none;border-radius:16px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5);width:clamp(110px,13vw,180px)}
 .news__poster .news__img{width:100%;border-radius:0;box-shadow:none}
 .camp__tel{margin:10px 0 0;font-size:14.5px;color:var(--ink2)}
-.camp__tel a{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;color:var(--red2);font:800 18px/1.2 var(--display);text-decoration:none}
-.camp__tel a{white-space:nowrap}
-.camp__tel a span{color:var(--ink);font-weight:700;font-size:15px}
+/* numele stau unele sub altele: ori toate lângă număr, pe coloana lor, ori toate sub număr, unde nu e loc */
+.camp__nr{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:10px}
+.camp__tel a{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:44px;white-space:nowrap;color:var(--red2);font:800 18px/1.2 var(--display);text-decoration:none}
+.camp__tel a span{color:var(--ink);font-weight:700;font-size:15px;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:767px){.news__poster{width:96px}}
 @media(min-width:1001px){.news__lead[href="#campanii"] .news__poster{order:-1;width:clamp(230px,20vw,290px);border-radius:20px}.news__lead[href="#campanii"] .news__poster .news__img{width:100%;border-radius:0}}
 .teaser__img{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:12px;flex:none}
@@ -1396,7 +1399,7 @@ a{color:inherit}
     const tt=s=>esc(s).replace(/-/g,'\u2011');
     const p=iso=>String(iso||'').split('-').map(Number);
     const fd=iso=>{const [y,m,d]=p(iso);return y&&m&&d?d+' '+L[m-1]+' '+y:''};
-    const sd=(a,b)=>{if(a==='xxx')return a;/* temporar: afișul de probă */const [,m1,d1]=p(a);if(!b)return d1+' '+S[m1-1];const [,m2,d2]=p(b);return m1===m2?d1+'–'+d2+' '+S[m1-1]:d1+' '+S[m1-1]+' – '+d2+' '+S[m2-1]};
+    const sd=(a,b)=>{const [,m1,d1]=p(a);if(!b)return d1+' '+S[m1-1];const [,m2,d2]=p(b);return m1===m2?d1+'–'+d2+' '+S[m1-1]:d1+' '+S[m1-1]+' – '+d2+' '+S[m2-1]};
     const now=new Date();
     const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
     document.getElementById('gzAzi').textContent=Z[now.getDay()]+', '+now.getDate()+' '+L[now.getMonth()]+' '+now.getFullYear();
@@ -1464,7 +1467,7 @@ a{color:inherit}
       cg.classList.toggle('multe',multe);cg.classList.toggle('trei',cal.length>2);
       cg.innerHTML=cal.length?cal.map(c=>{
         const tel=!c.plina&&c.tel||[];
-        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${tel.length?`<div class="camp__tel">Programări${c.orar?' '+esc(c.orar).replace(/–/g,'\u2060–\u2060'):''}${tel.map(t=>`<a href="tel:${esc(t.nr.replace(/[^+\d]/g,''))}">${esc(t.nr)}${t.nume?`<span>${esc(t.nume)}</span>`:''}</a>`).join('')}</div>`:''}${c.plina?'<span class="full">listă plină</span>':''}</div>`;
+        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${tel.length?`<div class="camp__tel">Programări${c.orar?' '+esc(c.orar).replace(/–/g,'\u2060–\u2060'):''}<div class="camp__nr">${tel.map(t=>`<a href="tel:${esc(t.nr.replace(/[^+\d]/g,''))}">${esc(t.nr)}${t.nume?`<span>${esc(t.nume)}</span>`:''}</a>`).join('')}</div></div>`:''}${c.plina?'<span class="full">listă plină</span>':''}</div>`;
         if(!c.afis) return `<div class="camp">${body}</div>`;
         const img=`<img src="${esc(c.afis)}" alt="${esc((c.afis_alt||('Afișul campaniei de sterilizare din '+c.loc))+(c.plina?'. Nu mai sunt locuri.':''))}" loading="lazy">`, poster=c.plina?`<span class="poster">${img}${STAMP}</span>`:img;
         // cu numere de telefon, doar afișul e link: numerele se apasă separat
