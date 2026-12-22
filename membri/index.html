@@ -77,7 +77,12 @@ dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{font-size:23px}
 .act{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}.act .d{margin-right:auto}
 dialog form>.act{position:sticky;bottom:-24px;z-index:1;background:#fff;margin:12px -24px -24px;padding:12px 24px 24px}
 .ech{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.ech div{margin-right:auto;overflow-wrap:anywhere}.ech small{display:block;color:var(--soft)}.ech .rol{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;vertical-align:1px}
-.ech.cu{flex-wrap:wrap;row-gap:0}.ech.cu>div:first-child{flex:1 1 0}.ech .bife{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 28px;margin:0}.ech .bife label{display:flex;align-items:center;gap:9px;min-height:44px;margin:0;font-weight:600;font-size:15px;cursor:pointer}.ech .bife input{flex:none;width:23px;height:23px;min-height:0;margin:0;padding:0;accent-color:var(--ok);cursor:pointer}
+.ech .bife{display:flex;gap:14px;margin:0 8px 0 0}.ech .bife label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer}.ech .bife input{flex:none;width:23px;height:23px;min-height:0;margin:0;padding:0;accent-color:var(--ok);cursor:pointer}
+#de{width:min(640px,calc(100vw - 20px))}#el .b{padding:6px 14px}
+/* pe telefon: numele sus, iar sub el, pe un singur rând, bifele și „Scoate” */
+@media (max-width:600px){#el .cu{flex-wrap:wrap;gap:0 8px}#el .cu>div:first-child{flex:1 0 100%}#el .bife{margin-right:auto}}
+@media (max-width:374px){#el .cu{column-gap:6px}#el .bife{gap:9px}#el .bife label{gap:5px;font-size:13.5px}#el .b{padding:6px 9px;font-size:13.5px}}
+@media (max-width:340px){#el .cu{column-gap:4px}#el .bife{gap:7px}#el .bife label{gap:4px;font-size:13px}#el .bife input{width:20px;height:20px}#el .b{padding:6px 8px;font-size:13px}}
 #pr{display:none}
 .tipuri span+span::before{content:", "}.cr{min-width:38px;padding:2px 9px!important}.cr svg{display:block;margin:auto}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button{border:1px solid #8c8c93;background:var(--bg);border-radius:9px;min-height:40px;padding:4px 11px;font-weight:700;font-size:14px}
@@ -714,7 +719,7 @@ function drawTeam() {
   const potScoate = t => roluri[t.mail] !== 'Master' && (master || roluri[t.mail] === '');
   const bife = t => roluri[t.mail] !== '' ? '' : `<div class="bife" role="group" aria-label="Ce poate schimba ${esc(t.nume)}">${Object.entries(BIFE).map(([k, x]) => `<label><input type="checkbox" data-drept="${k}" data-cui="${esc(t.mail)}"${t[k] === true ? ' checked' : ''}>${x}</label>`).join('')}</div>`;
   const { drept, cui } = document.activeElement?.dataset || {};
-  $('el').innerHTML = team.map(t => `<div class="ech cu"><div><b>${esc(t.nume)}</b>${roluri[t.mail] ? `<span class="rol">${roluri[t.mail]}</span>` : ''}<small>${esc(t.mail)}</small></div>${potScoate(t) ? `<button class="b d" type="button" data-m="${esc(t.mail)}">Scoate</button>` : ''}${bife(t)}</div>`).join('');
+  $('el').innerHTML = team.map(t => `<div class="ech${bife(t) && ' cu'}"><div><b>${esc(t.nume)}</b>${roluri[t.mail] ? `<span class="rol">${roluri[t.mail]}</span>` : ''}<small>${esc(t.mail)}</small></div>${bife(t)}${potScoate(t) ? `<button class="b d" type="button" data-m="${esc(t.mail)}">Scoate</button>` : ''}</div>`).join('');
   $('el').querySelectorAll('[data-drept]').forEach(b => {
     b.onchange = () => scrie(updateDoc(doc(db, 'membri', b.dataset.cui), { [b.dataset.drept]:b.checked }), e => e?.code === 'permission-denied' ? `Bifa nu s-a salvat. ${AFIS_REGULI}` : 'Bifa nu s-a salvat. Verifică internetul și încearcă din nou.');
     if (b.dataset.drept === drept && b.dataset.cui === cui) b.focus(); // lista se redesenează după fiecare bifă
