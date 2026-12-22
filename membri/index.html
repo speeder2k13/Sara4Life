@@ -8,6 +8,9 @@
 <meta name="color-scheme" content="light only">
 <title>Înscrieri · Sara 4 life</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Sara 4 life">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -167,11 +170,11 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
 
 <dialog id="dm" aria-labelledby="dmt"><form id="fm"><h2 id="dmt">SMS de confirmare</h2>
   <label for="mt">Textul mesajului</label><textarea id="mt" maxlength="800" style="min-height:210px" required></textarea>
-  <div class="chips" id="mch"><button type="button">[data]</button><button type="button">[locul]</button><button type="button">[ora]</button><button type="button">[animale]</button><button type="button">[nume]</button></div>
+  <div class="chips" id="mch"><button type="button">[zi]</button><button type="button">[data]</button><button type="button">[locul]</button><button type="button">[ora]</button><button type="button">[animale]</button><button type="button">[nume]</button></div>
   <p class="info">Cuvintele din paranteze se completează singure la fiecare persoană. Apasă pe unul ca să-l pui în text. SMS-ul pleacă fără diacritice.</p>
   <label>Ora de la care vin oamenii fiecărui programator</label><div id="mo"></div>
   <label>Cum arată</label><p class="txt" id="mp" style="margin-top:0"></p><p class="info" id="mn"></p>
-  <p class="msg" id="mm" role="alert"></p><div class="act"><button type="button" class="b" id="mstd">Textul inițial</button><button type="button" class="b" data-close>Renunță</button><button class="b p">Salvează</button></div></form></dialog>
+  <p class="msg" id="mm" role="alert"></p><div class="act"><button type="button" class="b" id="mstd">Text scurt</button><button type="button" class="b" id="mlung">Text lung</button><button type="button" class="b" data-close>Renunță</button><button class="b p">Salvează</button></div></form></dialog>
 
 <dialog id="ds" aria-labelledby="dst"><h2 id="dst"></h2><p style="margin:10px 0 0">Mesajul s-a deschis pe telefon, cu textul de mai jos. După ce l-ai trimis, apasă „Da, l-am trimis”.</p>
   <p class="txt" id="stext"></p><div class="act"><button type="button" class="b" id="scopy">Copiază textul</button><button type="button" class="b" data-close>Nu l-am trimis</button><button type="button" class="b p" id="sda">Da, l-am trimis</button></div></dialog>
@@ -220,9 +223,12 @@ const ora = (c, r) => (c.ore?.[r.deMail] || '').replace(/^0/, '');
 const semn = (c, r) => `${c.data}|${unde(c)}|${ora(c, r)}`; // ce știe omul din ultimul SMS
 const schimbat = (c, r) => !!r.smsLa && r.stare !== 'renuntat' && r.smsLoc !== semn(c, r);
 const stare = r => r.stare === 'inscris' && r.smsLa ? 'SMS trimis' : STARE[r.stare];
-const SMS = 'Bună ziua! Vă așteptăm la campania de sterilizare din [data], la [locul], începând cu ora [ora], cu [animale]. Vă rugăm să nu dați de mâncare animalului cu 12 ore înainte și să veniți cu el în condiții de siguranță (cușcă). Vă rugăm să confirmați prin SMS că veniți. Asociația Sara 4 life';
-const umple = (s, c, r) => { const v = { data:zi(c.data), locul:unde(c), locatia:unde(c), ora:ora(c, r) || '[ora]', animale:tip(r).replace(/, /g, ' și '), nume:r.nume }; return s.replace(/\[(data|locul|locatia|ora|animale|nume)\]/g, (_, k) => v[k]).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[„”]/g, '"').replace(/[–—]/g, '-'); };
-const smsText = (c, r) => (schimbat(c, r) ? 'ATENTIE, s-au schimbat detaliile! ' : '') + umple(c.sms || SMS, c, r);
+const SMS = 'Sara 4 life: vă așteptăm la sterilizare pe [zi], de la ora [ora], [locul], cu [animale]. Fără mâncare 12 ore înainte. Aduceți-l în cușcă. Confirmați prin SMS.';
+const SMS_LUNG = 'Bună ziua! Vă așteptăm la campania de sterilizare din [data], la [locul], începând cu ora [ora], cu [animale]. Vă rugăm să nu dați de mâncare animalului cu 12 ore înainte și să veniți cu el în condiții de siguranță (cușcă). Vă rugăm să confirmați prin SMS că veniți. Asociația Sara 4 life';
+/* un SMS simplu are 160 de caractere; peste atât se trimite în părți de 153, pe care telefonul le lipește */
+const parti = s => { const u = /[^\x00-\x7f]/.test(s), n = s.length; return n <= (u ? 70 : 160) ? 1 : Math.ceil(n / (u ? 67 : 153)); };
+const umple = (s, c, r) => { const v = { data:zi(c.data), zi:c.data.slice(8) + '.' + c.data.slice(5, 7), locul:unde(c), locatia:unde(c), ora:ora(c, r) || '[ora]', animale:tip(r).replace(/, /g, ' și '), nume:r.nume }; return s.replace(/\[(data|zi|locul|locatia|ora|animale|nume)\]/g, (_, k) => v[k]).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[„”]/g, '"').replace(/[–—]/g, '-'); };
+const smsText = (c, r) => (schimbat(c, r) ? 'MODIFICARE! ' : '') + umple(c.sms || SMS, c, r);
 const err = e => e?.code === 'permission-denied' ? 'Nu ai voie să faci asta. Verifică dacă ești în echipă.' : 'Nu s-a salvat. Verifică internetul și încearcă din nou.';
 
 let me = null, admin = false, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null;
@@ -426,12 +432,15 @@ function openM(c) {
 }
 const ore = () => ({ ...editM.ore, ...Object.fromEntries([...$('mo').querySelectorAll('input')].map(i => [i.dataset.o, i.value])) });
 function prev() {
-  const l = rows[editM.id] || [], r = l.find(x => x.deMail === me.mail) || l[0] || { nume:'Popa Ionuț', caini:1, pisici:2, deMail:me.mail }, s = umple($('mt').value, { ...editM, ore:ore() }, r), n = s.length <= 160 ? 1 : Math.ceil(s.length / 153);
-  $('mp').textContent = s; $('mn').textContent = `Pentru ${r.nume}: ${s.length} ${de(s.length)}caractere, adică ${n === 1 ? '1 SMS' : n + ' SMS-uri'} din abonament.`;
+  const c = { ...editM, ore:ore() }, l = (rows[editM.id] || []).filter(x => x.stare !== 'renuntat');
+  const o = (l.length ? l : [{ nume:'Popa Ionuț', caini:1, pisici:2, deMail:me.mail }]).map(r => ({ r, s:umple($('mt').value, c, r) })).sort((a, b) => b.s.length - a.s.length)[0], n = parti(o.s), i = $('mn');
+  $('mp').textContent = o.s; i.className = 'info' + (n > 1 ? ' bad' : '');
+  i.textContent = `Cel mai lung mesaj (${o.r.nume}): ${o.s.length} ${de(o.s.length)}caractere. ` + (n === 1 ? 'Încape într-un singur SMS.' : `Nu încape într-un singur SMS (160): pleacă în ${n} părți, pe care telefonul omului le lipește de obicei la loc.`);
 }
 $('mt').oninput = $('mo').oninput = () => { $('mm').textContent = ''; prev(); };
 $('mch').onclick = e => { const b = e.target.closest('button'); if (!b) return; const m = $('mt'); m.setRangeText(b.textContent, m.selectionStart, m.selectionEnd, 'end'); m.focus(); prev(); };
 $('mstd').onclick = () => { $('mt').value = SMS; prev(); };
+$('mlung').onclick = () => { $('mt').value = SMS_LUNG; prev(); };
 $('fm').onsubmit = e => {
   e.preventDefault(); const v = { sms:$('mt').value.trim(), ore:ore() }; if (!v.sms) return;
   if (!anunt(editM, { ...editM, ...v })) return;
@@ -471,12 +480,15 @@ $('bxls').onclick = () => {
   const c = cur(), x = calc(c); $('q').value = ''; draw(); const v = alfabetic(vis(x));
   const t = [[`Sara 4 life · ${unde(c)}, ${zi(c.data)}`], [`Total animale: ${x.n} (câini: ${x.caini}, pisici: ${x.pisici})`], [], ['Nr.', 'Nume', 'Total animale', 'Câini', 'Pisici', 'Localitate', 'Telefon', 'Programat de', 'Comentarii', 'Stare', 'Au loc', 'Peste țintă'],
     ...v.map((r, i) => [i + 1, r.nume, r.k, r.caini, r.pisici, r.localitate, r.telefon, r.de + (ora(c, r) ? ', ora ' + ora(c, r) : ''), r.comentarii, stare(r), r.ok, r.peste])];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(t, (i, j) => {
+  const foaie = xlsx(t, (i, j) => {
     if (i < 2) return 'titlu'; if (i === 3) return 'cap'; if (i < 4) return '';
     const r = v[i - 4], c = j < 9 && j !== 1 && j !== 8 || j > 9 ? 'c' : 's';
     return c + (r.stare === 'renuntat' ? 'Taiat' : r.peste && j === 11 ? 'Rosu' : 'Negru');
-  }));
-  a.download = `Inscrieri ${c.data} ${plain(c.loc).replace(/[^a-z0-9]+/g, '-')}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+  });
+  const nume = `Inscrieri ${c.data} ${plain(c.loc).replace(/[^a-z0-9]+/g, '-')}.xlsx`, fis = new File([foaie], nume, { type:foaie.type });
+  // în aplicația de pe ecranul telefonului, descărcarea simplă se blochează; se deschide meniul de partajare
+  if (matchMedia('(display-mode: standalone)').matches && navigator.canShare?.({ files:[fis] })) { navigator.share({ files:[fis] }).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(foaie); a.download = nume; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
 };
 const net = () => { $('net').hidden = navigator.onLine; }; addEventListener('online', net); addEventListener('offline', net); net();
 </script>
