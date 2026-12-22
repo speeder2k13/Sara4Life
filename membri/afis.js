@@ -137,6 +137,8 @@ const SIMBOL = {
 function simbol(c, n, x, y, m) { c.save(); c.translate(x, y); c.scale(m / 24, m / 24); c.lineJoin = 'round'; for (const [d, w, cap] of SIMBOL[n]) { const p = new Path2D(d); if (w) { c.lineWidth = w; c.lineCap = cap || 'round'; c.strokeStyle = c.fillStyle; c.stroke(p); } else c.fill(p); } c.restore(); }
 const CONDITII = [['hrana', 'Nemâncat de 12 ore'], ['cusca', 'Adus în cușcă, cutie, lesă sau ham'], ['f', 'Femele peste 6 luni, care nu alăptează'], ['m', 'Masculi de cel puțin 12 luni'], ['laba', 'Rasă comună']];
 
+/* data de la care se poate suna stă la începutul programului: „din 4 ianuarie, luni–vineri, 09:00–16:00”; pe afiș are rândul ei, colorat */
+export const DIN = /^din (\d{1,2} [a-zăâîșț]+)(?:, (.+))?$/;
 /* d: { loc, data, orar, tel:[{ nr, nume }], primarie, stema (adresa imaginii sau gol), poza, culoare, labe (0 sau numărul așezării lăbuțelor) } */
 /* cv: pânza pe care se desenează; previzualizarea folosește mereu aceeași pânză, fiindcă iPhone-ul are memorie puțină pentru ele */
 export async function deseneaza(d, scara = 2, cv = document.createElement('canvas')) {
@@ -165,19 +167,29 @@ export async function deseneaza(d, scara = 2, cv = document.createElement('canva
   scrie(c, ['Câini și pisici, cu sau fără stăpân'], P.dreapta ? 1020 : 60, 462, 40, 1, { al:P.dreapta ? 'right' : 'left' });
 
   /* locul, ziua și telefoanele, pe pata albă, între y = 560 și y = 912 */
-  const X = 132, W = 458, loc = incape(c, d.loc, 84, W, 104, .95), cand = incape(c, d.data, 56, W), orar = d.orar ? incape(c, 'Programări ' + d.orar, 27, W) : null, tel = d.tel, n = tel.length;
-  let telH = 0, scrieTel = () => {};
-  if (n === 1) {
-    const a = incape(c, tel[0].nr, 72, W), b = tel[0].nume ? incape(c, tel[0].nume, 30, W, 60, 1.02, true) : null; telH = a.h + (b ? b.h + 4 : 0);
-    scrieTel = t => { t = scrie(c, a.r, X, t, a.z, 1); if (b) scrie(c, b.r, X, t + 4, b.z, 1.02); };
-  } else if (n) {
-    const m = n > 2 ? 44 : 59, wn = 160, zn = Math.min(...tel.map(t => incape(c, t.nr, m, 284).z)), zm = Math.min(...tel.filter(t => t.nume).map(t => incape(c, t.nume, Math.round(m * .62), wn, m * 1.02, .96, true).z));
-    const linii = tel.map(t => { font(c, 800, zm); const r = t.nume ? randuri(c, t.nume, wn, true, true) : [], hn = r.length ? r.length * zm * .96 : 0; font(c, 800, zn); return { nr:t.nr, w:lat(c, t.nr), r, hn, h:Math.max(zn, hn) }; });
-    telH = linii.reduce((s, l) => s + l.h, 0);
-    scrieTel = t => linii.forEach(l => { scrie(c, [l.nr], X, t + (l.h - zn) / 2, zn, 1); if (l.r.length) scrie(c, l.r, X + l.w + 14, t + (l.h - l.hn) / 2, zm, .96); t += l.h; });
-  }
-  const orH = orar ? orar.h + 8 : 0, R = [['loc', loc.h, t => scrie(c, loc.r, X, t, loc.z, .95)], ['data', cand.h, t => { c.fillStyle = K.accent; scrie(c, cand.r, X, t, cand.z, 1); c.fillStyle = NEGRU; }], ['tel', orH + telH, t => { if (orar) scrie(c, orar.r, X, t, orar.z, 1); scrieTel(t + orH); }]];
-  const liber = (352 - R.reduce((s, r) => s + Math.max(54, r[1]), 0)) / 2; y = 560;
+  const X = 132, W = 458, tel = d.tel, n = tel.length, cu = DIN.exec(d.orar), rest = cu ? cu[2] || '' : d.orar && 'Programări ' + d.orar, din = cu && incape(c, 'Programări din ' + cu[1], 34, W - 28);
+  /* f = cât se micșorează textul, ca să încapă tot și cu rândul „Programări din…” */
+  const asaza = f => {
+    const loc = incape(c, d.loc, 84 * f, W, 104 * f, .95), cand = incape(c, d.data, 56 * f, W), orar = rest ? incape(c, rest, 27 * Math.max(f, .9), W) : null;
+    let telH = 0, scrieTel = () => {};
+    if (n === 1) {
+      const a = incape(c, tel[0].nr, 72 * f, W), b = tel[0].nume ? incape(c, tel[0].nume, 30, W, 60, 1.02, true) : null; telH = a.h + (b ? b.h + 4 : 0);
+      scrieTel = t => { t = scrie(c, a.r, X, t, a.z, 1); if (b) scrie(c, b.r, X, t + 4, b.z, 1.02); };
+    } else if (n) {
+      const m = (n > 2 ? 44 : 59) * f, wn = 160, zn = Math.min(...tel.map(t => incape(c, t.nr, m, 284).z)), zm = Math.min(...tel.filter(t => t.nume).map(t => incape(c, t.nume, Math.round(m * .62), wn, m * 1.02, .96, true).z));
+      const linii = tel.map(t => { font(c, 800, zm); const r = t.nume ? randuri(c, t.nume, wn, true, true) : [], hn = r.length ? r.length * zm * .96 : 0; font(c, 800, zn); return { nr:t.nr, w:lat(c, t.nr), r, hn, h:Math.max(zn, hn) }; });
+      telH = linii.reduce((s, l) => s + l.h, 0);
+      scrieTel = t => linii.forEach(l => { scrie(c, [l.nr], X, t + (l.h - zn) / 2, zn, 1); if (l.r.length) scrie(c, l.r, X + l.w + 14, t + (l.h - l.hn) / 2, zm, .96); t += l.h; });
+    }
+    const dinH = din ? din.h + 28 : 0, orH = dinH + (orar ? orar.h + 8 : 0);
+    const R = [['loc', loc.h, t => scrie(c, loc.r, X, t, loc.z, .95)], ['data', cand.h, t => { c.fillStyle = K.accent; scrie(c, cand.r, X, t, cand.z, 1); c.fillStyle = NEGRU; }], ['tel', orH + telH, t => {
+      if (din) { font(c, 800, din.z); const w = Math.max(...din.r.map(r => lat(c, r))) + 28; c.fillStyle = K.accent; dreptunghi(c, X - 2, t, w, din.h + 18, 14); c.fill(); c.fillStyle = '#fff'; scrie(c, din.r, X + 12, t + 9, din.z, 1); c.fillStyle = NEGRU; }
+      if (orar) scrie(c, orar.r, X, t + dinH, orar.z, 1); scrieTel(t + orH);
+    }]];
+    return { R, liber:((din ? 374 : 352) - R.reduce((s, r) => s + Math.max(54, r[1]), 0)) / 2 };
+  };
+  let f = 1, as = asaza(f); while (din && as.liber < 14 && f > .6) as = asaza(f -= .04);
+  const { R, liber } = as; y = din ? 554 : 560;
   for (const [semn, h, fa] of R) { const r = Math.max(54, h); c.fillStyle = K.accent; cerc(c, 87, y + r / 2, 27); c.fill(); c.fillStyle = '#fff'; simbol(c, semn, 71, y + r / 2 - 16, 32); c.fillStyle = NEGRU; fa(y + (r - h) / 2); y += r + liber; }
 
   /* condițiile, în dreapta, la același nivel */
