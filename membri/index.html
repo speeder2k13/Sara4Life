@@ -811,13 +811,15 @@ async function openAfis(cId, lId) {
   $('ftel').innerHTML = [0, 1, 2].map(i => `<div class="tl"><input type="tel" maxlength="20" autocomplete="off" placeholder="Telefon ${i + 1}" aria-label="Telefonul ${i + 1}" value="${esc(tel[i]?.nr)}"><input maxlength="30" autocomplete="off" autocapitalize="words" placeholder="Numele" aria-label="Numele de lângă telefonul ${i + 1}" value="${esc(tel[i]?.nume)}"></div>`).join('');
   $('fst').innerHTML = $('fpz').innerHTML = $('fcu').innerHTML = ''; $('fcv').textContent = 'Se pregătește afișul…'; $('fjpg').disabled = $('fpdf').disabled = true;
   $('daf').showModal(); vezi(!!are);
-  try { A ||= await import('./afis.js?v=4'); } catch (e) { console.error(e); $('fcv').textContent = 'Afișul nu s-a încărcat. Verifică internetul, închide și încearcă din nou.'; return; }
+  try { A ||= await import('./afis.js?v=5'); } catch (e) { console.error(e); $('fcv').textContent = 'Afișul nu s-a încărcat. Verifică internetul, închide și încearcă din nou.'; return; }
   if (editA?.c !== (cId || null) || editA.l !== (lId || null) || !$('daf').open) return;
   /* fiecare campanie pornește cu altă poză și altă culoare */
-  if (!A.POZE.some(p => p.id === editA.poza)) editA.poza = A.POZE[(c ? camps.indexOf(c) : camps.length + liberi.length) % A.POZE.length].id;
+  /* pozele vechi rămân doar la afișele salvate cu ele */
+  const poze = A.POZE.filter(p => !p.veche || are && p.id === editA.poza);
+  if (!poze.some(p => p.id === editA.poza)) editA.poza = poze[(c ? camps.indexOf(c) : camps.length + liberi.length) % poze.length].id;
   if (!A.CULORI.some(k => k.id === editA.culoare) && !A.PROPRIU.test(editA.culoare)) editA.culoare = A.POZE.find(p => p.id === editA.poza).culoare;
   $('fpl').innerHTML = [...new Set(['Primăria Municipiului Slatina', ...camps.map(k => k.afis?.primarie).filter(Boolean)])].map(n => `<option value="${esc(n)}">`).join('');
-  $('fpz').innerHTML = A.POZE.map(p => `<button type="button" data-poza="${p.id}" aria-label="${p.nume}"><img src="afis/${p.id}-mic.webp" alt=""></button>`).join('');
+  $('fpz').innerHTML = poze.map(p => `<button type="button" data-poza="${p.id}" aria-label="${p.nume}"><img src="afis/${p.id}-mic.webp" alt=""></button>`).join('');
   $('fcu').innerHTML = A.CULORI.map(k => A.culori(k.id)).map(k => `<button type="button" data-cul="${k.id}" title="${k.nume}" aria-label="${k.nume}" style="background:linear-gradient(160deg,${k.sus},${k.jos})"></button>`).join('') + '<button type="button" class="prop" data-cul="propriu">Alege tu culorile</button>';
   arataCuloarea(); afis(); curat($('faf'));
 }
@@ -963,7 +965,7 @@ async function publica(c) {
   if (seLucreaza.has(c.id)) return;
   const s = ses; seLucreaza.add(c.id); draw();
   try {
-    A ||= await import('./afis.js?v=4');
+    A ||= await import('./afis.js?v=5');
     const a = c.afis, p = peAfis(c), k = A.cheie(a.primarie); let stema = '';
     if (k && a.fara !== k) { if (!steme[k]) { const d = await getDoc(doc(db, 'steme', k.replace(/ /g, '-'))); steme[k] = d.exists() ? d.data().img : ''; } stema = steme[k] || A.stemaStiuta(a.primarie); }
     const cv = await A.deseneaza({ ...p, data:ziua(c), primarie:a.primarie, stema, poza:a.poza, culoare:a.culoare, labe:a.labe || 0 }, 1);
