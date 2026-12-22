@@ -103,7 +103,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 .alege{display:flex;gap:8px;flex-wrap:wrap}.alege button{padding:0;border:2px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}.alege button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 #fpz button{width:calc(20% - 6.4px);aspect-ratio:1.25;display:flex;align-items:flex-end}#fpz img{width:100%;display:block}
 .cap{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.cap .lnk{padding:0;min-height:0;font-size:14px}
-#fdes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#fdes .b{flex:1 1 0}#fdes select{flex:1 0 100%}#daf:not(.vezi) #fdes{display:none}
+#fdes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#fdes .b{flex:1 1 0}#flegw{flex:1 0 100%}#flegw label{margin-top:4px}#daf:not(.vezi) #fdes{display:none}
 #daf.vezi{width:min(520px,calc(100vw - 20px))}#daf.vezi .col{display:block}#daf.vezi .col>:first-child,#daf.vezi #fsalv,#daf.vezi #fdel{display:none}#daf.vezi #fcv{width:min(100%,calc((100dvh - 270px)*.7068));margin:auto}
 .lx{display:flex;width:100%;gap:10px;align-items:center;justify-content:space-between;text-align:left;min-height:52px;padding:8px 14px;margin-top:8px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:700}.lx small{flex:none;font-weight:700;color:var(--soft)}.lx small.ok{color:var(--ok)}.lx.nou{border-style:dashed}
 .sir{display:flex;align-items:center;gap:6px}.sir>button{flex:0 0 38px;height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1;font-weight:700}.sir>button:disabled{opacity:.3}.sir>#flb{display:flex;align-items:center;justify-content:center;flex-basis:54px;height:54px;border:2px solid var(--ink)}
@@ -230,7 +230,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <label>Animalele de jos</label><div class="alege" id="fpz" role="group" aria-label="Animalele de jos"></div>
   <div class="cap"><label>Lăbuțele și culoarea</label><button type="button" class="lnk" id="flinapoi" hidden>Lăbuțele dinainte</button></div><div class="sir"><button type="button" id="flb" title="Alte lăbuțe" aria-label="Alte lăbuțe"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 11c3 0 6 3.6 6 6.3 0 2.7-3 2.7-6 2.1-3 .6-6 .6-6-2.1C6 14.6 9 11 12 11Z"/><ellipse cx="5" cy="11" rx="2" ry="2.7"/><ellipse cx="9.3" cy="6.4" rx="2.1" ry="3"/><ellipse cx="14.7" cy="6.4" rx="2.1" ry="3"/><ellipse cx="19" cy="11" rx="2" ry="2.7"/></svg></button><button type="button" id="fst1" aria-label="Culorile dinainte">‹</button><div class="alege" id="fcu" role="group" aria-label="Culoarea"></div><button type="button" id="fst2" aria-label="Mai multe culori">›</button></div>
   <div class="doua" id="fdoua" hidden><label>De sus<input type="color" id="fc1"></label><button type="button" class="b" id="fintoarce" title="Schimbă între ele" aria-label="Schimbă culorile între ele">⇄</button><label>De jos<input type="color" id="fc2"></label></div><p class="info" id="fcn" role="status" style="margin-top:8px" hidden></p></div>
-  <div id="fprev"><div id="fcv" role="img" aria-label="Cum arată afișul">Se pregătește afișul…</div><div id="fdes"><button type="button" class="b" id="fedit">Editează</button><button type="button" class="b" id="fjpg">JPG</button><button type="button" class="b" id="fpdf">PDF</button><select id="fleg" aria-label="Leagă afișul de o campanie"></select></div></div></div>
+  <div id="fprev"><div id="fcv" role="img" aria-label="Cum arată afișul">Se pregătește afișul…</div><div id="fdes"><button type="button" class="b" id="fedit">Editează</button><button type="button" class="b" id="fjpg">JPG</button><button type="button" class="b" id="fpdf">PDF</button><div id="flegw"><label for="fleg">Campania</label><select id="fleg"></select></div></div></div></div>
   <input type="hidden" id="fsel"><p class="msg" id="fmsg" role="alert"></p>
   <div class="act"><button type="button" class="b d" id="fdel" hidden>Șterge</button><button type="button" class="b" data-close style="margin-right:auto">Închide</button><button class="b p" id="fsalv">Salvează</button></div></form></dialog>
 
@@ -729,9 +729,9 @@ async function openAfis(cId, lId) {
   const v = are || c && vechi('s4l-afise')[c.id], u = camps.filter(k => k.afis && k.id !== cId).at(-1)?.afis || {};
   Object.keys(steme).forEach(k => { if (!steme[k]) delete steme[k]; }); // poate a adăugat-o între timp un coleg
   Object.assign(editA, { baza:semnA(are, l?.data), poza:v?.poza, culoare:v?.culoare, fara:v?.fara || '', labe:v?.labe || 0, labeV:[] });
-  $('daft').textContent = c ? `Afiș: ${c.loc}, ${zi(c.data)}` : l ? `Afiș: ${l.afis.loc}, ${zi(l.data)}` : 'Afiș nou'; $('fziw').hidden = !!c; $('fzi').value = l?.data || ''; $('fdel').hidden = !l;
-  $('fdata').textContent = c ? `Ziua vine din campanie: ${ziua(c)}. Se schimbă de la „Modifică”.` : 'Afișul nu e legat de o campanie din aplicație. Îl poți lega mai târziu.';
-  $('fleg').hidden = !l; $('fleg').innerHTML = '<option value="">Leagă-l de o campanie…</option>' + camps.filter(k => k.data >= azi()).map(k => `<option value="${esc(k.id)}">${esc(k.loc)}, ${zi(k.data)}${k.afis ? ' (are deja afiș)' : ''}</option>`).join('');
+  $('daft').textContent = c ? `Afiș: ${c.loc}, ${zi(c.data)}` : l ? `Afiș: ${l.afis.loc}, ${zi(l.data)}` : 'Afiș nou'; $('fziw').hidden = !!c; $('fzi').value = l?.data || ''; $('fdel').hidden = $('flegw').hidden = !l;
+  $('fdata').textContent = c ? `Ziua vine din campanie: ${ziua(c)}. Se schimbă de la „Modifică”.` : 'Afișul nu e pus la o campanie din aplicație. După ce îl salvezi, poți alege campania.';
+  $('fleg').innerHTML = '<option value="">Fără campanie. Alege una…</option>' + camps.filter(k => k.data >= azi()).map(k => `<option value="${esc(k.id)}">${esc(k.loc)}, ${zi(k.data)}${k.afis ? ' (are deja afiș)' : ''}</option>`).join('');
   $('floc').value = !v ? c?.loc || '' : !c || v.locC === c.loc ? v.loc : c.loc; $('fpri').value = v?.primarie || ''; $('forar').value = v ? v.orar : u.orar || ''; $('fmsg').textContent = '';
   const tel = v?.tel || u.tel || [{ nr:'', nume:me.nume }];
   $('ftel').innerHTML = [0, 1, 2].map(i => `<div class="tl"><input type="tel" maxlength="20" autocomplete="off" placeholder="Telefon ${i + 1}" aria-label="Telefonul ${i + 1}" value="${esc(tel[i]?.nr)}"><input maxlength="30" autocomplete="off" autocapitalize="words" placeholder="Numele" aria-label="Numele de lângă telefonul ${i + 1}" value="${esc(tel[i]?.nume)}"></div>`).join('');
@@ -800,7 +800,7 @@ function salveazaAfis() {
     editA.baza = semnA(v, data); const text = e => e?.code === 'permission-denied' ? `Afișul nu s-a salvat. ${AFIS_REGULI} Până atunci îl poți lua ca JPG sau PDF.` : e?.code === 'not-found' ? 'Afișul nu s-a salvat: a fost șters între timp.' : '';
     if (c) scrie(updateDoc(doc(db, 'campanii', c.id), { afis:v }), text);
     else if (editA.l) scrie(updateDoc(doc(db, 'afise', editA.l), { data, afis:v }), text);
-    else { const n = doc(collection(db, 'afise')); editA.l = n.id; scrie(setDoc(n, { data, afis:v, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() }), text); }
+    else { const n = doc(collection(db, 'afise')); editA.l = n.id; $('fdel').hidden = $('flegw').hidden = false; scrie(setDoc(n, { data, afis:v, de:me.nume, deMail:me.mail, creatLa:serverTimestamp() }), text); }
   }
   $('daft').textContent = `Afiș: ${c ? c.loc : d.loc}, ${zi(c ? c.data : data)}`; m.textContent = ''; curat($('faf')); vezi(true);
 }
@@ -812,7 +812,7 @@ $('fdel').onclick = () => { const l = liberA(); if (l && confirm(`Ștergi afișu
 /* afișul liber trece la campanie: ziua și locul devin ale ei */
 $('fleg').onchange = () => {
   const c = camps.find(k => k.id === $('fleg').value), l = liberA(); $('fleg').value = ''; if (!c || !l) return;
-  if (!confirm(`Pui afișul la campania ${c.loc}, ${zi(c.data)}?${c.data !== l.data ? `\n\nPe afiș, ziua devine ${ziua(c)}.` : ''}${c.afis ? '\n\nCampania are deja un afiș. Acela se înlocuiește.' : ''}`)) return;
+  if (!confirm(`Pui afișul la campania ${c.loc}, ${zi(c.data)}?${c.data !== l.data ? `\n\nPe afiș, ziua devine ${ziua(c)}.` : ''}${plain(l.afis.loc).includes(plain(c.loc)) ? '' : `\n\nAtenție: pe afiș scrie „${l.afis.loc}”. Dacă nu e bine, schimbă locul cu „Editează”.`}${c.afis ? '\n\nCampania are deja un afiș. Acela se înlocuiește.' : ''}`)) return;
   const b = writeBatch(db), v = { ...l.afis, locC:c.loc }; b.update(doc(db, 'campanii', c.id), { afis:v }); b.delete(doc(db, 'afise', l.id)); scrie(b.commit()); $('daf').close(); c.afis = v; openAfis(c.id);
 };
 /* butonul „Afiș” din antet */
@@ -827,8 +827,8 @@ $('xl').onclick = e => { const b = e.target.closest('button'); if (!b) return; $
 $('faf').addEventListener('input', e => { if (e.target.id === 'ffis') return; if (e.target.type === 'color') editA.culoare = `${$('fc1').value}-${$('fc2').value}`; $('fmsg').textContent = ''; afis(); });
 $('faf').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  /* culoarea se schimbă odată cu poza doar dacă nu a ales omul alta */
-  if (b.dataset.poza) { const cul = id => A.POZE.find(p => p.id === id).culoare, aLui = editA.culoare !== cul(editA.poza); editA.poza = b.dataset.poza; if (!aLui) { editA.culoare = cul(editA.poza); arataCuloarea(); } afis(); }
+  /* poza schimbă doar animalele: culoarea și lăbuțele rămân cum erau */
+  if (b.dataset.poza) { editA.poza = b.dataset.poza; afis(); }
   else if (b.dataset.cul === 'propriu') { if (!A.PROPRIU.test(editA.culoare)) { const k = A.culori(editA.culoare); editA.culoare = editA.propriu || `${k.sus}-${k.jos}`; } afis(); }
   else if (b.dataset.cul) { editA.culoare = b.dataset.cul; afis(); }
   else if (b.id === 'fintoarce') { editA.culoare = editA.culoare.split('-').reverse().join('-'); afis(); }
