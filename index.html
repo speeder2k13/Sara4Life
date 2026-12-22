@@ -422,7 +422,7 @@ a{color:inherit}
 /* laptop: când e o campanie, afișul stă sus în dreapta, iar pașii unul sub altul, sub titlu */
 @media(min-width:1001px){
   .camp-zone:has(>.campwrap:not(.nocamp)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(360px,30%));grid-template-rows:auto 1fr;column-gap:clamp(32px,4vw,60px)}
-  .camp-zone:has(.camp+.camp){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .camp-zone:has(.camp+.camp){grid-template-columns:minmax(0,1fr) minmax(0,clamp(380px,34%,440px));column-gap:clamp(28px,3vw,44px)}
   .camp-zone:has(>.campwrap:not(.nocamp))>.camp-head{grid-column:1;grid-row:1}
   .view #campanii.band{padding-top:112px}
   .camp-zone{--sus:112px}
@@ -438,7 +438,6 @@ a{color:inherit}
   .campwrap:not(.nocamp) .camps__title{font:700 11px/1.4 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
   .campwrap:not(.nocamp) .camps__grid{flex:1;align-items:stretch}
   .campwrap:not(.nocamp) .camp__body{margin-block:auto}
-  .campwrap:not(.nocamp) .camps__grid:has(.camp+.camp){grid-template-columns:repeat(2,minmax(0,1fr))}
   .campwrap:not(.nocamp) .camp img{max-height:none;height:auto;flex:none}
   .campwrap:not(.nocamp) .steps{grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;align-self:stretch;gap:10px;margin-top:14px}
   .campwrap:not(.nocamp) .steps li{display:grid;grid-template-columns:52px minmax(0,1fr);align-content:center;border-radius:22px;padding:10px 24px;box-shadow:0 18px 40px -30px rgba(0,0,0,.4)}
@@ -446,12 +445,56 @@ a{color:inherit}
   .campwrap:not(.nocamp) .steps b{margin-bottom:4px;font-size:21px}
   .campwrap:not(.nocamp) .steps span{font-size:15.5px;color:var(--ink2)}
 }
+/* două sau mai multe campanii: fiecare pe un rând, cu afișul în stânga și detaliile lângă el, ca să se vadă toate deodată */
+.campwrap .camps__grid.multe{gap:12px;grid-auto-rows:1fr}
+.campwrap .multe .camp{flex-direction:row;height:auto;min-height:100px;border-radius:22px}
+.multe .camp__afis,.multe a.camp>img,.multe a.camp>.poster{flex:none;width:var(--pw);aspect-ratio:1080/1528}
+.multe .camp__afis>*{width:100%;height:100%}
+.campwrap .multe .camp img:not(.stamp){width:100%;height:100%;max-height:none;object-fit:cover;object-position:center}
+.campwrap .multe a.camp>img:not(.stamp){width:var(--pw);height:auto}
+.multe .camp__body{flex:1;min-width:0;padding:12px 12px 12px 14px;margin-block:auto}
+.multe .camp__tel a{font-size:16px;gap:0 7px}.multe .camp__tel a span{font-size:14px}
+.multe{--pw:150px}
+@media(min-width:561px){.multe{--pw:190px}.multe .camp__body{padding:16px 22px}}
+@media(min-width:1001px){
+  .multe{--pw:210px}.multe.trei{--pw:140px}
+  .camps__grid:not(.multe) .camp__tel{display:none}
+  .multe .camp__tel a{min-height:30px;font-size:18px}.multe.trei .camp__tel{margin-top:6px}.multe.trei .camp__tel a{min-height:26px;font-size:16px}
+}
+@media(min-width:1001px) and (max-width:1200px){.campwrap .camps__grid.multe{align-items:start;align-content:start;grid-auto-rows:auto;flex:none}.multe{--pw:170px}}
+/* Acasă, două sau trei campanii */
+.nc{display:grid;gap:12px;margin:0 0 20px}
+.nc__c{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center}
+.nc__c .news__img,.nc__c .news__poster,.nc__gol{width:100%;border-radius:12px;aspect-ratio:1080/1528;object-fit:cover;box-shadow:0 14px 30px -20px rgba(0,0,0,.5)}
+.nc__c .news__poster .news__img{border-radius:0;box-shadow:none}
+.nc__gol{display:grid;place-items:center;text-align:center;padding:8px;background:var(--sand);font:800 18px/1.15 var(--display);color:var(--red)}
+.nc__t b{display:block;font:800 14px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.nc__t strong{display:block;margin-top:3px;font:800 21px/1.15 var(--display);letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.nc__t small{display:block;margin-top:4px;font:400 15px var(--sans);color:var(--soft)}
+@media(min-width:768px){
+  .nc{grid-template-columns:repeat(var(--n),minmax(0,var(--l)));gap:20px clamp(16px,2vw,28px);margin-bottom:22px}
+  .nc__c{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px}.nc__t strong{font-size:19px}
+}
+.news__lead.multe-c{display:block}
+@media(min-width:1001px){.news__lead[href="#campanii"].multe-c .nc .news__poster,.news__lead[href="#campanii"].multe-c .nc .news__img{order:0;width:100%;border-radius:14px}.news__lead[href="#campanii"].multe-c .nc .news__poster .news__img{border-radius:0}}
 /* laptop: campania de pe Acasă, cu afișul în stânga și textul lângă el */
 @media(min-width:1001px){
   .news__lead[href="#campanii"]{align-items:center;gap:clamp(28px,3vw,44px)}
   .news__lead[href="#campanii"] .news__img{order:-1;width:clamp(230px,20vw,290px);border-radius:20px}
   .news__grid:has(.news__lead[href="#campanii"]){align-items:center}
 }
+/* „Nu mai sunt locuri”: ștampila peste afiș, pornită din aplicația de membri */
+.poster{position:relative;display:block;overflow:hidden;container-type:inline-size}
+.poster img{display:block}
+.poster .stamp{position:absolute;left:4%;top:25.7%;width:92%;height:auto;aspect-ratio:1000/166;flex:none;object-fit:fill;background:none;border-radius:0;box-shadow:none;transform:rotate(-3.2deg);filter:drop-shadow(0 1cqw 1.6cqw rgba(0,0,0,.38))}
+.news__poster{flex:none;border-radius:16px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5);width:clamp(110px,13vw,180px)}
+.news__poster .news__img{width:100%;border-radius:0;box-shadow:none}
+.camp__tel{margin:10px 0 0;font-size:14.5px;color:var(--ink2)}
+.camp__tel a{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px;color:var(--red2);font:800 18px/1.2 var(--display);text-decoration:none}
+.camp__tel a{white-space:nowrap}
+.camp__tel a span{color:var(--ink);font-weight:700;font-size:15px}
+@media(max-width:767px){.news__poster{width:96px}}
+@media(min-width:1001px){.news__lead[href="#campanii"] .news__poster{order:-1;width:clamp(230px,20vw,290px);border-radius:20px}.news__lead[href="#campanii"] .news__poster .news__img{width:100%;border-radius:0}}
 .teaser__img{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:12px;flex:none}
 .teaser.is-camp .label{color:#fff;background:var(--red);padding:3px 8px;border-radius:6px;display:inline-block}
 
@@ -1361,6 +1404,7 @@ a{color:inherit}
     const meta=n=>[fd(n.data),n.localitate].filter(Boolean).map(esc).join(' · ');
     const link=n=>`<a class="gz-src" href="${esc(n.link||FB)}" target="_blank" rel="noopener">Vezi postarea pe Facebook →</a>`;
     const paras=n=>(Array.isArray(n.rezumat)?n.rezumat:[n.rezumat]).filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('');
+    const STAMP='<img class="stamp" src="poze/nu-mai-sunt-locuri.svg" alt="">';
     const render=d=>{
       const all=(d.noutati||[]).slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));
       if(!all.length) return;
@@ -1392,8 +1436,8 @@ a{color:inherit}
       const next=cal[0];
       if(next){
         tEl.href='#campanii'; tEl.classList.add('is-camp');
-        document.getElementById('teaserDate').textContent='Campanie nouă';
-        document.getElementById('teaserTitle').textContent=sd(next.data,next.pana)+' · '+next.loc+(next.plina?' · listă plină':'');
+        document.getElementById('teaserDate').textContent=cal.length>1?'Campanii noi':'Campanie nouă';
+        document.getElementById('teaserTitle').textContent=sd(next.data,next.pana)+' · '+next.loc+(next.plina?' · listă plină':'')+(cal.length>1?(cal.length===2?' și încă o campanie':' și încă '+(cal.length-1)+' campanii'):'');
         if(next.afis){tImg.src=next.afis;tImg.hidden=false}else tImg.hidden=true;
       } else {
         tEl.href='#noutati'; tEl.classList.remove('is-camp'); tImg.hidden=true;
@@ -1402,22 +1446,59 @@ a{color:inherit}
       }
       // Acasă: secțiunea de noutăți de sub fotografie
       const nh=n=>n===lead?'#noutati':'#n-'+esc(n.id);
-      const nl=(href,kick,when,title,deck,cta,img)=>{const el=document.getElementById('newsLead');el.setAttribute('href',href);
-        el.innerHTML=`<div><p class="news__kick"><b>${kick}</b>${esc(when)}</p><h2 class="display">${tt(title)}</h2><p class="news__deck">${esc(deck)}</p><span class="pill red">${cta}</span></div>`+(img?`<img class="news__img" src="${esc(img)}" alt="">`:'')};
-      if(next) nl('#campanii','Campanie nouă',next.plina?'Listă plină':'',sd(next.data,next.pana)+' · '+next.loc,
-        (next.nota?String(next.nota).replace(/[.\s]*$/,'. '):'')+'Programările se fac la numerele din anunțul campaniei.'+(cal[1]?' Urmează și '+cal.slice(1,3).map(c=>sd(c.data,c.pana)+' · '+c.loc).join(', ')+'.':''),'Vezi campania',next.afis);
+      const nl=(href,kick,when,title,deck,cta,img,plin)=>{const el=document.getElementById('newsLead');el.setAttribute('href',href);
+        const im=img?`<img class="news__img" src="${esc(img)}" alt="">`:'';
+        el.innerHTML=`<div><p class="news__kick"><b>${kick}</b>${esc(when)}</p><h2 class="display">${tt(title)}</h2><p class="news__deck">${esc(deck)}</p><span class="pill red">${cta}</span></div>`+(img&&plin?`<span class="news__poster poster">${im}${STAMP}</span>`:im)};
+      const multe=cal.length>1, nlEl=document.getElementById('newsLead'); nlEl.classList.toggle('multe-c',multe);
+      if(multe){
+        const c3=cal.slice(0,3), rest=cal.length-3; nlEl.setAttribute('href','#campanii');
+        nlEl.innerHTML=`<p class="news__kick"><b>Campanii noi</b></p><div class="nc" style="--n:${c3.length};--l:${c3.length>2?220:250}px">${c3.map(c=>{const im=c.afis?`<img class="news__img" src="${esc(c.afis)}" alt="">`:`<span class="nc__gol">${esc(sd(c.data,c.pana))}</span>`;
+          return `<div class="nc__c">${c.afis&&c.plina?`<span class="news__poster poster">${im}${STAMP}</span>`:im}<span class="nc__t"><b>${esc(sd(c.data,c.pana))}</b><strong>${esc(c.loc)}</strong>${c.plina||c.nota?`<small>${c.plina?'Toate locurile sunt ocupate':esc(c.nota)}</small>`:''}</span></div>`}).join('')}</div><span class="pill red">${rest>0?'Vezi toate campaniile':'Vezi campaniile'}</span>`;
+      }
+      else if(next) nl('#campanii','Campanie nouă',next.plina?'Listă plină':'',sd(next.data,next.pana)+' · '+next.loc,
+        (next.nota?String(next.nota).replace(/[.\s]*$/,'. '):'')+(next.plina?'Toate locurile sunt ocupate.':'Programările se fac la numerele din anunțul campaniei.'),'Vezi campania',next.afis,next.plina);
       else nl(nh(tz),'Ultima noutate',fd(tz.data),tz.titlu,tz.subtitlu||'','Citește știrea');
       document.getElementById('newsMore').innerHTML=`<h3>${next?'Ultimele noutăți':'Noutăți recente'}</h3><ul>${all.slice(next?0:1,next?3:4).map(n=>`<li><a href="${nh(n)}"><small>${fd(n.data)}</small>${tt(n.titlu)}</a></li>`).join('')}</ul><a class="news__all" href="#noutati">Toate noutățile →</a>`;
       const cg=document.getElementById('campsGrid');
       document.getElementById('campwrap').classList.toggle('nocamp',!cal.length);
+      cg.classList.toggle('multe',multe);cg.classList.toggle('trei',cal.length>2);
       cg.innerHTML=cal.length?cal.map(c=>{
-        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${c.plina?'<span class="full">listă plină</span>':''}</div>`;
-        return c.afis?`<a class="camp" href="${esc(c.afis)}" target="_blank" rel="noopener"><img src="${esc(c.afis)}" alt="${esc(c.afis_alt||('Afișul campaniei de sterilizare din '+c.loc))}" loading="lazy">${body}</a>`:`<div class="camp">${body}</div>`;
+        const tel=!c.plina&&c.tel||[];
+        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${tel.length?`<div class="camp__tel">Programări${c.orar?' '+esc(c.orar).replace(/–/g,'\u2060–\u2060'):''}${tel.map(t=>`<a href="tel:${esc(t.nr.replace(/[^+\d]/g,''))}">${esc(t.nr)}${t.nume?`<span>${esc(t.nume)}</span>`:''}</a>`).join('')}</div>`:''}${c.plina?'<span class="full">listă plină</span>':''}</div>`;
+        if(!c.afis) return `<div class="camp">${body}</div>`;
+        const img=`<img src="${esc(c.afis)}" alt="${esc((c.afis_alt||('Afișul campaniei de sterilizare din '+c.loc))+(c.plina?'. Nu mai sunt locuri.':''))}" loading="lazy">`, poster=c.plina?`<span class="poster">${img}${STAMP}</span>`:img;
+        // cu numere de telefon, doar afișul e link: numerele se apasă separat
+        return tel.length?`<div class="camp"><a class="camp__afis" href="${esc(c.afis)}" target="_blank" rel="noopener">${poster}</a>${body}</div>`:`<a class="camp" href="${esc(c.afis)}" target="_blank" rel="noopener">${poster}${body}</a>`;
       }).join(''):`<div class="camps__empty"><p>Acum nu sunt campanii anunțate. Le anunțăm pe Facebook și aici, cu afișul fiecărei campanii și numărul pentru programări.</p><a class="pill red" href="${FB}">Urmărește-ne pe Facebook</a></div>`;
     };
     try{render(JSON.parse(document.getElementById('noutatiRezerva').textContent))}catch(err){}
     if(own(location.hostname)){
-      fetch('noutati.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.noutati)render(d)}).catch(()=>{});
+// campaniile pornite din aplicația de membri; dacă baza de date nu răspunde, rămân doar cele din noutati.json
+      let stiri=JSON.parse(document.getElementById('noutatiRezerva').textContent), dinApp=[];
+      const loc=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+      const acelasi=(a,b)=>{const x=' '+loc(a.loc)+' ',y=' '+loc(b.loc)+' ';return a.data<=b.data&&b.data<=(a.pana||a.data)&&(x.includes(y)||y.includes(x)||!/^ (comuna|satul?|orasul?|municipiul) /.test(x)&&x.split(' ')[1]===y.split(' ')[1])};
+      const arata=()=>render({...stiri,calendar:[...(stiri.calendar||[]).filter(a=>!dinApp.some(b=>acelasi(a,b))),...dinApp]});
+      fetch('noutati.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.noutati){stiri=d;arata()}}).catch(()=>{});
+      const BD='https://firestore.googleapis.com/v1/projects/sara4life-inscrieri/databases/(default)/documents';
+      const cere=(u,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);return fetch(u,{...o,signal:c.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()}).finally(()=>clearTimeout(t))};
+      // afișul se descarcă o singură dată; „ver” se schimbă când e publicat din nou
+      const afisul=async(id,ver)=>{
+        const k='/afis-site/'+id+'-'+ver; let cache=null, r=null;
+        try{cache=await caches.open('s4l-afise');r=await cache.match(k)}catch(e){}
+        if(!r){
+          const f=(await cere(BD+'/siteafis/'+encodeURIComponent(id))).fields; if(!f.img.stringValue.startsWith('data:image/jpeg;base64,')) return '';
+          const b=atob(f.img.stringValue.slice(23)), a=new Uint8Array(b.length); for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+          r=new Response(new Blob([a],{type:'image/jpeg'}));
+          if(cache&&f.ver.integerValue===ver) try{for(const q of await cache.keys())if(q.url.includes('/afis-site/'+id+'-'))await cache.delete(q);await cache.put(k,r.clone())}catch(e){}
+        }
+        return URL.createObjectURL(await r.blob());
+      };
+      cere(BD+':runQuery',{method:'POST',body:JSON.stringify({structuredQuery:{from:[{collectionId:'site'}],where:{fieldFilter:{field:{fieldPath:'data'},op:'GREATER_THAN_OR_EQUAL',value:{stringValue:today}}},orderBy:[{field:{fieldPath:'data'}}],limit:6}})})
+        .then(l=>Promise.all(l.filter(x=>x.document).map(async({document:{name,fields:f}})=>({
+          data:f.data.stringValue, loc:f.loc.stringValue, orar:f.orar.stringValue, plina:f.plin.booleanValue,
+          tel:(f.tel.arrayValue.values||[]).map(t=>t.mapValue.fields).map(t=>({nr:t.nr.stringValue,nume:t.nume?t.nume.stringValue:''})),
+          afis:await afisul(name.split('/').pop(),f.ver.integerValue).catch(()=>'')
+        })))).then(l=>{if(l.length){dinApp=l;arata()}}).catch(()=>{});
     }
   }
 
