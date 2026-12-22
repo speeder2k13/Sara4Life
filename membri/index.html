@@ -717,7 +717,10 @@ function drawTeam() {
   const potScoate = t => roluri[t.mail] !== 'Master' && (master || roluri[t.mail] === '');
   const bife = t => roluri[t.mail] !== '' ? '' : `<div class="bife" role="group" aria-label="Ce poate schimba ${esc(t.nume)}">${Object.entries(BIFE).map(([k, x]) => `<label><input type="checkbox" data-drept="${k}" data-cui="${esc(t.mail)}"${t[k] === true ? ' checked' : ''}>${x}</label>`).join('')}</div>`;
   const { drept, cui } = document.activeElement?.dataset || {};
-  $('el').innerHTML = team.map(t => `<div class="ech${bife(t) && ' cu'}"><div><b>${esc(t.nume)}</b>${roluri[t.mail] ? `<span class="rol">${roluri[t.mail]}</span>` : ''}<small>${esc(t.mail)}</small></div>${bife(t)}${potScoate(t) ? `<button class="b d" type="button" data-m="${esc(t.mail)}">Scoate</button>` : ''}</div>`).join('');
+  /* masterul primul, apoi administratorul, apoi ceilalți, alfabetic */
+  const loc = t => ({ Master:0, Administrator:1 })[roluri[t.mail]] ?? 2;
+  const lista = [...team].sort((a, b) => loc(a) - loc(b) || a.nume.localeCompare(b.nume, 'ro'));
+  $('el').innerHTML = lista.map(t => `<div class="ech${bife(t) && ' cu'}"><div><b>${esc(t.nume)}</b>${roluri[t.mail] ? `<span class="rol">${roluri[t.mail]}</span>` : ''}<small>${esc(t.mail)}</small></div>${bife(t)}${potScoate(t) ? `<button class="b d" type="button" data-m="${esc(t.mail)}">Scoate</button>` : ''}</div>`).join('');
   $('el').querySelectorAll('[data-drept]').forEach(b => {
     b.onchange = () => scrie(updateDoc(doc(db, 'membri', b.dataset.cui), { [b.dataset.drept]:b.checked }), e => e?.code === 'permission-denied' ? `Bifa nu s-a salvat. ${AFIS_REGULI}` : 'Bifa nu s-a salvat. Verifică internetul și încearcă din nou.');
     if (b.dataset.drept === drept && b.dataset.cui === cui) b.focus(); // lista se redesenează după fiecare bifă
