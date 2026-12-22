@@ -267,6 +267,22 @@ a{color:inherit}
 }
 @media(prefers-reduced-motion:reduce){.sl.on img{animation:none}.sl{transition:none}}
 
+/* campaign posters on the Sterilizări page, and the "new campaign" teaser on Acasă */
+.camps{margin-top:clamp(28px,5vh,48px)}
+.camps__title{font:800 clamp(22px,2vw,28px)/1.15 var(--display);letter-spacing:-.02em;margin:0 0 16px}
+.camps__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;align-items:start}
+.camp{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);box-shadow:0 18px 40px -30px rgba(0,0,0,.4)}
+.camp img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:var(--sand)}
+.camp__body{padding:16px 20px 20px}
+.camp__date{font:800 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.camp__loc{font:800 20px/1.2 var(--display);letter-spacing:-.02em;margin:4px 0 0}
+.camp__note{margin:6px 0 0;color:var(--soft);font-size:14.5px}
+.camp .full{display:inline-block;margin-top:8px;font:700 11px var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:6px;padding:3px 8px}
+.camps__empty{grid-column:1/-1;background:#fff;border-radius:28px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.camps__empty p{margin:0;max-width:56ch}
+.teaser__img{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:12px;flex:none}
+.teaser.is-camp .label{color:#fff;background:var(--red);padding:3px 8px;border-radius:6px;display:inline-block}
+
 /* short white veil for jumps from the menu, so a jump never plays the film */
 .veil{position:fixed;inset:0;z-index:45;background:#fff;opacity:0;pointer-events:none;transition:opacity .22s cubic-bezier(.65,0,.35,1)}
 .veil.on{opacity:1}
@@ -384,6 +400,7 @@ a{color:inherit}
           <div class="hero__cta"><a class="pill red" href="#ajuta">Donează</a><a class="pill line" href="#campanii">Cum mă înscriu</a></div>
         </div>
         <a class="teaser" data-out href="#noutati" id="teaser">
+          <img class="teaser__img" id="teaserImg" alt="" hidden>
           <div><span class="label" id="teaserDate">Ultima noutate</span><p id="teaserTitle">Vezi ce e nou la asociație</p></div>
           <span class="teaser__go" aria-hidden="true">→</span>
         </a>
@@ -435,6 +452,10 @@ a{color:inherit}
     <p class="label eyebrow" data-reveal>Sterilizări</p>
     <h2 class="display" id="camp-title" data-reveal style="--i:1">Cum ajungi la o campanie</h2>
     <p class="lead" data-reveal style="--i:2">Caravana medicală a adăpostului Smeura vine în localitățile din Olt și operează animalele pe loc. Locurile sunt limitate, așa că programarea se face din timp, la numărul din anunțul fiecărei campanii.</p>
+    <div class="camps" id="camps" aria-live="polite">
+      <h3 class="camps__title">Următoarele campanii</h3>
+      <div class="camps__grid" id="campsGrid"></div>
+    </div>
     <ol class="steps">
       <li data-reveal><b>Urmărești anunțul</b><span>Data, locul și numărul de programare le publicăm pe Facebook și aici, la Noutăți.</span></li>
       <li data-reveal style="--i:1"><b>Te programezi</b><span>După ce publicăm campania, suni sau scrii pe WhatsApp la numărul din anunț și primești indicațiile pentru ziua operației.</span></li>
@@ -890,7 +911,23 @@ a{color:inherit}
         `<div class="gz-don"><div class="gz-kick">Sprijină campaniile</div><h3>Fiecare donație ajută la o nouă campanie</h3><p>Donațiile se fac în siguranță prin WhyDonate.</p><a class="btn red" href="#ajuta">Donează</a></div>`;
       document.getElementById('gzRow').innerHTML=older.map(n=>`<article class="gz-item"><div class="gz-kick">${esc(n.categorie||'Noutăți')}</div><h3>${tt(n.titlu)}</h3><div class="gz-meta">${meta(n)}</div>${paras(n)}${link(n)}</article>`).join('');
       document.getElementById('gzAct').textContent=fd(d.actualizat)||fd(all[0].data);
-      const tz=all[0];document.getElementById('teaserDate').textContent='Ultima noutate · '+fd(tz.data);document.getElementById('teaserTitle').textContent=tz.titlu;
+      const tz=all[0], tEl=document.getElementById('teaser'), tImg=document.getElementById('teaserImg');
+      const next=cal[0];
+      if(next){
+        tEl.href='#campanii'; tEl.classList.add('is-camp');
+        document.getElementById('teaserDate').textContent='Campanie nouă';
+        document.getElementById('teaserTitle').textContent=sd(next.data,next.pana)+' · '+next.loc+(next.plina?' · listă plină':'');
+        if(next.afis){tImg.src=next.afis;tImg.hidden=false}else tImg.hidden=true;
+      } else {
+        tEl.href='#noutati'; tEl.classList.remove('is-camp'); tImg.hidden=true;
+        document.getElementById('teaserDate').textContent='Ultima noutate · '+fd(tz.data);
+        document.getElementById('teaserTitle').textContent=tz.titlu;
+      }
+      const cg=document.getElementById('campsGrid');
+      cg.innerHTML=cal.length?cal.map(c=>{
+        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${c.plina?'<span class="full">listă plină</span>':''}</div>`;
+        return c.afis?`<a class="camp" href="${esc(c.afis)}" target="_blank" rel="noopener"><img src="${esc(c.afis)}" alt="${esc(c.afis_alt||('Afișul campaniei de sterilizare din '+c.loc))}" loading="lazy">${body}</a>`:`<div class="camp">${body}</div>`;
+      }).join(''):`<div class="camps__empty"><p>Acum nu sunt campanii anunțate. Le anunțăm pe Facebook și aici, cu afișul fiecărei campanii și numărul pentru programări.</p><a class="pill red" href="${FB}">Urmărește-ne pe Facebook</a></div>`;
     };
     try{render(JSON.parse(document.getElementById('noutatiRezerva').textContent))}catch(err){}
     if(own(location.hostname)){
