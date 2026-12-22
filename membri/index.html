@@ -213,7 +213,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <div class="act"><button type="button" class="b d" id="knu">Nu mai vine</button><button type="button" class="b" data-close>Închide</button><button class="b p">Vine, confirmă</button></div></form></dialog>
 
 <dialog id="de" aria-labelledby="det"><h2 id="det">Echipa</h2><p class="info">Întâi creezi contul (e-mail și parolă) în Firebase, apoi adaugi aici același e-mail. Dacă îl scoți de aici, persoana nu mai vede nimic; dezactivează-i și contul din Firebase.</p>
-  <div id="el"></div><div id="ecf" hidden><p class="info bad" role="status" id="ecm"></p><div class="act"><button type="button" class="b" data-close>Închide</button><button type="button" class="b p" id="ecb">Trimite linkul</button></div></div><form id="fe"><label for="en">Nume</label><input id="en" maxlength="60" required><label for="ee">E-mail</label><input id="ee" type="email" maxlength="120" required>
+  <div id="el"></div><form id="fe"><label for="en">Nume</label><input id="en" maxlength="60" required><label for="ee">E-mail</label><input id="ee" type="email" maxlength="120" required>
   <p class="msg" id="emsg" role="alert"></p><div class="act"><button type="button" class="b" data-close>Închide</button><button class="b p">Salvează</button></div></form></dialog>
 
 <dialog id="dp" aria-labelledby="dpt"><h2 id="dpt">Setări</h2><p class="info" id="pcine"></p>
@@ -227,7 +227,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, sendEmailVerification, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, serverTimestamp, deleteField, FieldPath } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { xlsx } from "./xlsx.js?v=2";
 
@@ -279,17 +279,13 @@ onAuthStateChanged(auth, async u => {
   const mail = u.email.toLowerCase();
   try {
     const m = await voie('config', 'admin'), d = await getDoc(doc(db, 'membri', mail));
-    /* administratorul are drepturi abia după ce își confirmă e-mailul; după confirmare, cheia de acces trebuie reînnoită */
-    const rol = !m && d.exists() && await voie('rol', 'administrator', 'cine', mail);
-    if (rol && !u.emailVerified) await u.reload();
-    if (rol && u.emailVerified) await u.getIdToken(!(await u.getIdTokenResult()).claims.email_verified);
-    const a = rol && await voie('config', 'administrator');
+    const a = !m && d.exists() && await voie('config', 'administrator');
     if (s !== ses) return;
     master = m; admin = m || a;
     if (!d.exists() && !admin) throw { code:'echipa' };
     me = { mail, nume: d.exists() ? d.data().nume : 'Administrator' };
     $('app').hidden = false; sinc(); $('lm').textContent = ''; $('pw').value = '';
-    $('cine').textContent = me.nume; $('bech').hidden = !admin && !rol;
+    $('cine').textContent = me.nume; $('bech').hidden = !admin;
     start(); if (admin && !d.exists()) openTeam(mail);
   } catch (e) {
     if (s !== ses) return;
@@ -618,7 +614,6 @@ $('cdel').onclick = async () => {
 /* ---- echipa ---- */
 function openTeam(mail) {
   drawTeam(); $('en').value = ''; $('ee').value = mail || ''; $('emsg').textContent = mail ? 'Scrie numele tău, ca să apară la „Programat de”.' : '';
-  $('fe').hidden = !admin; $('ecf').hidden = admin; $('ecb').hidden = false; $('ecm').textContent = `Ești administrator, dar întâi trebuie să confirmi că adresa ${me.mail} e a ta. Apasă „Trimite linkul”, deschide mesajul primit și apasă pe link. Apoi reîncarcă pagina.`;
   $('de').showModal();
 }
 /* rolurile se află o dată pentru fiecare e-mail; dacă nu se pot citi, regulile tot opresc ce nu e voie */
@@ -626,16 +621,10 @@ const aflaRol = m => { roluri[m] = null; const r = roluri; Promise.all([voie('ro
 function drawTeam() {
   if (!me) return;
   team.forEach(t => { if (!(t.mail in roluri)) aflaRol(t.mail); });
-  const pot = t => admin && roluri[t.mail] !== 'Master' && (master || roluri[t.mail] === '');
+  const pot = t => roluri[t.mail] !== 'Master' && (master || roluri[t.mail] === '');
   $('el').innerHTML = team.map(t => `<div class="ech"><div><b>${esc(t.nume)}</b>${roluri[t.mail] ? `<span class="rol">${roluri[t.mail]}</span>` : ''}<small>${esc(t.mail)}</small></div>${pot(t) ? `<button class="b d" type="button" data-m="${esc(t.mail)}">Scoate</button>` : ''}</div>`).join('');
   $('el').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (confirm(`Scoți din echipă ${b.dataset.m}?`)) scrie(deleteDoc(doc(db, 'membri', b.dataset.m))); });
 }
-$('ecb').onclick = async () => {
-  $('ecb').disabled = true;
-  try { await sendEmailVerification(auth.currentUser); $('ecb').hidden = true; $('ecm').textContent = `Ți-am trimis un link la ${me.mail}. Apasă pe el, apoi întoarce-te aici și reîncarcă pagina. Uită-te și în Spam.`; }
-  catch (x) { $('ecm').textContent = x.code === 'auth/too-many-requests' ? 'Prea multe încercări. Așteaptă câteva minute.' : 'Mesajul nu s-a trimis. Verifică internetul și încearcă din nou.'; }
-  $('ecb').disabled = false;
-};
 $('bech').onclick = () => openTeam();
 $('fe').onsubmit = async e => { e.preventDefault(); const m = $('ee').value.trim().toLowerCase(), n = $('en').value.trim(); if (!n) return; if (!master && roluri[m]) { $('emsg').textContent = `Datele de ${roluri[m].toLowerCase()} le schimbă doar masterul.`; return; } try { await setDoc(doc(db, 'membri', m), { nume:n }); $('en').value = $('ee').value = ''; $('emsg').textContent = ''; curat($('fe')); } catch (x) { $('emsg').textContent = err(x); } };
 
