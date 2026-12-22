@@ -393,21 +393,32 @@ a{color:inherit}
 .camp .full{display:inline-block;margin-top:8px;font:700 11px var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:6px;padding:3px 8px}
 .camps__empty{grid-column:1/-1;background:#fff;border-radius:28px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .camps__empty p{margin:0;max-width:56ch}
+/* Sterilizări: poza cu ambulanța, pe fundal, în spatele titlului */
+#campanii{overflow:hidden;overflow:clip}
+.camp-head{--sus:clamp(120px,17vh,170px);position:relative;z-index:0;color:#fff;padding:clamp(150px,44vw,300px) 0 26px}
+.camp-bg{position:absolute;z-index:-2;top:calc(-1*var(--sus));left:50%;width:100vw;max-width:none;margin-left:-50vw;height:calc(100% + var(--sus));object-fit:cover;object-position:0 0;background:var(--ink)}
+.camp-head::before{content:"";position:absolute;z-index:-1;top:calc(-1*var(--sus));bottom:0;left:50%;width:100vw;margin-left:-50vw;background:linear-gradient(to top,rgba(20,18,19,.9) 0,rgba(20,18,19,.76) 250px,rgba(20,18,19,0) 400px)}
+.camp-head .eyebrow,.camp-head .lead{color:#fff}
+.camp-head .eyebrow{text-shadow:0 0 10px rgba(0,0,0,.75)}
+.camp-cap{margin:14px 0 0;font-size:13px;color:rgba(255,255,255,.8)}
 /* laptop: când e o campanie, afișul stă sus în dreapta, iar pașii unul sub altul, sub titlu */
 @media(min-width:1001px){
-  #campanii>.wrap:has(>.campwrap:not(.nocamp)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(420px,38%));grid-template-rows:repeat(3,auto) 1fr;column-gap:clamp(40px,5vw,72px)}
+  #campanii>.wrap:has(>.campwrap:not(.nocamp)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(420px,38%));grid-template-rows:auto 1fr;column-gap:clamp(40px,5vw,72px)}
   #campanii>.wrap:has(.camp+.camp){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   #campanii>.wrap:has(>.campwrap:not(.nocamp))>*{grid-column:1}
-  #campanii>.wrap:has(>.campwrap:not(.nocamp))>.lead{max-width:none}
+  #campanii>.wrap:has(>.campwrap:not(.nocamp))>.camp-head{grid-column:1/-1;grid-row:1}
+  .camp-head{padding-top:clamp(210px,18vw,300px)}
+  .camp-bg{object-position:0 15%}
+  .camp-head>:is(h2,.lead){max-width:min(60ch,56%)}
   #campanii>.wrap>.campwrap:not(.nocamp){display:contents}
   #campanii>.wrap:has(>.campwrap:not(.nocamp))>:is(.costs,.notes){grid-column:1/-1}
-  .campwrap:not(.nocamp) .camps{grid-column:2;grid-row:1/5}
-  .campwrap:not(.nocamp) .camps__title{font:700 11px/1.4 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 16px}
+  .campwrap:not(.nocamp) .camps{grid-column:2;grid-row:1/3;position:relative;z-index:1}
+  .campwrap:not(.nocamp) .camps__title{font:700 11px/1.4 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--red);background:#fff;border-radius:999px;padding:7px 14px;align-self:flex-start;margin:0 0 14px}
   .campwrap:not(.nocamp) .camps__grid{flex:none}
   .campwrap:not(.nocamp) .camps__grid:has(.camp+.camp){grid-template-columns:repeat(2,minmax(0,1fr))}
   .campwrap:not(.nocamp) .camp{height:auto}
   .campwrap:not(.nocamp) .camp img{max-height:none;height:auto;flex:none}
-  .campwrap:not(.nocamp) .steps{grid-column:1;grid-row:4;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;gap:12px;margin-top:28px}
+  .campwrap:not(.nocamp) .steps{grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;gap:12px;margin-top:28px}
   .campwrap:not(.nocamp) .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);border-radius:22px;padding:18px 24px}
   .campwrap:not(.nocamp) .steps li::before{grid-row:1/3;margin:3px 0 0}
   .campwrap:not(.nocamp) .steps b{margin-bottom:4px}
@@ -642,9 +653,13 @@ a{color:inherit}
 <div class="view" data-view="campanii" hidden>
 <section class="band sand" id="campanii" aria-labelledby="camp-title">
   <div class="wrap">
+    <div class="camp-head">
+    <img class="camp-bg" src="poze/ambulanta-beria.jpg" alt="Ambulanța veterinară Smeura la campania de sterilizare din Beria, comuna Oporelu" width="1536" height="1500">
     <p class="label eyebrow" data-reveal>Sterilizări</p>
     <h2 class="display" id="camp-title" data-reveal style="--i:1">Cum ajungi la o campanie</h2>
     <p class="lead" data-reveal style="--i:2">Caravana medicală a adăpostului Smeura vine în localitățile din Olt și operează animalele pe loc. Locurile sunt limitate, așa că programarea se face din timp, la numărul din anunțul fiecărei campanii.</p>
+    <p class="camp-cap" data-reveal style="--i:3">În imagine: campania din Beria, 3 decembrie 2026</p>
+    </div>
     <div class="campwrap" id="campwrap">
     <div class="camps" id="camps" aria-live="polite">
       <h3 class="camps__title">Următoarele campanii</h3>
@@ -1036,7 +1051,7 @@ a{color:inherit}
       <div data-reveal style="--i:3"><p class="label">Contact</p><ul><li><a href="https://www.facebook.com/profile.php?id=61585520395277">Facebook</a></li><li><a href="#noutati">Noutăți</a></li><li><a href="#contact">Oporelu, jud. Olt</a></li></ul></div>
     </div>
     <div class="wordmark-box" aria-hidden="true"><span class="wordmark" id="wordmark">Sara <b>4</b> life</span></div>
-    <div class="foot__legal"><span>© <span id="yr">2026</span> Asociația Sara 4 life – pentru oameni, pentru animale, pentru viață · Oporelu, jud. Olt</span><span>Imaginile din site sunt ilustrative.</span><a class="membri" href="membri/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Zona membrilor</a></div>
+    <div class="foot__legal"><span>© <span id="yr">2026</span> Asociația Sara 4 life – pentru oameni, pentru animale, pentru viață · Oporelu, jud. Olt</span><span>Imaginile din site sunt ilustrative, în afară de cele de la campanii.</span><a class="membri" href="membri/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Zona membrilor</a></div>
   </div>
 </footer>
 
