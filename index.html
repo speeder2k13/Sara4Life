@@ -253,8 +253,13 @@ a{color:inherit}
 .contact a:hover{transform:translateY(-3px)}
 .contact .label{color:var(--soft)}
 .contact strong{font:800 clamp(20px,1.8vw,26px)/1.2 var(--display);letter-spacing:-.02em}
-/* pe telefon rămân doar cele trei casete; poza și explicațiile apar numai pe laptop */
-.ct-pic,.contact small,.ct-go{display:none}
+/* pe telefon rămân doar cele trei casete, cu săgeți la cele care se apasă; poza și explicațiile apar numai pe laptop */
+.ct-pic,.contact small{display:none}
+@media(max-width:860px){
+  .contact a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px}
+  .contact a :is(.label,strong){grid-column:1}
+  .ct-go{display:grid;place-items:center;grid-column:2;grid-row:1/span 2;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);font-size:19px}
+}
 @media(min-width:861px){
   .view[data-view=contact]>#contact{padding-top:clamp(108px,14vh,136px);padding-bottom:clamp(40px,7vh,72px)}
   .ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);min-height:min(700px,calc(100svh - 200px))}
@@ -613,12 +618,15 @@ a{color:inherit}
 
 @media(max-width:1000px){.steps,.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.head,.two,.give.has-wd,.give__side,.foot__grid{grid-template-columns:minmax(0,1fr)}.head>p{justify-self:start}.tiles{grid-template-columns:minmax(0,1fr)}.tile__img{aspect-ratio:4/3}.notes,.contact,.facts{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.steps,.minis{grid-template-columns:minmax(0,1fr)}.qrcard{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){.steps,.minis{grid-template-columns:minmax(0,1fr)}}
+/* pe telefon codul QR nu se poate scana de pe același ecran, iar formularul cu cardul e chiar deasupra */
+@media(max-width:767px){.qrcard{display:none}}
 @media(hover:none){.pill:hover,.teaser:hover,.contact a:hover{transform:none}.tile:hover .tile__img img{transform:none}}
 @media(prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
 
 /* Noutăți: pagină în stil de ziar, cu fonturile și culorile site-ului */
 .gz{background:#fff}
+.view[data-view=noutati]>#noutati{padding-top:92px}
 .gz-top{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font:700 13px Montserrat,sans-serif;color:#1a1a1a;border-bottom:1px solid #1a1a1a;padding-bottom:8px}
 .gz-top a{color:#1a1a1a;padding:14px 0;margin:-14px 0}
 .gz-mast{display:flex;align-items:center;justify-content:center;gap:16px;padding:18px 0 12px;border-bottom:4px double #1a1a1a}
@@ -631,7 +639,6 @@ a{color:inherit}
 .gz-side{grid-column:2;grid-row:1/span 2;align-self:stretch;padding-left:30px;border-left:1px solid #1a1a1a}
 [id^="n-"]{scroll-margin-top:110px}
 .gz-kick{font:800 12px Montserrat,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
-.gz-lead h3{font-size:clamp(30px,4.2vw,48px);line-height:1.05;margin-bottom:12px}
 .gz-deck{font-size:19px;color:var(--soft);margin-bottom:14px}
 .gz-meta{font:700 13px Montserrat,sans-serif;color:var(--soft);border-top:1px solid #d6d6da;border-bottom:1px solid #d6d6da;padding:7px 0;margin:0 0 16px}
 .gz figure{margin:0 0 16px}
@@ -670,6 +677,7 @@ a{color:inherit}
 
 .gz h2,.gz h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
 .gz h3{font-size:22px;margin-bottom:6px}
+.gz .gz-lead h3{font-size:clamp(30px,2.7vw,44px);line-height:1.05}
 .gz p{margin:0 0 12px}
 .gz .small{font-size:14px;color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s var(--out),background .2s}
@@ -1039,10 +1047,10 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
       "categorie": "Campanii de sterilizare",
       "localitate": "Oporelu",
       "titlu": "Campanie de sterilizare la Oporelu, joi 3 decembrie",
-      "subtitlu": "Mai sunt câteva locuri libere. Se pot înscrie și cei fără programare, cu un telefon sau un mesaj.",
+      "subtitlu": "Mai sunt câteva locuri libere. Se pot înscrie și cei fără programare, la telefon.",
       "rezumat": [
         "Joi, 3 decembrie, are loc o campanie de sterilizare în Oporelu. Mai sunt câteva locuri libere și ne dorim să fie folosite toate.",
-        "Pentru înscriere sunați sau trimiteți un mesaj la 0766 546 984 și spuneți că nu aveți programare. Locația exactă o primiți la înscriere.",
+        "Înscrierea se face la telefon, chiar dacă nu aveți programare. Locația exactă o primiți la înscriere.",
         "Afară este foarte frig. După operație, animalul trebuie ținut la loc cald cel puțin 3 zile, cât ia antibioticul. Nu trebuie neapărat în casă: un șopron cu paie sau camera centralei, unde temperatura e peste 0 grade, pot fi suficiente."
       ],
       "link": "https://www.facebook.com/profile.php?id=61585520395277"
