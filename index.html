@@ -1526,7 +1526,7 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
         (next.nota?String(next.nota).replace(/[.\s]*$/,'. '):'')+(next.plina?'Toate locurile sunt ocupate.':'Programările se fac la numerele din anunțul campaniei.'),'Vezi campania',next.afis,next.plina);
       else nl(nh(tz),'Ultima noutate',fd(tz.data),tz.titlu,tz.subtitlu||'','Citește știrea');
       if(next&&!multe&&next.din&&!next.plina) nlEl.querySelector('.news__deck').innerHTML=`<b>Programările încep din ${esc(next.din)}</b>, la numerele din anunțul campaniei.`;
-      document.getElementById('newsMore').innerHTML=`<h3>Noutăți</h3><ul>${all.slice(0,3).map(n=>`<li><a href="${nh(n)}"><small>${fd(n.data)}</small>${tt(n.titlu)}</a></li>`).join('')}</ul><a class="news__all" href="#noutati">Toate noutățile →</a>`;
+      document.getElementById('newsMore').innerHTML=`<h3>Din activitatea noastră</h3><ul>${all.slice(next?0:1,next?3:4).map(n=>`<li><a href="${nh(n)}"><small>${fd(n.data)}</small>${tt(n.titlu)}</a></li>`).join('')}</ul><a class="news__all" href="#noutati">Toate noutățile →</a>`;
       const cg=document.getElementById('campsGrid');
       document.getElementById('campwrap').classList.toggle('nocamp',!cal.length);
       cg.classList.toggle('multe',multe);cg.classList.toggle('trei',cal.length>2);
