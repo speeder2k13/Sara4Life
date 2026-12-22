@@ -139,6 +139,7 @@
     { "data": "2026-11-27", "loc": "Slatina", "plina": true },
     { "data": "2026-12-03", "loc": "Oporelu" },
     { "data": "2026-12-07", "pana": "2026-12-11", "loc": "Slatina", "plina": true },
-    { "data": "2026-12-16", "loc": "Călărași (Dolj)" }
+    { "data": "2026-12-16", "loc": "Călărași (Dolj)" },
+    { "data": "xxx", "loc": "xxx", "nota": "Afiș de probă", "afis": "afise/afis-proba.jpg", "afis_alt": "Afiș de probă, fără dată și fără loc" }
   ]
 }
