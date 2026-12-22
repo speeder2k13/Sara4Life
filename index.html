@@ -852,11 +852,12 @@ a{color:inherit}
    "categorie": "Anunț important",
    "localitate": "Slatina",
    "tip": "anunt",
+   "sus": true,
    "titlu": "Regulă nouă pentru înscrierile cu multe animale",
    "rezumat": [
     "La campania din 27 noiembrie de la Slatina, câteva persoane au înscris multe animale și nu au mai venit. Locurile blocate astfel s-au pierdut, deși alți oameni care chiar aveau nevoie fuseseră refuzați.",
     "De acum, persoanele pe care organizatorii nu le cunosc se pot înscrie cu cel mult 3–4 animale. Cei care au venit serioși la campaniile trecute se pot înscrie în continuare cu oricâte animale.",
-    "Ne vedem la campaniile din decembrie. Sterilizați și nu abandonați!"
+    "Sterilizați și nu abandonați!"
    ],
    "link": "https://www.facebook.com/profile.php?id=61585520395277"
   },
@@ -1242,7 +1243,9 @@ a{color:inherit}
       if(!all.length) return;
       const lead=all.find(n=>n.principal)||all.find(n=>n.tip!=='anunt')||all[0];
       const rest=all.filter(n=>n!==lead);
-      const notices=rest.filter(n=>n.tip==='anunt').slice(0,1);
+      const anunturi=rest.filter(n=>n.tip==='anunt');
+      const sus=anunturi.find(n=>n.sus); // "sus": true în noutati.json ridică anunțul deasupra știrii din coloana din dreapta
+      const notices=[sus||anunturi[0]].filter(Boolean);
       const others=rest.filter(n=>!notices.includes(n));
       const briefs=others.slice(0,1), older=others.slice(1);
       document.getElementById('gzLead').innerHTML=
@@ -1252,9 +1255,10 @@ a{color:inherit}
         (lead.imagine?`<figure><img src="${esc(lead.imagine)}" alt="${esc(lead.alt||'')}" loading="lazy">${lead.legenda?`<figcaption>${esc(lead.legenda)}</figcaption>`:''}</figure>`:'')+
         `<div class="gz-cols">${paras(lead)}</div>${link(lead)}`;
       const cal=(d.calendar||[]).filter(c=>(c.pana||c.data)>=today).sort((a,b)=>String(a.data).localeCompare(String(b.data)));
+      const briefHtml=briefs.map(n=>`<div class="gz-brief" id="n-${esc(n.id)}"><div class="gz-kick">${esc(n.categorie||'Pe scurt')}</div><h3>${tt(n.titlu)}</h3>${paras(n)}${link(n)}</div>`).join('');
+      const noticeHtml=notices.map(n=>`<div class="gz-notice" id="n-${esc(n.id)}"><div class="gz-kick">${esc(n.categorie||'Anunț important')}</div><h3>${tt(n.titlu)}</h3>${paras(n)}</div>`).join('');
       document.getElementById('gzSide').innerHTML=
-        briefs.map(n=>`<div class="gz-brief" id="n-${esc(n.id)}"><div class="gz-kick">${esc(n.categorie||'Pe scurt')}</div><h3>${tt(n.titlu)}</h3>${paras(n)}${link(n)}</div>`).join('')+
-        notices.map(n=>`<div class="gz-notice" id="n-${esc(n.id)}"><div class="gz-kick">${esc(n.categorie||'Anunț important')}</div><h3>${tt(n.titlu)}</h3>${paras(n)}</div>`).join('')+
+        (sus?[noticeHtml,briefHtml]:[briefHtml,noticeHtml]).join('')+
         `<div class="gz-cal"><div class="gz-kick" style="color:#ff5a66">Calendar</div><h3>Următoarele campanii</h3>`+
         (cal.length?`<ul>${cal.map(c=>`<li><span class="d">${esc(sd(c.data,c.pana))}</span><span>${esc(c.loc)}${c.plina?'<span class="full">listă plină</span>':''}${c.nota?' · '+esc(c.nota):''}</span></li>`).join('')}</ul>`:`<p style="margin:0">Datele următoarelor campanii le anunțăm pe Facebook.</p>`)+
         `<p>Programările se fac la numerele din anunțul fiecărei campanii.</p></div>`+
