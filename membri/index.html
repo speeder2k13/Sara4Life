@@ -214,6 +214,11 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 <dialog id="dl" aria-labelledby="dlt" aria-describedby="dlp"><h2 id="dlt"></h2><p id="dlp" style="margin:14px 0 0"></p>
   <div class="act" style="flex-direction:column"><button type="button" class="b p" id="ltot"></button><button type="button" class="b" id="lales"></button><button type="button" class="lnk" data-close>Renunță</button></div></dialog>
 
+<dialog id="dt" aria-labelledby="dtt" aria-describedby="dtp"><h2 id="dtt">Printează lista</h2>
+  <p id="dtp" style="margin:14px 0 0">Apasă butonul de mai jos. Se deschide meniul telefonului: caută în el rândul cu imprimanta <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg> și apasă pe el.</p>
+  <p class="info">Dacă nu se vede, trage meniul în sus.</p><p class="msg" id="tm" role="alert"></p>
+  <div class="act" style="flex-direction:column"><button type="button" class="b p" id="tda" aria-live="polite"></button><button type="button" class="lnk" data-close>Închide</button></div></dialog>
+
 <dialog id="dc" aria-labelledby="dct"><form id="fc"><h2 id="dct"></h2>
   <label for="cdata">Data campaniei</label><input id="cdata" type="date" required>
   <label for="cloc">Localitatea</label><input id="cloc" maxlength="120" required>
@@ -699,7 +704,24 @@ function scoate(intrebare, fa) {
   $('ltot').onclick = () => { $('dl').close(); tot(); fa(); }; $('lales').onclick = () => { $('dl').close(); fa(); };
   $('dl').showModal();
 }
-$('bprint').onclick = () => scoate('Ce printezi?', () => window.print());
+/* În aplicația de pe ecranul iPhone-ului sau iPad-ului, window.print() nu face nimic. Acolo lista se face PDF chiar pe telefon și se printează din meniul de partajare.
+   Meniul se deschide doar imediat după o apăsare, de aceea PDF-ul se pregătește întâi, apoi se apasă butonul din fereastră. */
+const faraPrint = () => navigator.standalone === true && navigator.maxTouchPoints > 1;
+let foaieT = null, foaieNr = 0;
+$('bprint').onclick = () => scoate('Ce printezi?', () => faraPrint() ? printTelefon() : window.print());
+async function printTelefon() {
+  const c = cur(), nr = ++foaieNr, b = $('tda'); foaieT = null; b.disabled = true; b.textContent = 'Se pregătește lista…'; $('tm').textContent = ''; $('dt').showModal();
+  try {
+    const f = await (await import('./lista.js?v=1')).pdf($('pr')); if (nr !== foaieNr) return;
+    foaieT = new File([f], `Lista ${c.data} ${plain(c.loc).replace(/[^a-z0-9]+/g, '-')}.pdf`, { type:f.type }); b.disabled = false; b.textContent = 'Deschide meniul de printare'; b.focus();
+  } catch (e) { console.error(e); if (nr === foaieNr) { b.textContent = 'Deschide meniul de printare'; $('tm').textContent = 'Lista nu s-a putut pregăti. Verifică internetul, închide și încearcă din nou.'; } }
+}
+$('tda').onclick = async () => {
+  const f = foaieT; if (!f) return;
+  if (!navigator.canShare?.({ files:[f] })) return descarca(f);
+  try { await navigator.share({ files:[f] }); $('dt').close(); } catch (e) { if (e.name !== 'AbortError') { console.error(e); $('tm').textContent = 'Meniul nu s-a deschis. Mai apasă o dată.'; } }
+};
+$('dt').addEventListener('close', () => { foaieNr++; foaieT = null; });
 $('bxls').onclick = () => scoate('Ce pui în Excel?', () => {
   const c = cur(), x = calc(c), f = $('flt'), v = peFoaie(x), s = k => v.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + me.nume, f.value && f.selectedOptions[0].text].filter(Boolean).join(', ');
   const t = [[`Sara 4 life · ${unde(c)}, ${zi(c.data)}`], [`Total animale: ${s('k')} (câini: ${s('caini')}, pisici: ${s('pisici')})${doar ? ` · Doar: ${doar}` : ''}`], [], ['Nr.', 'Nume', 'Total animale', 'Câini', 'Pisici', 'Localitate', 'Telefon', 'Programat de', 'Comentarii', 'Stare', 'Au loc', 'Fără loc'],
