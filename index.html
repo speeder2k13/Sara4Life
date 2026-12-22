@@ -230,6 +230,24 @@ a{color:inherit}
 .contact a:hover{transform:translateY(-3px)}
 .contact .label{color:var(--mist)}
 .contact strong{font:800 clamp(20px,1.8vw,26px)/1.2 var(--display);letter-spacing:-.02em}
+/* pe telefon rămân doar cele trei casete; poza și explicațiile apar numai pe laptop */
+.ct-pic,.contact small,.ct-go{display:none}
+@media(min-width:861px){
+  .view[data-view=contact]>#contact{padding-top:clamp(108px,14vh,136px);padding-bottom:clamp(40px,7vh,72px)}
+  .ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);min-height:min(700px,calc(100svh - 200px))}
+  .ct-main{display:flex;flex-direction:column;justify-content:center}
+  .contact{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:clamp(22px,4vh,40px)}
+  .contact a,.contact div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;row-gap:4px;align-items:center;padding:20px 24px 20px 28px}
+  .contact .label,.contact strong,.contact small{grid-column:1}
+  .contact small{display:block;font:400 15px/1.5 var(--sans);color:var(--soft)}
+  .ct-go{display:grid;place-items:center;grid-column:2;grid-row:1/span 3;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);font-size:20px}
+  .contact .ct-fb{background:var(--red);color:#fff;transition:transform .3s var(--out),background .2s}
+  .contact .ct-fb:hover{background:var(--red2)}
+  .contact .ct-fb :is(.label,small){color:#fff}
+  .ct-fb .ct-go{color:var(--red)}
+  .ct-pic{display:block;position:relative;margin:0}
+  .ct-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% 45%;border-radius:28px;background:var(--sand)}
+}
 
 /* footer */
 .foot{background:var(--ink);color:#fff;padding:clamp(64px,10vh,120px) 0 28px;overflow:hidden}
@@ -945,13 +963,18 @@ a{color:inherit}
 <div class="view" data-view="contact" hidden>
 <section class="band" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <p class="label eyebrow" data-reveal>Contact</p>
-    <h2 class="display" id="contact-title" data-reveal style="--i:1">Scrie-ne pe <span class="r">Facebook</span></h2>
-    <p class="lead" data-reveal style="--i:2">Pentru orice întrebare, scrie-ne pe pagina de Facebook. Acolo anunțăm și campaniile de sterilizare.</p>
-    <div class="contact">
-      <a href="https://www.facebook.com/profile.php?id=61585520395277" data-reveal><span class="label">Întrebări</span><strong>Mesaj pe Facebook</strong></a>
-      <div data-reveal style="--i:1"><span class="label">Adresa</span><strong>Principala, Oporelu, jud. Olt</strong></div>
-      <a href="#noutati" data-reveal style="--i:2"><span class="label">Programări la sterilizare</span><strong>La numărul din anunțul campaniei</strong></a>
+    <div class="ct">
+      <div class="ct-main">
+        <p class="label eyebrow" data-reveal>Contact</p>
+        <h2 class="display" id="contact-title" data-reveal style="--i:1">Scrie-ne pe <span class="r">Facebook</span></h2>
+        <p class="lead" data-reveal style="--i:2">Pentru orice întrebare, scrie-ne pe pagina de Facebook. Acolo anunțăm și campaniile de sterilizare.</p>
+        <div class="contact">
+          <a class="ct-fb" href="https://www.facebook.com/profile.php?id=61585520395277" data-reveal><span class="label">Întrebări</span><strong>Mesaj pe Facebook</strong><small>Despre campanii, foster, adopții sau donații.</small><span class="ct-go" aria-hidden="true">→</span></a>
+          <div data-reveal style="--i:1"><span class="label">Adresa</span><strong>Principala, Oporelu, jud. Olt</strong><small>Aici e sediul asociației. Nu avem adăpost.</small></div>
+          <a href="#noutati" data-reveal style="--i:2"><span class="label">Programări la sterilizare</span><strong>La numărul din anunțul campaniei</strong><small>Suni după ce campania e anunțată. Vezi anunțurile în Noutăți.</small><span class="ct-go" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="ct-pic" data-reveal style="--i:2"><img id="ctImg" alt="Un pisoi alb-negru ținut în palme (imagine ilustrativă)" width="1600" height="900"></figure>
     </div>
   </div>
 </section>
@@ -1043,6 +1066,7 @@ a{color:inherit}
   menuBtn.addEventListener('click', () => { const o = links.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
   const fosterImg = document.getElementById('ph-foster'); if (fosterImg) document.getElementById('adoptImg').src = fosterImg.src;
   const sterilImg = document.getElementById('ph-steril'); if (sterilImg) document.getElementById('abImg').src = sterilImg.src;
+  const donImg = document.getElementById('ph-don'); if (donImg) document.getElementById('ctImg').src = donImg.src;
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // ---------- reveals ----------
