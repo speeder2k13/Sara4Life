@@ -294,6 +294,28 @@ a{color:inherit}
 .teaser__img{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:12px;flex:none}
 .teaser.is-camp .label{color:#fff;background:var(--red);padding:3px 8px;border-radius:6px;display:inline-block}
 
+/* what a sterilization costs (Despre noi) */
+.fact b .r{font:inherit;color:var(--red)}
+.fact a{color:var(--red2);font-weight:700;text-decoration:none}
+.fact a:hover{text-decoration:underline}
+.costs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:clamp(48px,8vh,88px);padding-top:clamp(32px,5vh,48px);border-top:1px solid var(--line);scroll-margin-top:110px}
+.costs h3.display{font-size:clamp(30px,3.2vw,48px);margin:0 0 16px}
+.costs__intro p:last-child{color:var(--soft);font-size:17px;margin:0}
+.costs__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.costs__list,.costs__who{border-radius:28px;padding:24px 26px}
+.costs__list{background:var(--sand)}
+.costs__who{background:var(--ink);color:#fff}
+.costs__who .label{color:#ff5a66;margin:0 0 6px}
+.costs__who p{margin:0;font-size:15.5px;opacity:.92}
+.costs__who .pill{margin-top:20px}
+.costs__list .label{color:var(--red);margin:0 0 10px}
+.costs__list ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.costs__list li{padding:11px 0;border-top:1px solid #dcdce0;font-weight:600;display:flex;gap:10px;align-items:baseline}
+.costs__list li:first-child{border-top:0}
+.costs__list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);transform:translateY(-2px)}
+@media(max-width:1000px){.costs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.costs__body{grid-template-columns:minmax(0,1fr)}}
+
 /* short white veil for jumps from the menu, so a jump never plays the film */
 .veil{position:fixed;inset:0;z-index:45;background:#fff;opacity:0;pointer-events:none;transition:opacity .22s cubic-bezier(.65,0,.35,1)}
 .veil.on{opacity:1}
@@ -523,8 +545,35 @@ a{color:inherit}
     </div>
     <div class="facts">
       <div class="fact" data-reveal><b>120</b><span>animale operate la o campanie de echipa Smeura</span></div>
-      <div class="fact" data-reveal style="--i:1"><b>0 <span class="r">lei</span></b><span>plătește stăpânul pentru sterilizare</span></div>
+      <div class="fact" data-reveal style="--i:1"><b>0 <span class="r">lei</span></b><span>plătește stăpânul. <a href="#costuri">Dar sterilizarea costă →</a></span></div>
       <div class="fact" data-reveal style="--i:2"><b>100%</b><span>din donație ajunge la cauză: formularul WhyDonate e gratuit</span></div>
+    </div>
+    <div class="costs" id="costuri">
+      <div class="costs__intro" data-reveal>
+        <p class="label eyebrow">Ce costă o sterilizare</p>
+        <h3 class="display">Fără costuri pentru tine.<br><span class="r">Dar nu gratuit.</span></h3>
+        <p>O sterilizare e gratuită doar pentru stăpânul animalului. Pentru cei care o fac posibilă, are un cost real. De aceea, în loc de „sterilizări gratuite”, le spunem <b>sterilizări finanțate, fără costuri pentru tine</b>.</p>
+      </div>
+      <div class="costs__body">
+        <div class="costs__list" data-reveal style="--i:1">
+          <p class="label">Ce se plătește la fiecare operație</p>
+          <ul>
+            <li>Anestezia</li>
+            <li>Medicamentele</li>
+            <li>Firele de sutură și materialele sanitare</li>
+            <li>Instrumentele și sterilizarea lor</li>
+            <li>Curentul și transportul echipei</li>
+            <li>Munca și pregătirea medicilor veterinari</li>
+          </ul>
+        </div>
+        <div class="costs__who" data-reveal style="--i:2">
+          <p class="label">Cine plătește</p>
+          <p>Donatori, asociații, sponsori, primării și, de multe ori, chiar medicii veterinari, care renunță la o parte din câștigul lor.</p>
+          <p class="label" style="margin-top:18px">Te rugăm</p>
+          <p>Campaniile sunt pentru oamenii care își iubesc animalele, dar nu își permit operația. Dacă poți plăti sterilizarea la un cabinet veterinar, fă-o, ca locul din campanie să rămână cuiva care chiar are nevoie.</p>
+          <a class="pill red" href="#ajuta">Donează pentru o campanie</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
