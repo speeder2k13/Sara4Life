@@ -27,7 +27,7 @@ h1,h2{font-family:var(--h);font-weight:800;letter-spacing:-.02em;line-height:1.1
 header{background:#fff;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 header img{height:46px}header strong{font:800 20px var(--h);margin-right:auto}
-#cine{color:var(--soft);font-size:14px}
+#cine{color:var(--soft);font-size:14px}header nav{display:flex;gap:8px}header a.b{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}.ing{display:none}
 #login{max-width:400px;margin:7vh auto;background:#fff;border-radius:24px;padding:30px 26px}
 #login img{height:130px;display:block;margin:0 auto 18px}#login h1{font-size:26px;text-align:center}
 label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}
@@ -90,7 +90,7 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
 .b[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .txt{background:var(--bg);border-radius:12px;padding:11px 14px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media screen and (max-width:800px){
- #cine{order:9;width:100%}.sum{padding:12px 14px}.rest{font-size:15px}.tab{flex:1 1 140px}
+ header nav{width:100%}header nav .b{flex:1 1 auto;padding:6px 8px;font-size:15px}.lat{display:none}.ing{display:inline}.sum{padding:12px 14px}.rest{font-size:15px}.tab{flex:1 1 140px}
  .tools{display:grid;grid-template-columns:1fr 1fr}.tools .b.p,.tools input{grid-column:1/-1}.tools .b.p{min-height:48px}.tools select{width:100%}
  #list table,#list tbody{display:block}
  #list thead{display:block}#list thead tr{display:grid;grid-template-columns:30px 1fr 76px 62px;gap:0 8px;padding:0 8px 0 12px}#list th{display:none;padding:0}#list th.h0,#list th.h1,#list th.h2{display:block}#list th.h2{text-align:center}
@@ -130,7 +130,7 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
 
 <div id="app" hidden>
   <header><div class="wrap"><img src="logo.svg" alt=""><strong>Înscrieri</strong><span id="cine"></span>
-    <button class="b" id="bech" hidden>Echipa</button><button class="b" id="bout">Ieși</button></div></header>
+    <nav><a class="b" href="ghid.html"><span class="lat">Cum se folosește</span><span class="ing">Ghid</span></a><button class="b" id="bset">Setări</button><button class="b" id="bech" hidden>Echipa</button><button class="b" id="bout">Ieși</button></nav></div></header>
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
     <section id="camp" hidden>
@@ -144,7 +144,6 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
     </section>
     <div id="gol" class="gol" hidden></div>
     <details id="trecute" hidden style="margin:26px 0"><summary style="padding:12px 0;font-weight:700">Campanii trecute</summary><div class="tabs" id="tabs2"></div></details>
-    <p style="margin:22px 0"><a class="lnk" href="ghid.html">Cum se folosește aplicația</a></p>
   </div>
 </div>
 
@@ -192,9 +191,18 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
   <div id="el"></div><form id="fe"><label for="en">Nume</label><input id="en" maxlength="60" required><label for="ee">E-mail</label><input id="ee" type="email" maxlength="120" required>
   <p class="msg" id="emsg" role="alert"></p><div class="act"><button type="button" class="b" data-close>Închide</button><button class="b p">Salvează</button></div></form></dialog>
 
+<dialog id="dp" aria-labelledby="dpt"><h2 id="dpt">Setări</h2><p class="info" id="pcine"></p>
+  <form id="fp"><h3 style="margin:20px 0 0;font:800 18px var(--h)">Schimbă parola</h3><input type="email" id="pmail" autocomplete="username" hidden>
+  <label for="pv">Parola de acum</label><input id="pv" type="password" autocomplete="current-password" required>
+  <label for="pn">Parola nouă (cel puțin 8 caractere)</label><input id="pn" type="password" autocomplete="new-password" minlength="8" maxlength="200" required>
+  <label for="pn2">Parola nouă, încă o dată</label><input id="pn2" type="password" autocomplete="new-password" maxlength="200" required>
+  <p class="msg" id="pm" role="alert"></p><p class="info" id="pok" role="status" hidden></p>
+  <button type="button" class="lnk" id="puit">Nu mai știu parola de acum</button>
+  <div class="act"><button type="button" class="b" data-close>Închide</button><button class="b p">Schimbă parola</button></div></form></dialog>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, onSnapshot, serverTimestamp, deleteField, FieldPath } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { xlsx } from "./xlsx.js";
 
@@ -270,6 +278,27 @@ $('uitat').onclick = async () => {
 };
 $('retry').onclick = () => location.reload();
 $('bout').onclick = () => signOut(auth);
+
+/* ---- setări: fiecare își schimbă singur parola ---- */
+$('bset').onclick = () => { $('fp').reset(); $('pmail').value = me.mail; $('pcine').textContent = `${me.nume}, ${me.mail}`; $('pm').textContent = ''; $('pok').hidden = true; $('dp').showModal(); };
+$('fp').onsubmit = async e => {
+  e.preventDefault(); const v = $('pv').value, n = $('pn').value, m = $('pm'), b = $('fp').querySelector('.p'); m.textContent = ''; $('pok').hidden = true;
+  if (n !== $('pn2').value) { m.textContent = 'Cele două parole noi nu sunt la fel.'; $('pn2').focus(); return; }
+  if (n === v) { m.textContent = 'Parola nouă e la fel cu cea de acum.'; $('pn').focus(); return; }
+  b.disabled = true;
+  try {
+    await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(auth.currentUser.email, v)); await updatePassword(auth.currentUser, n);
+    $('fp').reset(); $('pok').textContent = 'Parola a fost schimbată. Pe celelalte telefoane sau calculatoare intri din nou, cu parola nouă.'; $('pok').hidden = false;
+  } catch (x) {
+    console.error(x.code); m.textContent = { 'auth/wrong-password':'Parola de acum e greșită.', 'auth/invalid-credential':'Parola de acum e greșită.', 'auth/too-many-requests':'Prea multe încercări. Așteaptă câteva minute.', 'auth/network-request-failed':'Nu ai internet. Parola nu s-a schimbat.', 'auth/weak-password':'Parola nouă e prea simplă. Alege una mai lungă.', 'auth/password-does-not-meet-requirements':'Parola nouă e prea simplă. Alege una mai lungă, cu litere mari, mici și cifre.' }[x.code] || 'Parola nu s-a schimbat. Încearcă din nou.';
+  }
+  b.disabled = false;
+};
+$('puit').onclick = async () => {
+  $('pok').hidden = true; $('pm').textContent = '';
+  try { await sendPasswordResetEmail(auth, me.mail); $('pok').hidden = false; $('pok').textContent = `Ți-am trimis la ${me.mail} un link de unde îți alegi altă parolă. Uită-te și în Spam.`; }
+  catch (x) { $('pm').textContent = x.code === 'auth/too-many-requests' ? 'Prea multe încercări. Așteaptă câteva minute.' : 'Mesajul nu s-a trimis. Verifică internetul și încearcă din nou.'; }
+};
 
 /* ---- date ---- */
 function stop() { off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; sel = null; me = null; admin = false; document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
