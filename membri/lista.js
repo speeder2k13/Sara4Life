@@ -1,7 +1,7 @@
 /* Lista de print ca PDF (A4 în picioare), făcută pe telefon, din tabelul pregătit pentru print (#pr), deci cu același conținut.
    E pentru aplicația de pe ecranul iPhone-ului și iPad-ului: acolo window.print() nu face nimic, dar meniul de partajare știe să printeze un PDF. */
 const L = 1654, H = 2339, PT = L / 595.28, M = 60, JOS = H - M - 34, FONT = '"Open Sans",Arial,sans-serif';
-const T = 10 * PT, RAND = 13.5 * PT, PX = 9, PY = 8; // mărimea textului, înălțimea unui rând, marginile celulei
+const PX = 9, PY = 6; // marginile celulei
 
 export async function pdf(pr) {
   await Promise.all([400, 700].map(g => document.fonts?.load(`${g} 20px "Open Sans"`, 'aăîșț'))).catch(() => {});
@@ -10,39 +10,26 @@ export async function pdf(pr) {
   const font = (gros, m = T) => { g.font = `${gros ? 700 : 400} ${m}px ${FONT}`; };
   const lat = s => g.measureText(s).width;
 
-  /* celulele din tabel */
-  const celula = (td, cap) => {
-    const tip = [...td.querySelectorAll('.tipuri span')].map(s => s.textContent.trim()), inc = td.querySelector('.inc');
-    return { linii:tip.length ? tip : [td.textContent.replace(/\s+/g, ' ').trim().replace(/ (?=\u25C6$)|(?<=\bora) (?=\d)/g, '\u00A0')], gros:cap || td.matches('.n') || !!td.querySelector('b'), m:cap ? 9 * PT : td.querySelector('b') ? 12 * PT : T,
+  const latime = L - 2 * M, suma = a => a.reduce((n, x) => n + x, 0);
+  let T, RAND, w, kap, sus, pagini; // T: mărimea scrisului, RAND: înălțimea unui rând de text, w: lățimea coloanelor
+
+  /* celulele din tabel; coloanele: 0 nr., 1 nume, 2 total, 3 câini, 4 pisici, 5 localitate, 6 telefon, 7 programat de, 8 comentarii */
+  const celula = (td, j, cap) => {
+    const inc = td.querySelector('.inc');
+    return { text:td.textContent.replace(/\s+/g, ' ').trim().replace(/ (?=\u25C6$)/, '\u00A0'), gros:cap || td.matches('.n') || !!td.querySelector('b'), m:T * (cap ? 9 / 11 : td.querySelector('b') ? 12.5 / 11 : j === 8 ? 10 / 11 : 1),
       mijloc:cap || td.matches('.m'), inc:inc ? inc.textContent.trim() : '' };
   };
-  const cap = [...pr.querySelectorAll('thead th')].map(c => celula(c, true));
-  const rand = [...pr.querySelectorAll('tbody tr')].map(r => [...r.cells].map(c => celula(c)));
 
-  /* lățimea coloanelor: întâi cât le trebuie; dacă nu încap, se strâng doar cele cu text lung */
-  const masoara = (c, bucati) => { font(c.gros, c.m); return Math.max(0, ...bucati.map(lat)) + 2 * PX + (c.inc ? 12 : 0); };
-  const vrea = cap.map((_, j) => Math.max(masoara(cap[j], cap[j].linii[0].split(' ')), ...rand.map(r => masoara(r[j], r[j].linii))) + 2);
-  const latime = L - 2 * M, suma = a => a.reduce((n, x) => n + x, 0), w = [...vrea];
-  /* întâi comentariile, apoi numele, localitatea și „programat de”, apoi iar comentariile */
-  for (const [col, minim] of [[[7], 380], [[6], 170], [[1, 4], 230], [[7], 260]]) {
-    const prea = suma(w) - latime, loc = col.map(j => Math.max(0, w[j] - minim)), tot = suma(loc); if (prea <= 0 || !tot) continue;
-    col.forEach((j, i) => { w[j] -= loc[i] * Math.min(1, prea / tot); });
-  }
-  if (suma(w) > latime) { const k = latime / suma(w); w.forEach((_, j) => { w[j] *= k; }); }
-
-  /* textul lung trece pe rândul următor (ora și semnul ◆ rămân lipite de ce au lângă); un cuvânt mai lat decât coloana se taie în bucăți */
+  /* textul lung trece pe rândul următor (semnul ◆ rămâne lipit de ce are lângă); un cuvânt mai lat decât coloana se taie în bucăți */
   const rupe = (c, max) => {
-    font(c.gros, c.m); const out = [];
-    for (const l of c.linii) {
-      let a = '';
-      for (let q of l.split(' ')) {
-        if (a && lat(a + ' ' + q) <= max) { a += ' ' + q; continue; }
-        if (a) out.push(a);
-        while (lat(q) > max && q.length > 1) { let n = q.length - 1; while (n > 1 && lat(q.slice(0, n)) > max) n--; out.push(q.slice(0, n)); q = q.slice(n); }
-        a = q;
-      }
-      out.push(a);
+    font(c.gros, c.m); const out = []; let a = '';
+    for (let q of c.text.split(' ')) {
+      if (a && lat(a + ' ' + q) <= max) { a += ' ' + q; continue; }
+      if (a) out.push(a);
+      while (lat(q) > max && q.length > 1) { let n = q.length - 1; while (n > 1 && lat(q.slice(0, n)) > max) n--; out.push(q.slice(0, n)); q = q.slice(n); }
+      a = q;
     }
+    out.push(a);
     return out;
   };
   const aseaza = r => { const c = r.map((c, j) => ({ ...c, linii:rupe(c, w[j] - 2 * PX - (c.inc ? 12 : 0)) })); return { c, h:Math.max(...c.map(x => x.linii.length)) * RAND + 2 * PY }; };
@@ -63,9 +50,21 @@ export async function pdf(pr) {
     return y + h;
   };
 
-  /* împărțirea pe pagini; capul tabelului se repetă pe fiecare */
-  const kap = aseaza(cap), sus = M + 34 * PT + 24, pagini = [[]]; let y = sus + kap.h;
-  for (const r of rand.map(aseaza)) { if (y + r.h > JOS && pagini.at(-1).length) { pagini.push([]); y = M + kap.h; } pagini.at(-1).push(r); y += r.h; }
+  /* lățimea coloanelor: întâi cât le trebuie; dacă nu încap, se strâng cele cu text lung. Apoi împărțirea pe pagini, cu capul tabelului pe fiecare. */
+  const imparte = () => {
+    const cap = [...pr.querySelectorAll('thead th')].map((c, j) => celula(c, j, true)), rand = [...pr.querySelectorAll('tbody tr')].map(r => [...r.cells].map((c, j) => celula(c, j)));
+    const masoara = (c, bucati) => { font(c.gros, c.m); return Math.max(...bucati.map(lat)) + 2 * PX + (c.inc ? 12 : 0); };
+    w = cap.map((c, j) => Math.max(masoara(c, c.text.split(' ')), ...rand.map(r => masoara(r[j], [r[j].text]))) + 2);
+    for (const [col, minim] of [[[8], 400], [[7], 190], [[1, 5], 230], [[8], 260]]) {
+      const prea = suma(w) - latime, loc = col.map(j => Math.max(0, w[j] - minim)), tot = suma(loc); if (prea <= 0 || !tot) continue;
+      col.forEach((j, i) => { w[j] -= loc[i] * Math.min(1, prea / tot); });
+    }
+    if (suma(w) > latime) { const k = latime / suma(w); w = w.map(x => x * k); } else w[8] += latime - suma(w);
+    kap = aseaza(cap); sus = M + 34 * PT + 24; pagini = [[]]; let y = sus + kap.h;
+    for (const r of rand.map(aseaza)) { if (y + r.h > JOS && pagini.at(-1).length) { pagini.push([]); y = M + kap.h; } pagini.at(-1).push(r); y += r.h; }
+  };
+  /* scrisul e de 11 puncte; doar dacă lista trece de 3 pagini se micșorează, cel mult până la 10 */
+  for (const p of [11, 10.5, 10]) { T = p * PT; RAND = T * 1.3; imparte(); if (pagini.length <= 3) break; }
 
   const titlu = pr.querySelector('h1').textContent, total = pr.querySelector('p').textContent.trim(), poze = [];
   const incape = (s, gros, m) => { font(gros, m); const k = latime / lat(s); if (k < 1) font(gros, m * k); g.fillText(s, M, 0); };
