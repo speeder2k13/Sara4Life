@@ -1,6 +1,6 @@
 /* Afișul campaniei, desenat direct în pagină (canvas), ca să iasă la fel pe orice telefon și calculator.
    Șablonul e cel ales de Ionuț: /mnt/project-files/afise-modele/sursa/ (modelul „sablon”). Aici sunt aceleași măsuri, pe 1080 × 1528. */
-import { POZE, CULORI } from './afis/modele.js?v=1';
+import { POZE, CULORI } from './afis/modele.js?v=2';
 export { POZE, CULORI };
 
 const L = 1080, H = 1528, NEGRU = '#1a1a1a';
@@ -12,6 +12,32 @@ const STEME = { slatina:url('stema-slatina.webp') };
 const DE_PRISOS = /^(primari[ae]i?|municipi(ul|ului|u)|mun|oras(ul|ului)?|comun[ae]i?|com|judet(ul|ului)?|jud|olt)$/;
 export const cheie = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter(w => w && !DE_PRISOS.test(w)).join(' ');
 export const stemaStiuta = s => STEME[cheie(s)] || '';
+
+/* ---- culori: textul trebuie să se citească pe orice degrade, și pe cele alese de om ---- */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const spre = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const lumina = c => { const [r, g, b] = c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const x = lumina(a), y = lumina(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+/* cel mai slab contrast al textului de-a lungul degradeului */
+export const celMaiSlab = (sus, jos, text) => { const a = rgb(sus), b = rgb(jos), t = rgb(text); let m = 99; for (let i = 0; i <= 20; i++) m = Math.min(m, contrast(spre(a, b, i / 20), t)); return m; };
+const CITET = 4.5, ALB = [255, 255, 255];
+/* întâi fiecare capăt, atât cât are nevoie; apoi amândouă, dacă mijlocul degradeului tot nu ajunge */
+function potriveste(a, b, text, catre) {
+  const t = rgb(text), nevoie = c => { let k = 0; while (k < 1 && contrast(spre(c, catre, k).map(Math.round), t) < CITET + .05) k += .02; return Math.min(k, 1); };
+  let x = nevoie(a), y = nevoie(b); const fa = () => [hex(spre(a, catre, x)), hex(spre(b, catre, y))];
+  while (celMaiSlab(...fa(), text) < CITET && (x < 1 || y < 1)) { x = Math.min(1, x + .02); y = Math.min(1, y + .02); }
+  const [sus, jos] = fa(); return { sus, jos, text, cost:x + y };
+}
+export const PROPRIU = /^(#[0-9a-f]{6})-(#[0-9a-f]{6})$/i;
+/* id: o culoare din listă sau „#aabbcc-#ddeeff”, alese de om. Culorile se închid ori se deschid doar cât să se citească textul (schimbat). */
+export function culori(id) {
+  const m = PROPRIU.exec(id || ''), k = m ? { id, nume:'Culorile tale', sus:m[1].toLowerCase(), jos:m[2].toLowerCase() } : CULORI.find(k => k.id === id) || CULORI[0];
+  if (k.text) return k;
+  const a = rgb(k.sus), b = rgb(k.jos), inchis = potriveste(a, b, '#ffffff', [0, 0, 0]), deschis = potriveste(a, b, NEGRU, ALB), p = inchis.cost <= deschis.cost ? inchis : deschis;
+  /* data și simbolurile de pe pata albă: capătul mai colorat, închis cât să se vadă bine pe alb */
+  const viu = c => Math.max(...c) - Math.min(...c); let ac = viu(a) > viu(b) + 40 ? a : b; while (contrast(ac, ALB) < 5) ac = spre(ac, [0, 0, 0], .04);
+  return { id:k.id, nume:k.nume, sus:p.sus, jos:p.jos, text:p.text, accent:k.accent || hex(ac), schimbat:p.cost > 0 && p.text };
+}
 
 /* ---- fonturi și imagini ---- */
 const FONTURI = [['AfisB', 'barlow', '600'], ['AfisB', 'barlow', '800'], ['AfisS', 'league-spartan', '100 900']];
@@ -60,7 +86,8 @@ function inCutie(c, i, x, y, w, h) { const a = i.naturalWidth || 1, b = i.natura
 /* ---- petele albe ---- */
 const lin = P => P.slice(0, -1).map((p, i) => { const a = P[i - 1] || p, b = P[i + 1], n = P[i + 2] || b, k = .17, f = v => v.toFixed(1);
   return `C${f(p[0] + (b[0] - a[0]) * k)} ${f(p[1] + (b[1] - a[1]) * k)} ${f(b[0] - (n[0] - p[0]) * k)} ${f(b[1] - (n[1] - p[1]) * k)} ${f(b[0])} ${f(b[1])}`; }).join('');
-const PATA_SUS = 'M508 0C598 2 648 32 666 98 678 144 670 184 684 224 710 302 790 350 876 348 952 346 1008 308 1080 292V0Z';
+/* se continuă cu o fâșie subțire până în stânga, ca umbra să treacă pe deasupra primăriei */
+const PATA_SUS = 'M-60-60V9C120 9 300 3 440 5 590 7 648 34 666 98 678 144 670 184 684 224 710 302 790 350 876 348 952 346 1008 308 1080 292V-60Z';
 function pataJos(C, sus = 0) {
   const aer = x => { let m = 1e9; for (let q = x - 70; q <= x + 70; q += 20) m = Math.min(m, C[Math.max(0, Math.min(54, Math.round(q / 20)))]); return m; };
   const neted = x => { let s = 0, g = 0; for (let q = -120; q <= 120; q += 20) { const w = Math.exp(-q * q / 6500); s += w * aer(x + q); g += w; } return s / g; };
@@ -94,7 +121,7 @@ const CONDITII = [['hrana', 'Nemâncat de 12 ore'], ['cusca', 'Adus în cușcă,
 /* d: { loc, data, orar, tel:[{ nr, nume }], primarie, stema (adresa imaginii sau gol), poza, culoare } */
 /* cv: pânza pe care se desenează; previzualizarea folosește mereu aceeași pânză, fiindcă iPhone-ul are memorie puțină pentru ele */
 export async function deseneaza(d, scara = 2, cv = document.createElement('canvas')) {
-  const P = POZE.find(p => p.id === d.poza) || POZE[0], K = CULORI.find(k => k.id === d.culoare) || CULORI[0], stema = d.primarie && d.stema;
+  const P = POZE.find(p => p.id === d.poza) || POZE[0], K = culori(d.culoare), stema = d.primarie && d.stema;
   const [, logo, smeura, sara, poza, st] = await Promise.all([incarcaFonturi(), imagine(url('logo.webp')), imagine(url('smeura.webp')), imagine(url('sara.webp')), imagine(url(P.id + '.webp')), stema ? imagine(stema) : null]);
   cv.width = L * scara; cv.height = H * scara;
   const c = cv.getContext('2d', { alpha:false }); c.scale(scara, scara); c.imageSmoothingQuality = 'high';

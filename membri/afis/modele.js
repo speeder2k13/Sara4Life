@@ -10,9 +10,26 @@ export const POZE = [
   { id:'trei-pisici-aproape', nume:'Trei pisici, de aproape', culoare:'zmeura', dreapta:true, contur:[1473,1064,1062,1064,1073,1087,1101,1111,1106,1101,1094,1086,1066,1024,997,991,994,1051,1043,1042,1046,1058,1076,1092,1095,1089,1083,1080,1066,1023,995,989,991,1030,1116,1152,1050,1011,1010,1014,1035,1069,1097,1102,1104,1109,1112,1114,1102,1085,1068,1056,1053,1054,1080] },
   { id:'trei-pisici', nume:'Trei pisici', culoare:'mov', contur:[1504,1456,1421,1399,1073,1068,1070,1079,1094,1109,1107,1107,1101,1090,1059,1015,1009,1011,1040,1109,1053,1043,1044,1055,1073,1092,1098,1097,1093,1088,1079,1039,1010,1008,1014,1064,1147,1148,1121,1034,991,988,994,1026,1065,1078,1085,1091,1091,1078,1065,1056,1054,1057,1504] }
 ];
-/* sus, jos: capetele degradeului; accent: simbolurile de pe alb; text: negru pe culorile deschise, alb pe cele închise */
+/* sus, jos: capetele degradeului (două nuanțe sau două culori diferite). Culoarea textului și cea a datei se aleg singure în afis.js, ca să se citească;
+   accent și text se scriu aici doar unde au fost alese de mână. */
 export const CULORI = [
-  { id:'turcoaz', nume:'Turcoaz', sus:'#1fa196', jos:'#0a5d68', accent:'#0c6b72', text:'#fff' }, { id:'galben', nume:'Galben', sus:'#ffd467', jos:'#f7a32b', accent:'#b45a00', text:'#1a1a1a' },
-  { id:'cer', nume:'Albastru deschis', sus:'#bfe5f7', jos:'#72bde6', accent:'#17638f', text:'#1a1a1a' }, { id:'zmeura', nume:'Zmeură', sus:'#c4436a', jos:'#741843', accent:'#8e2350', text:'#fff' },
-  { id:'mov', nume:'Mov', sus:'#8a62c6', jos:'#482a7c', accent:'#5b3795', text:'#fff' }
+  { id:'turcoaz', nume:'Turcoaz', sus:'#1fa196', jos:'#0a5d68', accent:'#0c6b72', text:'#ffffff' },
+  { id:'galben', nume:'Galben', sus:'#ffd467', jos:'#f7a32b', accent:'#b45a00', text:'#1a1a1a' },
+  { id:'cer', nume:'Albastru deschis', sus:'#bfe5f7', jos:'#72bde6', accent:'#17638f', text:'#1a1a1a' },
+  { id:'zmeura', nume:'Zmeură', sus:'#c4436a', jos:'#741843', accent:'#8e2350', text:'#ffffff' },
+  { id:'mov', nume:'Mov', sus:'#8a62c6', jos:'#482a7c', accent:'#5b3795', text:'#ffffff' },
+  { id:'rosu', nume:'Roșu', sus:'#d5303d', jos:'#8d0f1b' },
+  { id:'verde', nume:'Verde', sus:'#2f8248', jos:'#124a2a' },
+  { id:'albastru', nume:'Albastru', sus:'#3b74d6', jos:'#17378a' },
+  { id:'portocaliu', nume:'Portocaliu', sus:'#ffb45c', jos:'#f0803a', accent:'#a8470a' },
+  { id:'roz', nume:'Roz', sus:'#fbc9d8', jos:'#ee8fb0', accent:'#a8325f' },
+  { id:'gri', nume:'Gri închis', sus:'#5a6068', jos:'#1f2327' },
+  { id:'apus', nume:'Galben spre roz', sus:'#ffcf6b', jos:'#f58aa6', accent:'#b0355f' },
+  { id:'mare', nume:'Turcoaz spre albastru', sus:'#14807a', jos:'#2b3f9e' },
+  { id:'fructe', nume:'Zmeură spre mov', sus:'#c2355f', jos:'#4a2a86' },
+  { id:'piersica', nume:'Piersică spre turcoaz', sus:'#ffc995', jos:'#74cfc5', accent:'#1d6f67' },
+  { id:'lavanda', nume:'Mov deschis spre albastru', sus:'#dcc4f7', jos:'#86ccee', accent:'#5a3f96' },
+  { id:'lamaie', nume:'Galben spre verde', sus:'#ffe066', jos:'#86cc72', accent:'#3d7a2c' },
+  { id:'foc', nume:'Portocaliu spre roșu', sus:'#c2541a', jos:'#a01530' },
+  { id:'padure', nume:'Verde spre albastru închis', sus:'#2e7d4f', jos:'#173a63' }
 ];
