@@ -267,6 +267,55 @@ a{color:inherit}
 }
 @media(prefers-reduced-motion:reduce){.sl.on img{animation:none}.sl{transition:none}}
 
+/* campaign posters on the Sterilizări page, and the "new campaign" teaser on Acasă */
+.campwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:stretch;margin-top:clamp(28px,5vh,48px)}
+.campwrap .steps{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-self:stretch}
+.campwrap .steps li{display:flex;flex-direction:column}
+.campwrap.nocamp{grid-template-columns:minmax(0,1fr)}
+.campwrap.nocamp .steps{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto}
+.camps{margin:0;display:flex;flex-direction:column}
+.campwrap:not(.nocamp) .camps__grid{grid-template-columns:minmax(0,1fr);flex:1}
+.campwrap:not(.nocamp) .camp{height:100%}
+.campwrap:not(.nocamp) .camp img{aspect-ratio:auto;flex:1;min-height:0;max-height:620px;object-fit:contain;background:#fff}
+@media(max-width:1000px){.campwrap{grid-template-columns:minmax(0,1fr)}.campwrap.nocamp .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.campwrap:not(.nocamp) .camp img{max-height:none;aspect-ratio:3/4;object-fit:cover}}
+@media(max-width:560px){.campwrap .steps,.campwrap.nocamp .steps{grid-template-columns:minmax(0,1fr)}}
+.camps__title{font:800 clamp(22px,2vw,28px)/1.15 var(--display);letter-spacing:-.02em;margin:0 0 16px}
+.campwrap.nocamp .camps__title{display:none}
+.camps__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;align-items:start}
+.camp{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);box-shadow:0 18px 40px -30px rgba(0,0,0,.4)}
+.camp img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:var(--sand)}
+.camp__body{padding:16px 20px 20px}
+.camp__date{font:800 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.camp__loc{font:800 20px/1.2 var(--display);letter-spacing:-.02em;margin:4px 0 0}
+.camp__note{margin:6px 0 0;color:var(--soft);font-size:14.5px}
+.camp .full{display:inline-block;margin-top:8px;font:700 11px var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:6px;padding:3px 8px}
+.camps__empty{grid-column:1/-1;background:#fff;border-radius:28px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.camps__empty p{margin:0;max-width:56ch}
+.teaser__img{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:12px;flex:none}
+.teaser.is-camp .label{color:#fff;background:var(--red);padding:3px 8px;border-radius:6px;display:inline-block}
+
+/* what a sterilization costs (Despre noi) */
+.fact b .r{font:inherit;color:var(--red)}
+.fact a{color:var(--red2);font-weight:700;text-decoration:none}
+.fact a:hover{text-decoration:underline}
+.costs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:clamp(32px,5vh,56px);padding-top:clamp(28px,4vh,40px);border-top:1px solid #dcdce0;scroll-margin-top:110px}
+.costs h3.display{font-size:clamp(30px,3.2vw,48px);margin:0 0 16px}
+.costs__intro p:last-child{color:var(--soft);font-size:17px;margin:0}
+.costs__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.costs__list,.costs__who{border-radius:28px;padding:24px 26px}
+.costs__list{background:#fff}
+.costs__who{background:var(--ink);color:#fff}
+.costs__who .label{color:#ff5a66;margin:0 0 6px}
+.costs__who p{margin:0;font-size:15.5px;opacity:.92}
+.costs__who .pill{margin-top:20px}
+.costs__list .label{color:var(--red);margin:0 0 10px}
+.costs__list ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.costs__list li{padding:11px 0;border-top:1px solid #dcdce0;font-weight:600;display:flex;gap:10px;align-items:baseline}
+.costs__list li:first-child{border-top:0}
+.costs__list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);transform:translateY(-2px)}
+@media(max-width:1000px){.costs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.costs__body{grid-template-columns:minmax(0,1fr)}}
+
 /* short white veil for jumps from the menu, so a jump never plays the film */
 .veil{position:fixed;inset:0;z-index:45;background:#fff;opacity:0;pointer-events:none;transition:opacity .22s cubic-bezier(.65,0,.35,1)}
 .veil.on{opacity:1}
@@ -384,6 +433,7 @@ a{color:inherit}
           <div class="hero__cta"><a class="pill red" href="#ajuta">Donează</a><a class="pill line" href="#campanii">Cum mă înscriu</a></div>
         </div>
         <a class="teaser" data-out href="#noutati" id="teaser">
+          <img class="teaser__img" id="teaserImg" alt="" hidden>
           <div><span class="label" id="teaserDate">Ultima noutate</span><p id="teaserTitle">Vezi ce e nou la asociație</p></div>
           <span class="teaser__go" aria-hidden="true">→</span>
         </a>
@@ -405,7 +455,7 @@ a{color:inherit}
         <p class="label eyebrow" data-reveal>Ce facem</p>
         <h2 class="display" id="cf-title" data-reveal style="--i:1">Trei moduri de a face<br><span class="r">un mic bine</span></h2>
       </div>
-      <p data-reveal style="--i:2">Suntem un grup de oameni din Oporelu, județul Olt. Sterilizarea e în centrul a tot ce facem: un animal sterilizat înseamnă zeci de pui care nu mai ajung pe stradă.</p>
+      <p data-reveal style="--i:2">Suntem un grup de oameni din județul Olt. Sterilizarea e în centrul a tot ce facem: un animal sterilizat înseamnă zeci de pui care nu mai ajung pe stradă.</p>
     </div>
     <ul class="tiles">
       <li class="tile" data-reveal>
@@ -435,12 +485,45 @@ a{color:inherit}
     <p class="label eyebrow" data-reveal>Sterilizări</p>
     <h2 class="display" id="camp-title" data-reveal style="--i:1">Cum ajungi la o campanie</h2>
     <p class="lead" data-reveal style="--i:2">Caravana medicală a adăpostului Smeura vine în localitățile din Olt și operează animalele pe loc. Locurile sunt limitate, așa că programarea se face din timp, la numărul din anunțul fiecărei campanii.</p>
+    <div class="campwrap" id="campwrap">
+    <div class="camps" id="camps" aria-live="polite">
+      <h3 class="camps__title">Următoarele campanii</h3>
+      <div class="camps__grid" id="campsGrid"></div>
+    </div>
     <ol class="steps">
       <li data-reveal><b>Urmărești anunțul</b><span>Data, locul și numărul de programare le publicăm pe Facebook și aici, la Noutăți.</span></li>
       <li data-reveal style="--i:1"><b>Te programezi</b><span>După ce publicăm campania, suni sau scrii pe WhatsApp la numărul din anunț și primești indicațiile pentru ziua operației.</span></li>
       <li data-reveal style="--i:2"><b>Vii cu animalul</b><span>Medicii Smeura fac operația fără costuri pentru tine, chiar în localitatea ta.</span></li>
-      <li data-reveal style="--i:3"><b>Îl ții la căldură</b><span>După operație, animalul stă la căldură cel puțin 7–10 zile, cât se vindecă.</span></li>
+      <li data-reveal style="--i:3"><b>Îl ții la căldură</b><span>După operație, animalul stă la căldură minim 3 zile, cât primește antibioticul.</span></li>
     </ol>
+    </div>
+    <div class="costs" id="costuri">
+      <div class="costs__intro" data-reveal>
+        <p class="label eyebrow">Ce costă o sterilizare</p>
+        <h3 class="display">Fără costuri pentru tine.<br><span class="r">Dar nu gratuit.</span></h3>
+        <p>O sterilizare e gratuită doar pentru stăpânul animalului. Pentru cei care o fac posibilă, are un cost real. De aceea, în loc de „sterilizări gratuite”, le spunem <b>sterilizări finanțate, fără costuri pentru tine</b>.</p>
+      </div>
+      <div class="costs__body">
+        <div class="costs__list" data-reveal style="--i:1">
+          <p class="label">Ce se plătește la fiecare operație</p>
+          <ul>
+            <li>Anestezia</li>
+            <li>Medicamentele</li>
+            <li>Firele de sutură și materialele sanitare</li>
+            <li>Instrumentele și sterilizarea lor</li>
+            <li>Curentul și transportul echipei</li>
+            <li>Munca și pregătirea medicilor veterinari</li>
+          </ul>
+        </div>
+        <div class="costs__who" data-reveal style="--i:2">
+          <p class="label">Cine plătește</p>
+          <p>Donatori, asociații, sponsori, primării și, de multe ori, chiar medicii veterinari, care renunță la o parte din câștigul lor.</p>
+          <p class="label" style="margin-top:18px">Te rugăm</p>
+          <p>Campaniile sunt pentru oamenii care își iubesc animalele, dar nu își permit operația. Dacă poți plăti sterilizarea la un cabinet veterinar, fă-o, ca locul din campanie să rămână cuiva care chiar are nevoie.</p>
+          <a class="pill red" href="#ajuta">Donează pentru o campanie</a>
+        </div>
+      </div>
+    </div>
     <div class="notes">
       <div class="note" data-reveal><h3>Cine poate fi sterilizat</h3><p>Femelele trebuie să aibă peste 6 luni și să nu alăpteze, iar masculii cel puțin 12 luni. Campaniile sunt pentru animale de rasă comună.</p></div>
       <div class="note dark" data-reveal style="--i:1"><h3>Sterilizarea câinilor cu stăpân e obligatorie prin lege (OUG 155/2001).</h3><p>Prin campaniile noastre o poți face fără costuri. Când e foarte frig amânăm campaniile, ca să nu punem animalele în pericol.</p></div>
@@ -476,7 +559,7 @@ a{color:inherit}
     <div class="two">
       <div>
         <p class="label eyebrow" data-reveal>Despre noi</p>
-        <h2 class="display" id="despre-title" data-reveal style="--i:1">Un grup de oameni din <span class="r">Oporelu</span></h2>
+        <h2 class="display" id="despre-title" data-reveal style="--i:1">Un grup de oameni din <span class="r">Olt</span></h2>
         <p class="lead" data-reveal style="--i:2">Asociația a pornit de la oameni care voiau să facă un bine mic, dar constant, pentru animalele din jurul lor și pentru oamenii care le îngrijesc.</p>
         <p data-reveal style="--i:3">Lucrăm cu echipa medicală a adăpostului Smeura din Pitești și cu primăriile din zonă. Așa aducem sterilizările cât mai aproape de oameni și scădem numărul animalelor abandonate pe străzi și pe câmp.</p>
         <ul class="vals" data-reveal style="--i:4">
@@ -489,7 +572,7 @@ a{color:inherit}
     </div>
     <div class="facts">
       <div class="fact" data-reveal><b>120</b><span>animale operate la o campanie de echipa Smeura</span></div>
-      <div class="fact" data-reveal style="--i:1"><b>0 <span class="r">lei</span></b><span>plătește stăpânul pentru sterilizare</span></div>
+      <div class="fact" data-reveal style="--i:1"><b>0 <span class="r">lei</span></b><span>plătește stăpânul. <a href="#costuri">Dar sterilizarea costă →</a></span></div>
       <div class="fact" data-reveal style="--i:2"><b>100%</b><span>din donație ajunge la cauză: formularul WhyDonate e gratuit</span></div>
     </div>
   </div>
@@ -754,7 +837,7 @@ a{color:inherit}
   // ---------- separate pages ----------
   // Each menu item opens its own page. Acasă keeps the film; the others open at the top.
   const views = [...document.querySelectorAll('.view')];
-  const ALIAS = { 'ce-facem': ['acasa', 'ce-facem'], foster: ['adoptii', null] };
+  const ALIAS = { 'ce-facem': ['acasa', 'ce-facem'], costuri: ['campanii', 'costuri'], foster: ['adoptii', null] };
   const veil = document.getElementById('veil');
   const menuBtn = document.getElementById('menuBtn'), links = document.getElementById('links');
   const navA = [...links.querySelectorAll('a')];
@@ -890,7 +973,24 @@ a{color:inherit}
         `<div class="gz-don"><div class="gz-kick">Sprijină campaniile</div><h3>Fiecare donație ajută la o nouă campanie</h3><p>Donațiile se fac în siguranță prin WhyDonate.</p><a class="btn red" href="#ajuta">Donează</a></div>`;
       document.getElementById('gzRow').innerHTML=older.map(n=>`<article class="gz-item"><div class="gz-kick">${esc(n.categorie||'Noutăți')}</div><h3>${tt(n.titlu)}</h3><div class="gz-meta">${meta(n)}</div>${paras(n)}${link(n)}</article>`).join('');
       document.getElementById('gzAct').textContent=fd(d.actualizat)||fd(all[0].data);
-      const tz=all[0];document.getElementById('teaserDate').textContent='Ultima noutate · '+fd(tz.data);document.getElementById('teaserTitle').textContent=tz.titlu;
+      const tz=all[0], tEl=document.getElementById('teaser'), tImg=document.getElementById('teaserImg');
+      const next=cal[0];
+      if(next){
+        tEl.href='#campanii'; tEl.classList.add('is-camp');
+        document.getElementById('teaserDate').textContent='Campanie nouă';
+        document.getElementById('teaserTitle').textContent=sd(next.data,next.pana)+' · '+next.loc+(next.plina?' · listă plină':'');
+        if(next.afis){tImg.src=next.afis;tImg.hidden=false}else tImg.hidden=true;
+      } else {
+        tEl.href='#noutati'; tEl.classList.remove('is-camp'); tImg.hidden=true;
+        document.getElementById('teaserDate').textContent='Ultima noutate · '+fd(tz.data);
+        document.getElementById('teaserTitle').textContent=tz.titlu;
+      }
+      const cg=document.getElementById('campsGrid');
+      document.getElementById('campwrap').classList.toggle('nocamp',!cal.length);
+      cg.innerHTML=cal.length?cal.map(c=>{
+        const body=`<div class="camp__body"><div class="camp__date">${esc(sd(c.data,c.pana))}</div><p class="camp__loc">${esc(c.loc)}</p>${c.nota?`<p class="camp__note">${esc(c.nota)}</p>`:''}${c.plina?'<span class="full">listă plină</span>':''}</div>`;
+        return c.afis?`<a class="camp" href="${esc(c.afis)}" target="_blank" rel="noopener"><img src="${esc(c.afis)}" alt="${esc(c.afis_alt||('Afișul campaniei de sterilizare din '+c.loc))}" loading="lazy">${body}</a>`:`<div class="camp">${body}</div>`;
+      }).join(''):`<div class="camps__empty"><p>Acum nu sunt campanii anunțate. Le anunțăm pe Facebook și aici, cu afișul fiecărei campanii și numărul pentru programări.</p><a class="pill red" href="${FB}">Urmărește-ne pe Facebook</a></div>`;
     };
     try{render(JSON.parse(document.getElementById('noutatiRezerva').textContent))}catch(err){}
     if(own(location.hostname)){
