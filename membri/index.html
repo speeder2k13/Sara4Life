@@ -77,7 +77,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{font-size:23px}
 .act{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}.act .d{margin-right:auto}
 dialog form>.act{position:sticky;bottom:-24px;z-index:1;background:#fff;margin:12px -24px -24px;padding:12px 24px 24px}
 .ech{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.ech div{margin-right:auto;overflow-wrap:anywhere}.ech small{display:block;color:var(--soft)}.ech .rol{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;vertical-align:1px}
-.ech.cu{flex-wrap:wrap}.ech.cu>div:first-child{flex:1 1 0}.ech .bife{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 22px;margin:0}.ech .bife label{display:flex;align-items:center;gap:9px;min-height:44px;margin:0;font-weight:600;font-size:15px;cursor:pointer}.ech .bife input{flex:none;width:23px;height:23px;min-height:0;margin:0;padding:0;accent-color:var(--ok);cursor:pointer}
+.ech.cu{flex-wrap:wrap;row-gap:0}.ech.cu>div:first-child{flex:1 1 0}.ech .bife{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 28px;margin:0}.ech .bife label{display:flex;align-items:center;gap:9px;min-height:44px;margin:0;font-weight:600;font-size:15px;cursor:pointer}.ech .bife input{flex:none;width:23px;height:23px;min-height:0;margin:0;padding:0;accent-color:var(--ok);cursor:pointer}
 #pr{display:none}
 .tipuri span+span::before{content:", "}.cr{min-width:38px;padding:2px 9px!important}.cr svg{display:block;margin:auto}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button{border:1px solid #8c8c93;background:var(--bg);border-radius:9px;min-height:40px;padding:4px 11px;font-weight:700;font-size:14px}
@@ -278,7 +278,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <div class="act"><button type="button" class="b d" id="knu">Nu mai vine</button><button type="button" class="b" data-close>Închide</button><button class="b p">Vine, confirmă</button></div></form></dialog>
 
 <dialog id="de" aria-labelledby="det"><h2 id="det">Echipa</h2><p class="info">Întâi creezi contul (e-mail și parolă) în Firebase, apoi adaugi aici același e-mail. Dacă îl scoți de aici, persoana nu mai vede nimic; dezactivează-i și contul din Firebase.</p>
-  <p class="info">Bifele de sub nume spun cine poate folosi cele două comutatoare ale campaniei. Masterul și administratorul le pot folosi mereu.</p>
+  <p class="info"><b>Campanie</b>: poate porni și opri campania pe site.<br><b>Baner</b>: poate pune și scoate „Nu mai sunt locuri”.<br>Masterul și administratorul le pot face mereu pe amândouă.</p>
   <div id="el"></div><form id="fe"><label for="en">Nume</label><input id="en" maxlength="60" required><label for="ee">E-mail</label><input id="ee" type="email" maxlength="120" required>
   <p class="msg" id="emsg" role="alert"></p><div class="act"><button type="button" class="b" data-close>Închide</button><button class="b p">Salvează</button></div></form></dialog>
 
@@ -705,14 +705,14 @@ function openTeam(mail) {
   $('de').showModal();
 }
 /* drepturile din „Echipa”: „site” = Campanie activă pe site, „plin” = Nu mai sunt locuri. Le păzesc regulile Firestore; masterul și administratorul le au mereu. */
-const DREPTURI = { site:'Campanie activă pe site', plin:'Nu mai sunt locuri' }, pot = k => admin || me?.[k] === true;
+const DREPTURI = { site:'Campanie activă pe site', plin:'Nu mai sunt locuri' }, BIFE = { site:'Campanie', plin:'Baner' }, pot = k => admin || me?.[k] === true;
 /* rolurile se află o dată pentru fiecare e-mail; dacă nu se pot citi, regulile tot opresc ce nu e voie */
 const aflaRol = m => { roluri[m] = null; const r = roluri; Promise.all([voie('rol', 'master', 'cine', m), voie('rol', 'administrator', 'cine', m)]).then(([a, b]) => { r[m] = a ? 'Master' : b ? 'Administrator' : ''; if (r === roluri) drawTeam(); }, e => { console.error(e); delete r[m]; }); };
 function drawTeam() {
   if (!me) return;
   team.forEach(t => { if (!(t.mail in roluri)) aflaRol(t.mail); });
   const potScoate = t => roluri[t.mail] !== 'Master' && (master || roluri[t.mail] === '');
-  const bife = t => roluri[t.mail] !== '' ? '' : `<div class="bife" role="group" aria-label="Ce poate schimba ${esc(t.nume)}">${Object.entries(DREPTURI).map(([k, x]) => `<label><input type="checkbox" data-drept="${k}" data-cui="${esc(t.mail)}"${t[k] === true ? ' checked' : ''}>${x}</label>`).join('')}</div>`;
+  const bife = t => roluri[t.mail] !== '' ? '' : `<div class="bife" role="group" aria-label="Ce poate schimba ${esc(t.nume)}">${Object.entries(BIFE).map(([k, x]) => `<label><input type="checkbox" data-drept="${k}" data-cui="${esc(t.mail)}"${t[k] === true ? ' checked' : ''}>${x}</label>`).join('')}</div>`;
   const { drept, cui } = document.activeElement?.dataset || {};
   $('el').innerHTML = team.map(t => `<div class="ech cu"><div><b>${esc(t.nume)}</b>${roluri[t.mail] ? `<span class="rol">${roluri[t.mail]}</span>` : ''}<small>${esc(t.mail)}</small></div>${potScoate(t) ? `<button class="b d" type="button" data-m="${esc(t.mail)}">Scoate</button>` : ''}${bife(t)}</div>`).join('');
   $('el').querySelectorAll('[data-drept]').forEach(b => {
