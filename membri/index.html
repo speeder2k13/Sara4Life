@@ -985,13 +985,13 @@ addEventListener('beforeunload', e => { if (asteapta() || [...inceput.keys()].so
 
 /* ---- versiunea: aplicația se uită singură dacă pe site e alta mai nouă și atunci arată banda „Actualizează” ---- */
 document.querySelectorAll('.ver').forEach(e => { e.textContent = 'v' + VERSIUNE; });
-const peSite = async cache => { const r = await fetch(location.pathname, { cache }); if (!r.ok) throw Error(r.status); return (await r.text()).match(/^const VERSIUNE = '([\d.]+)'/m)?.[1]; };
+const versiuneaPublicata = async cache => { const r = await fetch(location.pathname, { cache }); if (!r.ok) throw Error(r.status); return (await r.text()).match(/^const VERSIUNE = '([\d.]+)'/m)?.[1]; };
 const spuneNou = t => { $('nout').textContent = t; };
 let vazutLa = 0, seActualizeaza = false;
 async function cauta() {
   if (document.hidden || !navigator.onLine || seActualizeaza || Date.now() - vazutLa < 6e4) return;
   vazutLa = Date.now();
-  try { const v = await peSite('no-cache'); if (!seActualizeaza && v) { if (v !== VERSIUNE) spuneNou(`Versiune nouă: ${v}`); $('nou').hidden = v === VERSIUNE; } } catch { vazutLa = 0; }
+  try { const v = await versiuneaPublicata('no-cache'); if (!seActualizeaza && v) { if (v !== VERSIUNE) spuneNou(`Versiune nouă: ${v}`); $('nou').hidden = v === VERSIUNE; } } catch { vazutLa = 0; }
 }
 $('bnou').onclick = async () => {
   const b = $('bnou'); if (seActualizeaza) return; seActualizeaza = b.disabled = true;
@@ -1002,7 +1002,7 @@ $('bnou').onclick = async () => {
   if (asteapta()) return gata('Ce ai salvat nu s-a trimis încă. Încearcă din nou când ai internet.');
   spuneNou('Se actualizează…');
   /* fără internet nu se reîncarcă, altfel ar rămâne pagina goală */
-  try { await peSite('reload'); } catch { return gata('Nu ai internet. Încearcă din nou puțin mai târziu.'); }
+  try { await versiuneaPublicata('reload'); } catch { return gata('Nu ai internet. Încearcă din nou puțin mai târziu.'); }
   if (asteapta() || document.querySelector('dialog[open]')) return gata('Termină întâi ce ai început, apoi apasă din nou.');
   location.reload();
 };
