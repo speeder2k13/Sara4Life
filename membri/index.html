@@ -113,8 +113,9 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 @media (max-width:480px){#fdes .b{font-size:15px}}
 @media (max-width:374px){#fdes .b{font-size:14px;gap:4px;padding-left:2px;padding-right:2px}}
 @media (max-width:800px){.sum h2{gap:6px 8px}.sum h2 .b{padding:4px 11px}}
-/* pe telefon, afișul stă imediat sub culori și animale, ca să se vadă ce se schimbă; câmpurile vin după el */
-@media (max-width:800px){#daf .col{display:flex;flex-direction:column;align-items:stretch;gap:0}#daf .col>:first-child{display:contents}#fsus{order:-2}#fprev{position:static;order:-1;margin-bottom:6px}#fpz{gap:6px}#fpz button{width:calc(20% - 4.8px);max-width:68px}#daf:not(.vezi) #fcv{width:min(100%,max(230px,calc((100dvh - 380px)*.7068)));margin:auto}}
+/* pe telefon ordinea e alta: întâi câmpurile, apoi animalele, lăbuța cu culorile și, la urmă, afișul */
+@media (max-width:800px){#daf .col{display:flex;flex-direction:column;align-items:stretch;gap:0}#daf .col>:first-child,#fsus{display:contents}#ftel{margin-bottom:-8px}#fsus .ani{order:1}#fsus>:not(.ani){order:2}#fprev{position:static;order:3}
+ #fpz button{width:calc(33.33% - 5.4px)}#fcu button{flex-basis:54px;height:64px}.sir>#flb{flex-basis:54px;height:54px}}
 @media screen and (max-width:800px){
  /* pe telefon, „Afiș” stă pe rândul de sus, înainte de nume */
  #bafise{order:0;margin:0;min-height:44px;font-size:14px}#cine{max-width:calc(100vw - 293px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -227,7 +228,7 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
   <div id="fsus">
   <div class="cap"><label>Lăbuțele și culoarea</label><button type="button" class="lnk" id="flinapoi" hidden>Lăbuțele dinainte</button></div><div class="sir"><button type="button" id="flb" title="Alte lăbuțe" aria-label="Alte lăbuțe"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 11c3 0 6 3.6 6 6.3 0 2.7-3 2.7-6 2.1-3 .6-6 .6-6-2.1C6 14.6 9 11 12 11Z"/><ellipse cx="5" cy="11" rx="2" ry="2.7"/><ellipse cx="9.3" cy="6.4" rx="2.1" ry="3"/><ellipse cx="14.7" cy="6.4" rx="2.1" ry="3"/><ellipse cx="19" cy="11" rx="2" ry="2.7"/></svg></button><button type="button" id="fst1" aria-label="Culorile dinainte">‹</button><div class="alege" id="fcu" role="group" aria-label="Culoarea"></div><button type="button" id="fst2" aria-label="Mai multe culori">›</button></div>
   <div class="doua" id="fdoua" hidden><label>De sus<input type="color" id="fc1"></label><button type="button" class="b" id="fintoarce" title="Schimbă între ele" aria-label="Schimbă culorile între ele">⇄</button><label>De jos<input type="color" id="fc2"></label></div><p class="info" id="fcn" role="status" style="margin-top:8px" hidden></p>
-  <label>Animalele de jos</label><div class="alege" id="fpz" role="group" aria-label="Animalele de jos"></div></div>
+  <label class="ani">Animalele de jos</label><div class="alege ani" id="fpz" role="group" aria-label="Animalele de jos"></div></div>
   <p class="info" id="fdata"></p>
   <div id="fziw"><label for="fzi">Ziua campaniei</label><input id="fzi" type="date"></div>
   <label for="floc">Unde</label><input id="floc" maxlength="70" autocomplete="off" placeholder="Slatina, Olt">
