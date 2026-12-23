@@ -253,11 +253,13 @@ a{color:inherit}
 .contact a:hover{transform:translateY(-3px)}
 .contact .label{color:var(--soft)}
 .contact strong{font:800 clamp(20px,1.8vw,26px)/1.2 var(--display);letter-spacing:-.02em}
-/* pe telefon rămân doar cele trei casete, cu săgeți la cele care se apasă; poza și explicațiile apar numai pe laptop */
+/* pe telefon rămân doar casetele, cu săgeți la cele care se apasă; poza și explicațiile apar numai pe laptop (în afară de cea de la e-mail) */
 .ct-pic,.contact small{display:none}
 @media(max-width:860px){
   .contact a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px}
-  .contact a :is(.label,strong){grid-column:1}
+  .contact a :is(.label,strong,small){grid-column:1}
+  .contact .ct-mail small{display:block;font:400 15px/1.5 var(--sans);color:var(--soft)}
+  .ct-mail .ct-go{grid-row:1/span 3!important}
   .ct-go{display:grid;place-items:center;grid-column:2;grid-row:1/span 2;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);font-size:19px}
 }
 @media(min-width:861px){
@@ -305,9 +307,38 @@ a{color:inherit}
 /* separate pages: only one view shows at a time */
 .view:not([data-view=acasa]){min-height:100svh}
 .view:not([data-view=acasa])>section:first-child{padding-top:92px}
-.view[data-view=adoptii]>section:first-child{padding-top:clamp(120px,17vh,170px)}
-.adopt__img{border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
-.adopt__img img{width:100%;height:100%;object-fit:cover}
+/* Adopții: poza ține cât textul din stânga, ca să nu rămână spații goale */
+.view[data-view=adoptii] .band{padding:clamp(56px,9vh,104px) 0}
+.view[data-view=adoptii]>#adoptii{padding-top:92px;padding-bottom:clamp(40px,7vh,72px)}
+.casa-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto 1fr;gap:clamp(24px,4vh,36px) clamp(28px,4vw,64px)}
+.adopt__img{grid-column:2;grid-row:1/span 2;position:relative;border-radius:28px;overflow:hidden;background:var(--sand)}
+.adopt__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.casa-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.casa-cards .note{display:flex;flex-direction:column;align-items:flex-start;background:var(--sand);border-color:var(--sand)}
+.casa-cards .note p{margin-bottom:20px}
+.casa-cards .pill{margin-top:auto}
+.casa-check{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,5vh,48px)}
+.casa-check a{color:var(--red2);font-weight:700}
+.casa-found{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px clamp(28px,5vw,80px);align-items:center;margin-top:clamp(24px,4vh,36px);background:var(--ink);color:#fff;border-radius:28px;padding:clamp(26px,3.4vw,48px)}
+.casa-found__top h3{font-size:clamp(24px,2.3vw,36px);margin:0}
+.casa-found__top p{margin:14px 0 22px;color:rgba(255,255,255,.82)}
+.casa-found ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;counter-reset:g}
+.casa-found li{counter-increment:g;border-top:1px solid rgba(255,255,255,.22);padding-top:14px}
+.casa-found li::before{content:counter(g);display:block;font:800 22px/1 var(--display);color:#ff5a66;margin-bottom:10px}
+.casa-found li b{display:block;font:800 18px/1.25 var(--display);letter-spacing:-.02em;margin-bottom:4px}
+.casa-found li span{font-size:15px;color:rgba(255,255,255,.82)}
+@media(max-width:1100px){.casa-check{grid-template-columns:repeat(2,minmax(0,1fr))}.casa-cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+  .casa-grid,.casa-found{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .adopt__img{grid-column:1;grid-row:auto;aspect-ratio:4/3}
+}
+@media(max-width:560px){
+  .casa-check,.casa-found ol{grid-template-columns:minmax(0,1fr)}
+  .casa-cards{gap:12px}.casa-check{gap:12px}
+  .casa-found ol{gap:18px}
+  .casa-found li{display:grid;grid-template-columns:30px minmax(0,1fr)}
+  .casa-found li::before{grid-row:1/3;margin:0}
+}
 .notes.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,5vh,48px)}
 @media(max-width:860px){.notes.three{grid-template-columns:minmax(0,1fr)}}
 
@@ -730,7 +761,7 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
       <div class="hero__bottom"><div class="wrap">
         <div data-out>
           <p class="hero__line">Organizăm campanii de sterilizare pentru câini și pisici din județul Olt, cu sau fără stăpân, împreună cu medicii adăpostului Smeura din Pitești.</p>
-          <div class="hero__cta"><a class="pill red" href="#doneaza">Donează</a><a class="pill line" href="#campanii">Cum mă înscriu</a></div>
+          <div class="hero__cta"><a class="pill red" href="#campanii">Cum mă înscriu</a></div>
         </div>
         <a class="teaser" data-out href="#noutati" id="teaser">
           <img class="teaser__img" id="teaserImg" alt="" hidden>
@@ -900,20 +931,42 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
 
 <div class="view" data-view="adoptii" hidden>
 <section class="band" id="adoptii" aria-labelledby="adopt-title">
-  <div class="wrap">
-    <div class="two">
-      <div>
-        <p class="label eyebrow" data-reveal>Foster și adopții</p>
-        <h2 class="display" id="adopt-title" data-reveal style="--i:1">Fiecare animal salvat își caută <span class="r">o casă</span></h2>
-        <p class="lead" data-reveal style="--i:2">Nu avem adăpost. Din când în când luăm în grijă temporară câte un animal găsit rănit sau abandonat. Îl ținem la căldură până se reface și îi căutăm o familie.</p>
-        <div class="hero__cta" data-reveal style="--i:3"><a class="pill red" href="https://www.facebook.com/profile.php?id=61585520395277">Vezi anunțurile pe Facebook</a></div>
-      </div>
-      <div class="adopt__img" data-reveal style="--i:2"><img src="poze/foster.webp" loading="lazy" decoding="async" alt="Un cățel și un pisoi dorm pe o pătură (imagine ilustrativă)" width="1200" height="900"></div>
+  <div class="wrap casa-grid">
+    <div class="casa-intro">
+      <p class="label eyebrow" data-reveal>Foster și adopții</p>
+      <h2 class="display" id="adopt-title" data-reveal style="--i:1">Fiecare animal salvat își caută <span class="r">o casă</span></h2>
+      <p class="lead" data-reveal style="--i:2">Nu avem adăpost. Din când în când luăm în grijă temporară câte un animal găsit rănit sau abandonat. Îl ținem la căldură până se reface și îi căutăm o familie.</p>
     </div>
-    <div class="notes three">
-      <div class="note" data-reveal><h3>Vrei să adopți?</h3><p>Animalele care își caută o casă le anunțăm pe pagina noastră de Facebook. Scrie-ne acolo dacă vrei să afli mai multe despre unul dintre ele.</p></div>
-      <div class="note" data-reveal style="--i:1"><h3>Poți oferi un foster?</h3><p>Un loc cald pentru o perioadă, până își găsește familia, poate salva un animal. Fiecare loc de foster înseamnă încă un animal pe care îl putem ajuta.</p></div>
-      <div class="note dark" data-reveal style="--i:2"><h3>Ai găsit un animal care are nevoie de ajutor?</h3><p>Scrie-ne pe pagina de Facebook și vedem împreună ce se poate face.</p></div>
+    <div class="adopt__img" data-reveal style="--i:2"><img src="poze/foster.webp" loading="lazy" decoding="async" alt="Un cățel și un pisoi dorm pe o pătură (imagine ilustrativă)" width="1200" height="900"></div>
+    <div class="casa-cards">
+      <div class="note" data-reveal><h3>Vrei să adopți?</h3><p>Animalele care își caută o casă le anunțăm pe pagina noastră de Facebook. Scrie-ne acolo dacă vrei să afli mai multe despre unul dintre ele.</p><a class="pill red" href="https://www.facebook.com/profile.php?id=61585520395277">Vezi anunțurile</a></div>
+      <div class="note" data-reveal style="--i:1"><h3>Poți oferi un foster?</h3><p>Un loc cald pentru o perioadă, până își găsește familia, poate salva un animal. Fiecare loc de foster înseamnă încă un animal pe care îl putem ajuta.</p><a class="pill line" href="https://www.facebook.com/profile.php?id=61585520395277">Scrie-ne pe Facebook</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" aria-labelledby="inainte-title">
+  <div class="wrap">
+    <p class="label eyebrow" data-reveal>Înainte să adopți</p>
+    <h2 class="display" id="inainte-title" data-reveal style="--i:1">Un animal rămâne al tău <span class="r">toată viața lui</span></h2>
+    <div class="casa-check">
+      <div class="note" data-reveal><h3>Toți ai casei sunt de acord</h3><p>Vorbiți împreună despre cine îl hrănește, cine îl plimbă și cine are grijă de el când sunteți plecați.</p></div>
+      <div class="note" data-reveal style="--i:1"><h3>Ai loc și timp pentru el</h3><p>Are nevoie de adăpost uscat și cald iarna, de apă proaspătă și de atenție în fiecare zi, nu de un lanț scurt.</p></div>
+      <div class="note" data-reveal style="--i:2"><h3>Te-ai gândit la costuri</h3><p>Hrană, vaccinuri, deparazitare, microcip la câini și un drum la veterinar atunci când se îmbolnăvește.</p></div>
+      <div class="note" data-reveal style="--i:3"><h3>Îl sterilizezi</h3><p>Așa nu mai apar pui fără stăpân. Poți veni cu el la o campanie. <a href="#campanii">Vezi cum ajungi</a></p></div>
+    </div>
+    <div class="casa-found">
+      <div class="casa-found__top" data-reveal>
+        <h3 class="display">Ai găsit un animal care are nevoie de ajutor?</h3>
+        <p>Scrie-ne pe pagina de Facebook și vedem împreună ce se poate face.</p>
+        <a class="pill white" href="https://www.facebook.com/profile.php?id=61585520395277">Scrie-ne pe Facebook</a>
+      </div>
+      <ol>
+        <li data-reveal style="--i:1"><b>Apropie-te cu grijă</b><span>Un animal speriat sau rănit poate mușca. Vorbește-i încet și nu îl fugări.</span></li>
+        <li data-reveal style="--i:2"><b>Pune-l la adăpost</b><span>Un loc liniștit și ferit de frig, cu apă. Nu îi da medicamente pentru oameni.</span></li>
+        <li data-reveal style="--i:3"><b>Dacă e rănit, mergi la veterinar</b><span>Sună înainte la cel mai apropiat cabinet, ca să știe că vii. Tot acolo se poate verifica dacă are microcip.</span></li>
+        <li data-reveal style="--i:4"><b>Caută-i stăpânul</b><span>Întreabă vecinii și pune un anunț cu poza lui și locul unde l-ai găsit. Poate că doar s-a pierdut.</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -924,7 +977,7 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
   <div class="wrap ab-grid">
     <div class="ab-intro">
       <p class="label eyebrow" data-reveal>Povestea noastră</p>
-      <h2 class="display" id="despre-title" data-reveal style="--i:1">Un grup de oameni din <span class="r">Olt</span></h2>
+      <h2 class="display" id="despre-title" data-reveal style="--i:1">Un grup de oameni din <span class="r">Oporelu</span></h2>
       <p class="lead" data-reveal style="--i:2">În fiecare zi, pe străzile din județul nostru, sunt vieți pe lângă care cei mai mulți trec fără să le observe. Câini și pisici născuți afară, fără adăpost, fără hrană, fără îngrijire, prinși într-un cerc care se repetă la nesfârșit.</p>
     </div>
     <div class="ab-side">
@@ -933,8 +986,8 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
     </div>
     <div class="ab-story">
       <ol class="ab-ch">
-        <li data-reveal><h3>Cum am pornit</h3><p>Am fost întâi un grup de oameni care voiau să facă un bine mic, dar constant, apoi ne-am constituit ca asociație. Sediul e la Oporelu, iar printre fondatori sunt oameni din Slatina și din Beria.</p></li>
-        <li data-reveal><h3>Ce am ales să facem</h3><p>De doi ani încercăm să rupem cercul acesta, prevenind suferința înainte să înceapă. Animalele străzii provin din curțile și casele noastre, așa că cel mai mare ajutor e sterilizarea.</p></li>
+        <li data-reveal><h3>Cum am pornit</h3><p>Numele nostru vine de la Sara, o pisică pe care am iubit-o mult și pe care am pierdut-o într-un accident de mașină. Am pornit din Oporelu, câțiva oameni care nu mai voiau să treacă nepăsători pe lângă animalele abandonate și cele născute pe drum, iar asociația îi poartă numele.</p></li>
+        <li data-reveal><h3>Ce am ales să facem</h3><p>De trei ani încercăm să rupem cercul acesta, prevenind suferința înainte să înceapă. Am început cu sterilizările înainte să avem o asociație, iar în 2026 am înființat-o, ca să putem face mai mult. Animalele străzii provin din curțile și casele noastre, așa că cel mai mare ajutor e sterilizarea.</p></li>
         <li data-reveal><h3>Unde am ajuns</h3><p>Prin campaniile din județul Olt am ajutat deja peste 1.500 de animale. În spatele numărului sunt povești: un câine care nu va mai naște într-un șanț, iarna, sau o pisică ce nu va mai lupta să-și țină puii în viață.</p></li>
         <li data-reveal><h3>Ce urmează</h3><p>Vrem să ajungem la următoarele 1.500. Nu avem finanțări mari, ne bazăm pe oameni care cred, ca noi, că empatia nu e opțională.</p></li>
       </ol>
@@ -953,7 +1006,7 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
       <div class="note" data-reveal style="--i:2"><h3>Oamenii care donează</h3><p>Banii pentru anestezie, medicamente și materiale vin din donații. <a href="#costuri">Vezi ce costă o sterilizare</a></p></div>
     </div>
     <div class="facts">
-      <div class="fact" data-reveal><b>1.500<span class="r">+</span></b><span>animale ajutate în ultimii doi ani, prin campaniile din Olt</span></div>
+      <div class="fact" data-reveal><b>1.500<span class="r">+</span></b><span>animale ajutate în trei ani, prin campaniile din Olt</span></div>
       <div class="fact" data-reveal style="--i:1"><b>120</b><span>de animale poate opera echipa Smeura la o campanie</span></div>
       <div class="fact" data-reveal style="--i:2"><b>0 <span class="r">lei</span></b><span>plătește stăpânul. <a href="#costuri">Dar sterilizarea costă →</a></span></div>
     </div>
@@ -1164,7 +1217,7 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
       <div class="mini" data-reveal><span class="label">01</span><h3>Redirecționează 3,5%</h3><p>Din impozitul pe venit, prin formularul 230. Nu te costă nimic. Îl completezi pe formular230.ro.</p><a class="pill line" href="https://formular230.ro/asociatia-sara-4-life-pentru-oameni-pentru-animale-pentru-viata">Completează online</a></div>
       <div class="mini" data-reveal style="--i:1"><span class="label">02</span><h3>Devino voluntar</h3><p>Ajută la campanii, la transport sau la găsirea unui stăpân.</p><a class="pill line" href="https://www.facebook.com/profile.php?id=61585520395277">Scrie-ne pe Facebook</a></div>
       <div class="mini" data-reveal style="--i:2"><span class="label">03</span><h3>Oferă un foster</h3><p>Un loc cald pentru un animal, până își găsește familia.</p><a class="pill line" href="https://www.facebook.com/profile.php?id=61585520395277">Scrie-ne pe Facebook</a></div>
-      <div class="mini" data-reveal style="--i:3"><span class="label">04</span><h3>Distribuie</h3><p>Un share la anunțurile noastre poate ajunge exact la omul care are nevoie.</p><button class="pill line" id="shareBtn" type="button" aria-live="polite">Distribuie site-ul</button></div>
+      <div class="mini" data-reveal style="--i:3"><span class="label">04</span><h3>Distribuie</h3><p>Un share la anunțurile noastre poate ajunge exact la omul care are nevoie.</p><button class="pill line" id="distribuieBtn" type="button" aria-live="polite">Distribuie site-ul</button></div>
     </div>
     <div class="callbar" data-reveal>
       <div><span class="label">Vrei să donezi?</span><h3 class="display">Cu cardul sau prin transfer bancar. Orice sumă contează.</h3></div>
@@ -1215,8 +1268,9 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
         <p class="lead" data-reveal style="--i:2">Pentru orice întrebare, scrie-ne pe pagina de Facebook. Acolo anunțăm și campaniile de sterilizare.</p>
         <div class="contact">
           <a class="ct-fb" href="https://www.facebook.com/profile.php?id=61585520395277" data-reveal><span class="label">Întrebări</span><strong>Mesaj pe Facebook</strong><small>Despre campanii, foster, adopții sau donații.</small><span class="ct-go" aria-hidden="true">→</span></a>
-          <div data-reveal style="--i:1"><span class="label">Adresa</span><strong>Principala, Oporelu, jud. Olt</strong><small>Aici e sediul asociației. Nu avem adăpost.</small></div>
-          <a href="#campanii" data-reveal style="--i:2"><span class="label">Programări la sterilizare</span><strong>La numărul din anunțul campaniei</strong><small>Suni după ce campania e anunțată. Vezi anunțul la Sterilizări.</small><span class="ct-go" aria-hidden="true">→</span></a>
+          <a class="ct-mail" href="mailto:sara4life.ro@gmail.com" data-reveal style="--i:1"><span class="label">E-mail</span><strong>sara4life.ro<wbr>@gmail.com</strong><small>Pentru colaborări, sponsorizări și documente.</small><span class="ct-go" aria-hidden="true">→</span></a>
+          <div data-reveal style="--i:2"><span class="label">Adresa</span><strong>Principala, Oporelu, jud. Olt</strong><small>Aici e sediul asociației. Nu avem adăpost.</small></div>
+          <a href="#campanii" data-reveal style="--i:3"><span class="label">Programări la sterilizare</span><strong>La numărul din anunțul campaniei</strong><small>Suni după ce campania e anunțată. Vezi anunțul la Sterilizări.</small><span class="ct-go" aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="ct-pic" data-reveal style="--i:2"><img id="ctImg" src="poze/pisoi.jpg" loading="lazy" decoding="async" alt="Un pisoi alb-negru ținut în palme (imagine ilustrativă)" width="1600" height="900"></figure>
@@ -1232,7 +1286,7 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
       <h2 class="display foot__slogan" data-reveal>Un mic bine,<br><span class="r">făcut împreună.</span></h2>
       <ul class="foot__links" data-reveal style="--i:1">
         <li><a href="#campanii"><span><b>Ai un câine sau o pisică de sterilizat?</b><span>Vezi campaniile</span></span><i aria-hidden="true">→</i></a></li>
-        <li><a class="main" href="#doneaza"><span><b>Vrei să ajuți?</b><span>Donează pentru sterilizări</span></span><i aria-hidden="true">→</i></a></li>
+        <li><a class="main" href="#ajuta"><span><b>Vrei să ajuți?</b><span>Vezi cum</span></span><i aria-hidden="true">→</i></a></li>
         <li><a href="https://www.facebook.com/profile.php?id=61585520395277"><span><b>Ai o întrebare?</b><span>Scrie-ne pe Facebook</span></span><i aria-hidden="true">→</i></a></li>
       </ul>
       <div class="wordmark-box" aria-hidden="true"><span class="wordmark" id="wordmark">Sara <b>4</b> life</span></div>
@@ -1366,7 +1420,7 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
 
   // ---------- „Distribuie site-ul”: meniul telefonului, iar pe laptop copiază linkul ----------
   {
-    const btn = document.getElementById('shareBtn'), url = 'https://sara4life.ro/';
+    const btn = document.getElementById('distribuieBtn'), url = 'https://sara4life.ro/';
     btn.addEventListener('click', async () => {
       if (navigator.share && matchMedia('(pointer:coarse)').matches) {
         try { await navigator.share({ title: 'Sara 4 life', text: 'Sterilizări fără costuri pentru stăpâni, foster și adopții în județul Olt.', url }); return; }
@@ -1526,7 +1580,7 @@ p,li,.steps span{text-wrap:pretty}.hero__tag{text-wrap:wrap}
         (next.nota?String(next.nota).replace(/[.\s]*$/,'. '):'')+(next.plina?'Toate locurile sunt ocupate.':'Programările se fac la numerele din anunțul campaniei.'),'Vezi campania',next.afis,next.plina);
       else nl(nh(tz),'Ultima noutate',fd(tz.data),tz.titlu,tz.subtitlu||'','Citește știrea');
       if(next&&!multe&&next.din&&!next.plina) nlEl.querySelector('.news__deck').innerHTML=`<b>Programările încep din ${esc(next.din)}</b>, la numerele din anunțul campaniei.`;
-      document.getElementById('newsMore').innerHTML=`<h3>${next?'Ultimele noutăți':'Noutăți recente'}</h3><ul>${all.slice(next?0:1,next?3:4).map(n=>`<li><a href="${nh(n)}"><small>${fd(n.data)}</small>${tt(n.titlu)}</a></li>`).join('')}</ul><a class="news__all" href="#noutati">Toate noutățile →</a>`;
+      document.getElementById('newsMore').innerHTML=`<h3>Din activitatea noastră</h3><ul>${all.slice(next?0:1,next?3:4).map(n=>`<li><a href="${nh(n)}"><small>${fd(n.data)}</small>${tt(n.titlu)}</a></li>`).join('')}</ul><a class="news__all" href="#noutati">Toate noutățile →</a>`;
       const cg=document.getElementById('campsGrid');
       document.getElementById('campwrap').classList.toggle('nocamp',!cal.length);
       cg.classList.toggle('multe',multe);cg.classList.toggle('trei',cal.length>2);
