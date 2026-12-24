@@ -350,7 +350,7 @@ const app = initializeApp({ apiKey:"AIzaSyAwPVcr8HOwReXEUCo9X9QPAJwOdj5h-Oo", au
 const auth = initializeAuth(app, { persistence:[indexedDBLocalPersistence, browserLocalPersistence] }), db = getFirestore(app);
 
 /* Numărul versiunii. NU se schimbă de mână: îl crește singur .github/workflows/versiune.yml după fiecare Merge care atinge aplicația. */
-const VERSIUNE = '1.7';
+const VERSIUNE = '1.8';
 
 /* ---- urmele: ultimele întâmplări tehnice de pe acest dispozitiv, pentru „Ceva nu merge” ----
    Stau doar pe dispozitiv. Numerele lungi și adresele se ascund: calea unei scrieri în lista neagră conține telefonul. */
