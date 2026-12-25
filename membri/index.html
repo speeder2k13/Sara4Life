@@ -408,7 +408,7 @@ const umple = (s, c, r) => { const v = { data:zi(c.data), zi:c.data.slice(8) + '
 const smsText = (c, r) => (schimbat(c, r) ? 'NOU! ' : '') + umple(c.sms || SMS, c, r);
 const err = e => e?.code === 'not-found' ? 'Înscrierea a fost ștearsă între timp de un coleg.' : e?.code === 'permission-denied' ? 'Nu ai voie să faci asta. Verifică dacă ești în echipă.' : 'Nu s-a salvat. Verifică internetul și încearcă din nou.';
 
-let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, liberi = [], peSite = null, seLucreaza = new Set(), dupaAfis = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, astept = null, inW = false, editMu = null, cuJurnal = false, rapoarte = [], necazLa = 0;
+let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, liberi = [], peSite = null, seLucreaza = new Set(), dupaAfis = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, astept = null, inW = false, editMu = null, cuJurnal = false, rapoarte = [], necazLa = 0, pauza = false;
 
 /* ---- cont ---- */
 /* regulile Firestore știu cine e master și cine e administrator; aplicația doar le întreabă */
@@ -427,7 +427,7 @@ function incalzeste() {
   gataIncalzit = () => { clearTimeout(t); gataIncalzit = () => {}; o.forEach(f => f()); };
 }
 onAuthStateChanged(auth, async u => {
-  const s = ++ses; stop();
+  const s = ++ses; stop(); scoatePauza();
   $('login').hidden = !!u; $('app').hidden = true; $('lnm').hidden = true; sinc();
   if (!u) return;
   const mail = u.email.toLowerCase(); incalzeste();
@@ -1298,11 +1298,12 @@ const asteapta = () => inCurs.size > 0;
 /* campaniile și înscrierile vin separat; „Online” apare abia când e pe ecran și lista, iar paznicul o păzește și pe ea */
 const listaVenita = () => !cur() || !!rows[sel];
 /* pe iPhone, după revenirea în aplicație, navigator.onLine poate rămâne greșit pe „fără internet”; netProbat = s-a verificat că netul merge */
-let netProbat = false, blocat = false, blocatDe = 0, refaceri = 0, seReface = null, ascunsLa = 0;
+let netProbat = false, blocat = false, blocatDe = 0, refaceri = 0, seReface = null, seProbeaza = null, ascunsLa = 0, revenitLa = 0, miscatLa = Date.now();
 const faraNet = () => !navigator.onLine && !netProbat;
 function sinc() {
   const f = faraNet(), n = asteapta(), p = n && pastrate();
   const [k, t] = pierdut ? ['rupt', 'Legătura s-a întrerupt. Reîncarcă pagina.'] : f ? ['rupt', p ? 'Fără internet – ce ai salvat e păstrat aici și pleacă singur când revine netul.' : n ? 'Fără internet – ce ai salvat nu s-a trimis încă. Nu închide pagina.' : 'Fără internet – lista poate fi neactualizată.'] :
+    pauza ? ['trimite', 'În pauză, fiindcă nu s-a lucrat. Atinge ecranul sau mișcă mouse-ul și lista se aduce la zi.'] :
     blocat ? ['trimite', p ? 'Nu s-a trimis încă, dar e păstrat aici.' : n ? 'Nu s-a trimis încă.' : 'Nu mă pot conecta.'] : n ? ['trimite', p ? 'Se trimite…' : 'Se trimite… Nu închide pagina.'] : !legat ? ['trimite', 'Se conectează…'] : !listaVenita() && cur().data >= azi() ? ['trimite', 'Se încarcă lista…'] :
     ['', reluat ? `Online – ${reluat === 1 ? 's-a trimis o modificare rămasă' : `s-au trimis ${reluat} ${de(reluat)}modificări rămase`} de data trecută` : 'Online – totul este sincronizat'];
   if ($('sinct').textContent !== t) { $('sinct').textContent = t; if (me) urma('Sus scrie: ' + t); } $('sinc').className = k; $('sincb').hidden = f || !blocat || pierdut; $('sincn').hidden = !me || f || !(blocat || pierdut || necazLa); $('net').hidden = !f || !$('app').hidden;
@@ -1310,19 +1311,37 @@ function sinc() {
 const areNet = () => fetch(`${location.pathname}?net=${Date.now()}`, { method:'HEAD', cache:'no-store', signal:AbortSignal.timeout?.(6000) }).then(() => true, () => false);
 const verificaNet = async () => { if (!navigator.onLine) { netProbat = await areNet(); sinc(); } };
 /* Când telefonul trece în altă aplicație (de exemplu Mesaje), conexiunea poate muri fără ca Firestore să afle, iar scrierile rămân în așteptare.
-   Oprirea și pornirea rețelei deschide o conexiune nouă, pe care pleacă tot ce era netrimis. */
+   Oprirea și pornirea rețelei deschide o conexiune nouă, pe care pleacă tot ce era netrimis.
+   ATENȚIE la limita gratuită de 50.000 de citiri pe zi: la fiecare conexiune nouă, Firestore poate socoti că toată lista s-a citit din nou. Se cheamă doar când legătura chiar nu mai merge. */
 const reface = () => seReface ||= Promise.race([disableNetwork(db).then(() => enableNetwork(db)), new Promise(r => setTimeout(r, 8000))]).catch(e => console.error(e)).finally(() => { seReface = null; });
-/* paznicul: dacă ceva stă netrimis sau neconectat, reface legătura după 8, 20 și 45 de secunde, apoi din minut în minut; după 20 apare și „Reîncearcă” */
+/* întreabă serverul de un singur document, pe aceeași conexiune ca lista; dacă nu răspunde în 3 secunde, legătura e moartă și se reface */
+const proba = () => seProbeaza ||= Promise.race([getDocFromServer(doc(db, 'membri', me.mail)).then(() => true, e => e.code !== 'unavailable'), new Promise(r => setTimeout(r, 3000, false))])
+  .then(vie => { if (!vie && me && !pauza) { urma('Refac legătura, nu răspundea'); return reface(); } }).finally(() => { seProbeaza = null; });
+/* pauza: în spate, browserul încetinește fereastra după 5 minute, iar legătura poate cădea și se poate reface din minut în minut, de fiecare dată cu toată lista
+   (așa a depășit altă aplicație limita). Și pe ecran, conexiunea se reînnoiește singură cam o dată pe oră. De aceea legătura se oprește după 4 minute în spate
+   sau 30 de minute pe ecran fără nicio mișcare și se reia la prima mișcare. Ce e netrimis pleacă întâi; în spate se așteaptă cel mult 30 de minute, apoi pleacă la revenire. */
+const PAUZA_SPATE = 4 * 6e4, PAUZA_ECRAN = 30 * 6e4;
+function vreaPauza() {
+  if (pauza || !me || pierdut || seReface || seProbeaza) return;
+  const stat = Date.now() - (document.hidden && ascunsLa || miscatLa);
+  if (stat < (document.hidden && !asteapta() ? PAUZA_SPATE : PAUZA_ECRAN) || (asteapta() && !document.hidden)) return;
+  pauza = true; blocat = false; urma('Pauză, nu s-a lucrat'); sinc(); disableNetwork(db).catch(e => console.error(e));
+}
+function scoatePauza() { if (!pauza) return; pauza = false; urma('Gata pauza'); sinc(); enableNetwork(db).catch(e => console.error(e)); }
+['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, () => { miscatLa = Date.now(); scoatePauza(); }, { capture:true, passive:true }));
+addEventListener('focus', () => { if (!document.hidden) { miscatLa = Date.now(); scoatePauza(); } });
+/* paznicul: dacă ceva stă netrimis sau neconectat, reface legătura după 8, 20 și 45 de secunde, apoi tot mai rar (2, 5, 15 minute, apoi la jumătate de oră); după 20 de secunde apare și „Reîncearcă” */
 setInterval(() => {
-  if (document.hidden || !me) { blocatDe = 0; return; }
+  vreaPauza();
+  if (document.hidden || !me || pauza) { blocatDe = 0; return; }
   verificaNet();
-  const deCand = asteapta() ? Math.min(...inCurs.values()) : !legat || !listaVenita() ? blocatDe || Date.now() : 0;
+  const deCand = asteapta() ? Math.max(Math.min(...inCurs.values()), revenitLa) : !legat || !listaVenita() ? blocatDe || Date.now() : 0;
   if (!deCand || pierdut) { blocatDe = refaceri = 0; if (blocat) { blocat = false; sinc(); } return; }
   if (deCand !== blocatDe) { blocatDe = deCand; refaceri = 0; }
   const sec = (Date.now() - blocatDe) / 1000; if (blocat !== sec > 20) { blocat = sec > 20; sinc(); }
-  if (sec > ([8, 20, 45][refaceri] ?? 60 * (refaceri - 1))) { refaceri++; urma(`Refac legătura, după ${Math.round(sec)} s`); reface(); }
+  if (sec > ([8, 20, 45, 120, 300, 900][refaceri] ?? 1800 * (refaceri - 5))) { refaceri++; urma(`Refac legătura, după ${Math.round(sec)} s`); reface(); }
 }, 2000);
-const revenit = () => { netProbat = false; sinc(); verificaNet(); if (me && ascunsLa && Date.now() - ascunsLa > 1500) reface(); ascunsLa = 0; };
+const revenit = () => { netProbat = false; miscatLa = revenitLa = Date.now(); sinc(); verificaNet(); if (pauza) scoatePauza(); else if (me && ascunsLa && Date.now() - ascunsLa > 1500) proba(); ascunsLa = 0; };
 document.addEventListener('visibilitychange', () => { if (document.hidden) ascunsLa = Date.now(); else { if (ascunsLa) urma(`Revenit în aplicație după ${Math.round((Date.now() - ascunsLa) / 1000)} s`); revenit(); } });
 addEventListener('pageshow', e => { if (e.persisted) { ascunsLa ||= 1; revenit(); } });
 let reincarca = false;
@@ -1333,7 +1352,7 @@ $('sincb').onclick = async () => {
   if ([...inceput.keys()].some(nesalvat) && !confirm('Ai scris ceva într-o fereastră și nu ai salvat. Dacă reîncarci, se pierde.\n\nReîncarci?')) return;
   reincarca = true; location.reload();
 };
-addEventListener('online', () => { sinc(); if (me) reface(); }); addEventListener('offline', () => { netProbat = false; sinc(); }); sinc();
+addEventListener('online', () => { sinc(); if (me && !pauza) proba(); }); addEventListener('offline', () => { netProbat = false; sinc(); }); sinc();
 
 /* ---- jurnalul: se citește când se deschide, câte 100 de rânduri ---- */
 const ZILE = 90, PAS = 100;
