@@ -122,6 +122,10 @@ td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pres
 .site p{margin:8px 0;font-size:14px}.site .info .b{min-height:40px;padding:4px 14px;margin-top:8px;display:block}
 @media(min-width:801px){.site{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.site .cm+.cm{border-top:0}.site>:not(.cm){grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.site .cm i,.site .cm i::after{transition:none}}
+/* campaniile trecute: rezumatul fiecăreia, totalul pe an și bara „doar pentru citit” */
+.anul{margin:4px 0 22px}.anul h3{margin:0;font:800 20px var(--h)}.anul>p{margin:3px 0 0}.anul .tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.tab.trc{padding:11px 16px}.tab.trc span{display:block;margin-top:2px;color:var(--ink)}.tab.trc small{display:block;font-size:14px;color:var(--soft)}.anul .lipsa,.anul .tab small.lipsa{color:var(--bad)}
+#blo{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:10px;background:#fff;border:1px solid var(--line)}#blo.da{background:#fff3d6;border-color:#e8cf95;color:#7a4d00;font-weight:700}#blo .b{flex:none;color:var(--ink)}
+#iist ul{margin:4px 0 0;padding-left:20px}#iist li.lipsa{color:var(--bad);font-weight:700}
 /* afișul */
 #daf{width:min(980px,calc(100vw - 20px))}#daf .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:8px 28px;align-items:start}#fprev{position:sticky;top:0;margin-top:14px}
 #fcv{aspect-ratio:1080/1528;background:var(--bg);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft)}#fcv canvas{width:100%;height:100%;display:block}
@@ -212,6 +216,7 @@ tr.r.w td{background:#fff}tr.r.w td:first-child{border-left-color:#8c8c93}tr.r.w
     <div class="tabs" id="tabs"></div>
     <section id="camp" hidden>
       <div class="sum" id="sum"></div><div id="warn" class="warn" role="alert" hidden></div>
+      <div id="blo" class="info" hidden><span></span><button type="button" class="b" id="bblo"></button></div>
       <div class="tools"><button class="b p" id="badd">+ Adaugă înscriere</button>
         <input id="q" type="search" placeholder="Caută nume, telefon, localitate" aria-label="Caută">
         <div class="cine2" role="group" aria-label="Ale cui înscrieri vezi"><button class="b" id="btoti" aria-pressed="true">Toată lista<span></span></button><button class="b" id="bmine" aria-pressed="false">Doar ale mele<span></span></button></div>
@@ -223,7 +228,7 @@ tr.r.w td{background:#fff}tr.r.w td:first-child{border-left-color:#8c8c93}tr.r.w
       <div class="tools wt"><button class="b p" id="wadd">+ Adaugă în lista de așteptare</button><input id="wq" type="search" placeholder="Caută nume, telefon, localitate" aria-label="Caută în lista de așteptare"><select id="wloc" aria-label="Arată după localitate"></select></div>
       <div id="wl"></div></section>
     <div id="gol" class="gol" hidden></div>
-    <details id="trecute" hidden style="margin:26px 0"><summary style="padding:12px 0;font-weight:700">Campanii trecute</summary><div class="tabs" id="tabs2"></div></details>
+    <details id="trecute" hidden style="margin:26px 0"><summary style="padding:12px 0;font-weight:700">Campanii trecute</summary><div id="tabs2"></div></details>
   </div>
 </div>
 
@@ -233,7 +238,7 @@ tr.r.w td{background:#fff}tr.r.w td:first-child{border-left-color:#8c8c93}tr.r.w
   <p class="info">Întreabă: femela are <b>peste 6 luni</b> și <b>nu alăptează</b>? Masculul are <b>peste 1 an</b>? E de rasă comună?</p>
   <label for="inume">Numele persoanei (întâi numele de familie)</label><input id="inume" maxlength="120" autocomplete="off" autocapitalize="words" placeholder="Popa Ionuț" required>
   <label for="itel">Telefon</label><input id="itel" type="tel" maxlength="30" autocomplete="off" required>
-  <p class="info bad" id="itelw" role="status" hidden></p><p class="info bad" id="ineg" role="status" hidden></p>
+  <p class="info bad" id="itelw" role="status" hidden></p><p class="info bad" id="ineg" role="status" hidden></p><div class="info" id="iist" role="status" hidden></div>
   <label for="iloc">Localitatea de unde vine</label><input id="iloc" maxlength="120" list="locs" autocomplete="off" required><datalist id="locs"></datalist>
   <div class="two"><div><label for="ic">Câini</label><div class="step"><button type="button" data-s="ic" data-v="-1" aria-label="Un câine mai puțin">−</button><input id="ic" type="number" inputmode="numeric" min="0" max="50" value="0"><button type="button" data-s="ic" data-v="1" aria-label="Un câine în plus">+</button></div></div>
   <div><label for="ip">Pisici</label><div class="step"><button type="button" data-s="ip" data-v="-1" aria-label="O pisică mai puțin">−</button><input id="ip" type="number" inputmode="numeric" min="0" max="50" value="0"><button type="button" data-s="ip" data-v="1" aria-label="O pisică în plus">+</button></div></div></div>
@@ -408,7 +413,7 @@ const umple = (s, c, r) => { const v = { data:zi(c.data), zi:c.data.slice(8) + '
 const smsText = (c, r) => (schimbat(c, r) ? 'NOU! ' : '') + umple(c.sms || SMS, c, r);
 const err = e => e?.code === 'not-found' ? 'Înscrierea a fost ștearsă între timp de un coleg.' : e?.code === 'permission-denied' ? 'Nu ai voie să faci asta. Verifică dacă ești în echipă.' : 'Nu s-a salvat. Verifică internetul și încearcă din nou.';
 
-let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, liberi = [], peSite = null, seLucreaza = new Set(), dupaAfis = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, astept = null, inW = false, editMu = null, cuJurnal = false, rapoarte = [], necazLa = 0, pauza = false;
+let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, liberi = [], peSite = null, seLucreaza = new Set(), dupaAfis = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, astept = null, inW = false, editMu = null, cuJurnal = false, rapoarte = [], necazLa = 0, pauza = false, arhiva = null, deblocat = null;
 
 /* ---- cont ---- */
 /* regulile Firestore știu cine e master și cine e administrator; aplicația doar le întreabă */
@@ -499,7 +504,7 @@ $('puit').onclick = async () => {
 };
 
 /* ---- date ---- */
-function stop() { gataIncalzit(); off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; neagra = null; astept = null; inW = false; $('wl').innerHTML = $('wsum').innerHTML = $('wloc').innerHTML = $('wq').value = ''; liberi = []; peSite = null; seLucreaza.clear(); dupaAfis = null; legat = pierdut = reluareaCeruta = false; sel = null; me = null; Object.keys(steme).forEach(k => delete steme[k]); admin = master = cuJurnal = false; roluri = {}; jurnal = []; rapoarte = []; necazLa = 0; $('jl').innerHTML = $('jr').innerHTML = $('jc').innerHTML = $('rtxt').textContent = $('rt').value = ''; semnRap(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = $('nl').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
+function stop() { gataIncalzit(); off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; neagra = null; astept = null; arhiva = null; deblocat = null; incercate.clear(); inW = false; $('wl').innerHTML = $('wsum').innerHTML = $('wloc').innerHTML = $('wq').value = ''; liberi = []; peSite = null; seLucreaza.clear(); dupaAfis = null; legat = pierdut = reluareaCeruta = false; sel = null; me = null; Object.keys(steme).forEach(k => delete steme[k]); admin = master = cuJurnal = false; roluri = {}; jurnal = []; rapoarte = []; necazLa = 0; $('jl').innerHTML = $('jr').innerHTML = $('jc').innerHTML = $('rtxt').textContent = $('rt').value = ''; semnRap(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = $('nl').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
 const lost = e => { console.error(e); if (!me) return; pierdut = true; sinc(); if (e.code === 'permission-denied') { rows = {}; camps = []; $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = ''; document.querySelectorAll('dialog[open]').forEach(d => d.close()); } $('gol').hidden = false; $('gol').textContent = e.code === 'permission-denied' ? 'Nu mai ai acces la date. Vorbește cu administratorul.' : 'S-a întrerupt legătura cu baza de date. Reîncarcă pagina.'; $('camp').hidden = $('wait').hidden = true; };
 function start() {
   off.push(onSnapshot(collection(db, 'campanii'), { includeMetadataChanges:true }, s => {
@@ -509,7 +514,7 @@ function start() {
     camps.filter(c => c.data >= azi()).forEach(c => listen(c.id));
     if (legat) try { localStorage.setItem(CAMPANII, JSON.stringify(camps.filter(c => c.data >= azi()).map(c => c.id))); } catch {}
     if (!camps.some(c => c.id === sel)) sel = (camps.find(c => c.data >= azi()) || {}).id || null;
-    draw(); sinc();
+    draw(); sinc(); completeazaArhiva();
   }, lost));
   off.push(onSnapshot(collection(db, 'membri'), s => { team = s.docs.map(d => ({ mail:d.id, ...d.data() })); drawTeam(); const m = team.find(t => t.mail === me?.mail); if (m) { const alte = !!me.site !== !!m.site || !!me.plin !== !!m.plin; Object.assign(me, { nume:m.nume, site:m.site, plin:m.plin }); $('cine').textContent = m.nume; if (alte) draw(); } }, e => admin ? lost(e) : console.error(e)));
   /* afișele făcute înainte să existe campania în aplicație */
@@ -518,6 +523,11 @@ function start() {
   off.push(onSnapshot(collection(db, 'site'), s => { peSite = new Map(s.docs.map(d => [d.id, d.data()])); draw(); }, e => { console.error(e); peSite = null; draw(); }));
   /* null = nu se poate citi, de obicei fiindcă regulile noi nu sunt publicate */
   off.push(onSnapshot(collection(db, 'asteptare'), s => { astept = s.docs.map(d => { const x = d.data({ serverTimestamps:'estimate' }); return { id:d.id, ...x, t:x.creatLa?.toMillis?.() ?? Date.now() }; }).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1)); draw(); }, e => { console.error(e); astept = null; draw(); }));
+  /* null = nu se poate citi, de obicei fiindcă regulile noi nu sunt publicate; atunci campaniile trecute arată ca înainte */
+  off.push(onSnapshot(collection(db, 'arhiva'), { includeMetadataChanges:true }, s => {
+    if (s.metadata.fromCache && !arhiva) return;
+    arhiva = new Map(s.docs.map(d => [d.id, d.data()])); draw(); completeazaArhiva(); Object.keys(subs).forEach(arhiveaza);
+  }, e => { console.error(e); arhiva = null; if (me) draw(); }));
   if (master && cuJurnal) off.push(onSnapshot(query(collection(db, 'rapoarte'), orderBy('creatLa', 'desc'), limit(50)), s => { rapoarte = s.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:'estimate' }) })); semnRap(); if ($('dj').open) drawRap(); }, e => console.error(e)));
   /* dacă lista neagră nu se poate citi, înscrierile merg mai departe, dar formularul spune că numărul nu e verificat */
   off.push(onSnapshot(collection(db, 'neagra'), s => { neagra = new Map(s.docs.map(d => [d.id, { id:d.id, ...d.data({ serverTimestamps:'estimate' }) }])); drawNeagra(); draw(); }, e => { console.error(e); neagra = null; if (me) { drawNeagra(); draw(); } }));
@@ -525,9 +535,41 @@ function start() {
 function listen(id) {
   if (subs[id]) return;
   subs[id] = onSnapshot(collection(db, 'campanii', id, 'inscrieri'), { includeMetadataChanges:true }, s => {
-    rows[id] = s.docs.map(d => { const x = d.data({ serverTimestamps:'estimate' }); return { id:d.id, ...x, pend:d.metadata.hasPendingWrites, t:x.creatLa?.toMillis?.() ?? Date.now() }; }).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+    rows[id] = randuri(s); if (s.metadata.fromCache || s.metadata.hasPendingWrites) sigure.delete(id); else { sigure.add(id); arhiveaza(id); }
     draw(); if (id === sel) sinc();
   }, lost);
+}
+const randuri = s => s.docs.map(d => { const x = d.data({ serverTimestamps:'estimate' }); return { id:d.id, ...x, pend:d.metadata.hasPendingWrites, t:x.creatLa?.toMillis?.() ?? Date.now() }; }).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+
+/* ---- arhiva: pentru fiecare campanie trecută, un singur document cu cifrele ei și cu cine a fost înscris (colecția „arhiva”, regulile Firestore v15).
+   Din el vin rezumatele, totalul pe an și istoricul omului, fără să se recitească listele vechi (limita e de 50.000 de citiri pe zi).
+   Îl scrie aplicația singură: o dată după ziua campaniei, apoi de fiecare dată când lista e deschisă și cifrele nu se mai potrivesc, de exemplu după „Nu a venit”. ---- */
+const sigure = new Set(), incercate = new Set(), arhivaT = {}; // sigure = listele venite întregi de la server, fără nimic netrimis
+function rezumat(c, lista) {
+  const l = lista.filter(r => r.stare !== 'renuntat'), a = l.filter(r => r.absent), s = (v, k) => v.reduce((n, r) => n + r[k], 0);
+  return { data:c.data, caini:s(l, 'caini'), pisici:s(l, 'pisici'), persoane:l.length, lipsa:a.length, lipsaAnimale:s(a, 'caini') + s(a, 'pisici'),
+    oameni:l.map(r => ({ tel:digits(r.telefon), nume:r.nume, k:r.caini + r.pisici, cum:r.absent ? 'lipsa' : r.stare })) };
+}
+const semnArhiva = d => d ? JSON.stringify([d.data, d.caini, d.pisici, d.persoane, d.lipsa, d.lipsaAnimale, d.oameni.map(o => [o.tel, o.nume, o.k, o.cum])]) : '';
+const scrieArhiva = (c, lista) => { const v = rezumat(c, lista); return semnArhiva(v) === semnArhiva(arhiva.get(c.id)) ? null : writeBatch(db).set(doc(db, 'arhiva', c.id), v).commit().catch(e => console.error(e)); };
+/* așteaptă puțin, ca mai multe apăsări la rând să ducă la o singură scriere */
+function arhiveaza(id) {
+  clearTimeout(arhivaT[id]); arhivaT[id] = setTimeout(() => { const c = campCu(id); if (me && arhiva && c && c.data < azi() && rows[id] && sigure.has(id)) scrieArhiva(c, rows[id]); }, 800);
+}
+/* campaniile trecute care nu au încă rezumat: lista fiecăreia se citește o singură dată */
+async function completeazaArhiva() {
+  if (!me || !arhiva || !legat) return; const s = ses;
+  for (const c of camps.filter(c => c.data < azi() && arhiva.get(c.id)?.data !== c.data)) {
+    const k = c.id + c.data; if (incercate.has(k)) continue; incercate.add(k);
+    if (subs[c.id]) { arhiveaza(c.id); continue; }
+    try { const l = await getDocsFromServer(collection(db, 'campanii', c.id, 'inscrieri')); if (s !== ses || !arhiva) return; if (campCu(c.id)?.data === c.data) scrieArhiva(c, randuri(l)); }
+    catch (e) { console.error(e); if (s === ses) incercate.delete(k); return; } // se încearcă din nou la următoarea conectare
+  }
+}
+/* unde a mai fost înscris numărul acesta: întâi unde nu a venit, apoi de la cea mai nouă campanie trecută */
+function istoric(tel, fara) {
+  const d = digits(tel); if (d.length < 9 || !arhiva) return [];
+  return camps.filter(c => c.data < azi() && c.id !== fara).reverse().flatMap(c => (arhiva.get(c.id)?.oameni || []).filter(o => o.tel === d).map(o => ({ ...o, c }))).sort((a, b) => (b.cum === 'lipsa') - (a.cum === 'lipsa'));
 }
 /* Persoanele primesc loc în ordinea înscrierii; cei care au renunțat nu ocupă loc.
    Animalele unei persoane nu se împart: dacă mai e măcar un loc când îi vine rândul, au loc toate, chiar dacă ținta se depășește puțin.
@@ -554,20 +596,35 @@ function tab(c) {
   const x = calc(c), l = !!rows[c.id];
   return `<button class="tab" data-id="${esc(c.id)}" aria-pressed="${c.id === sel && !inW}"><b>${esc(c.loc)}, ${zi(c.data)}</b><span class="${x.rest <= 0 && l ? 'plin' : ''}">${!l ? 'Deschide' : x.rest > 0 ? 'Mai ' + (x.rest === 1 ? 'e ' : 'sunt ') + locuri(x.rest) : x.rest === 0 ? 'Plin' : 'Peste țintă cu ' + -x.rest}</span></button>`;
 }
+const lipsaText = (n, k) => `Nu ${n === 1 ? 'a' : 'au'} venit: ${pers(n)}, ${ani(k)}`;
+function tabTrecut(c) {
+  const a = arhiva.get(c.id), k = a && a.caini + a.pisici;
+  return `<button class="tab trc" data-id="${esc(c.id)}" aria-pressed="${c.id === sel && !inW}"><b>${esc(c.loc)}, ${zi(c.data)}</b>${!a ? '<small>Deschide</small>' : !k ? '<span>Nimeni înscris</span>' : `<span>${ani(k)} ${k === 1 ? 'înscris' : 'înscrise'}</span><small>Câini:&nbsp;${a.caini} · Pisici:&nbsp;${a.pisici} · Persoane:&nbsp;${a.persoane}</small>${a.lipsa ? `<small class="lipsa">${lipsaText(a.lipsa, a.lipsaAnimale)}</small>` : ''}`}</button>`;
+}
+function trecuteHtml(vechi) {
+  if (!arhiva) return `<div class="tabs">${vechi.map(tab).join('')}</div>`;
+  return [...new Set(vechi.map(c => c.data.slice(0, 4)))].map(an => {
+    const l = vechi.filter(c => c.data.startsWith(an)), a = l.map(c => arhiva.get(c.id)).filter(Boolean), s = k => a.reduce((n, x) => n + x[k], 0), tot = s('caini') + s('pisici'), n = l.length - a.length;
+    return `<section class="anul"><h3>Total ${an}</h3><p><b>${ani(tot)}</b> ${tot === 1 ? 'înscris' : 'înscrise'} la ${a.length === 1 ? '1 campanie' : `${a.length} ${de(a.length)}campanii`} · Câini:&nbsp;<b>${s('caini')}</b> · Pisici:&nbsp;<b>${s('pisici')}</b> · Persoane:&nbsp;<b>${s('persoane')}</b></p>${s('lipsa') ? `<p><span class="lipsa">${lipsaText(s('lipsa'), s('lipsaAnimale'))}.</span> Fără ei: <b>${ani(tot - s('lipsaAnimale'))}</b>.</p>` : ''}${n ? `<p>${n === 1 ? 'O campanie nu e' : `${n} ${de(n)}campanii nu sunt`} încă în total.</p>` : ''}<div class="tabs">${l.map(tabTrecut).join('')}</div></section>`;
+  }).join('');
+}
 function draw() {
   if (!me) return;
   const vii = camps.filter(c => c.data >= azi()), vechi = camps.filter(c => c.data < azi()).reverse();
   $('tabs').innerHTML = vii.map(tab).join('') + `<div class="rnd2"><button class="tab nou" id="bnew">+ Campanie nouă</button>${tabW()}</div>`;
   $('bnew').onclick = () => openCamp(null); $('bast').onclick = () => { inW = true; draw(); };
-  $('trecute').hidden = !vechi.length; $('tabs2').innerHTML = vechi.map(tab).join('');
+  $('trecute').hidden = !vechi.length; $('tabs2').innerHTML = trecuteHtml(vechi);
   const c = cur(); if (c) listen(c.id); $('camp').hidden = !c || inW; $('gol').hidden = !!c || inW; $('wait').hidden = !inW; if (inW) drawW();
   if (!c) { $('gol').textContent = 'Nu e nicio campanie deschisă. Apasă „+ Campanie nouă” și pune data, locul și ținta.'; return; }
+  const trecut = c.data < azi(), inchis = trecut && deblocat !== c.id;
   const x = calc(c), bun = x.n - x.faraLoc, max = Math.max(x.n, c.tinta);
-  $('sum').innerHTML = `<h2>${esc(unde(c))}, ${zi(c.data)} <button class="b" id="bedit">Modifică</button> <button class="b" id="bsms">Text SMS și ore</button>${c.afis || c.data >= azi() ? ' <button class="b" id="bafis">Afiș</button>' : ''}</h2>
+  $('sum').innerHTML = `<h2>${esc(unde(c))}, ${zi(c.data)}${inchis ? '' : ` <button class="b" id="bedit">${trecut ? 'Modifică campania' : 'Modifică'}</button> <button class="b" id="bsms">Text SMS și ore</button>`}${c.afis || c.data >= azi() ? ' <button class="b" id="bafis">Afiș</button>' : ''}</h2>
     <div class="tot">${x.n}<small> din ${ani(c.tinta)}</small></div><div class="rest ${x.rest <= 0 ? 'plin' : ''}">${x.rest > 0 ? 'Mai ' + (x.rest === 1 ? 'e ' : 'sunt ') + locuri(x.rest) : x.rest === 0 ? 'Listă plină' : 'Peste țintă cu ' + ani(-x.rest)}</div>
     <div class="bar"><i style="width:${bun / max * 100}%"></i><i style="width:${(x.n - bun) / max * 100}%"></i></div>
     <div class="det">Câini: <b>${x.caini}</b> · Pisici: <b>${x.pisici}</b> · Persoane: <b>${x.pers}</b> · Animale confirmate: <b>${x.conf}</b>${x.abs ? ` · Nu au venit: <b>${x.abs === 1 ? '1 persoană' : `${x.abs} ${de(x.abs)}persoane`}, ${ani(x.absAni)}</b>` : ''}</div>${siteHtml(c)}`;
-  $('bedit').onclick = () => openCamp(c); $('bsms').onclick = () => openM(c); if ($('bafis')) $('bafis').onclick = () => afisLa(c);
+  $('blo').hidden = !trecut; $('blo').classList.toggle('da', !inchis); $('badd').hidden = inchis;
+  $('blo').firstChild.textContent = inchis ? 'Campanie trecută, doar pentru citit. „Nu a venit” îl poți pune oricând.' : 'Acum poți modifica această campanie trecută.'; $('bblo').textContent = inchis ? 'Modifică' : 'Gata';
+  if (!inchis) { $('bedit').onclick = () => openCamp(c); $('bsms').onclick = () => openM(c); } if ($('bafis')) $('bafis').onclick = () => afisLa(c);
   $('warn').hidden = x.rest >= 0; $('warn').classList.toggle('bun', !x.faraLoc);
   $('warn').textContent = x.rest >= 0 ? '' : x.faraLoc ? `Atenție! Ai depășit ținta cu ${ani(-x.rest)}. ${x.faraLoc === 1 ? 'Animalul cu roșu nu are loc.' : `Cele ${ani(x.faraLoc)} cu roșu nu au loc.`}` : `Lista e plină. Ținta e depășită cu ${ani(-x.rest)}, dar toți cei înscriși au loc.`;
   /* numerele de pe comutator: persoane, fără cei care au renunțat, ca la „Persoane” */
@@ -575,6 +632,7 @@ function draw() {
   $('btoti').lastChild.textContent = nr(() => true); $('bmine').lastChild.textContent = nr(r => r.deMail === me.mail); $('flt').classList.toggle('ales', !!$('flt').value);
   drawList(c, x);
 }
+$('bblo').onclick = () => { deblocat = deblocat === sel ? null : sel; draw(); };
 function vis(x) {
   const f = $('flt').value, q = plain($('q').value.trim()), qd = q.replace(/\D/g, '');
   return x.list.filter(r => (!f || (f === 'peste' ? r.peste > 0 : f === 'farasms' ? deTrimis(cur(), r) : f === 'asteapta' ? r.stare === 'inscris' && !!r.smsLa : f === 'absent' ? !!r.absent && r.stare !== 'renuntat' : r.stare === f)) && (!mine || r.deMail === me.mail) && (!q || plain([r.nume, r.localitate, r.comentarii, r.de].join(' ')).includes(q) || (qd.length > 2 && r.telefon.replace(/\D/g, '').includes(qd))));
@@ -582,14 +640,14 @@ function vis(x) {
 const tipuri = r => `<span class="tipuri">${tip(r).split(', ').map(s => `<span>${s}</span>`).join('')}</span>`;
 const alfabetic = l => [...l].sort((a, b) => a.nume.localeCompare(b.nume, 'ro', { sensitivity:'base' }));
 function drawList(c, x) {
-  const v = vis(x), q0 = $('q').value.trim(), trecut = c.data < azi();
+  const v = vis(x), q0 = $('q').value.trim(), trecut = c.data < azi(), inchis = trecut && deblocat !== c.id;
   if ($('flt').value === 'absent') v.sort((a, b) => b.k - a.k); // întâi cei cu multe animale
-  $('list').innerHTML = !rows[c.id] ? '<div class="gol">Se încarcă…</div>' : !v.length ? `<div class="gol">${x.list.length ? mine && !$('flt').value && !q0 ? 'Nu ai înscris încă pe nimeni la această campanie.' : 'Nimeni nu se potrivește cu ce ai ales.' : 'Încă nu e nimeni înscris. Apasă „+ Adaugă înscriere” când sună prima persoană.'}</div>` :
+  $('list').innerHTML = !rows[c.id] ? '<div class="gol">Se încarcă…</div>' : !v.length ? `<div class="gol">${x.list.length ? mine && !$('flt').value && !q0 ? 'Nu ai înscris încă pe nimeni la această campanie.' : 'Nimeni nu se potrivește cu ce ai ales.' : trecut ? 'La această campanie nu a fost nimeni înscris.' : 'Încă nu e nimeni înscris. Apasă „+ Adaugă înscriere” când sună prima persoană.'}</div>` :
   `<table><thead><tr><th class="h0">Nr.</th><th class="h1">Nume</th><th class="h2">Total</th><th>Animale</th><th>Localitate</th><th>Telefon</th><th>Programat de</th><th>Comentarii</th><th>Stare</th><th></th></tr></thead><tbody>${v.map(r => `<tr class="r ${r.stare === 'renuntat' ? 'o' : r.peste ? 'x' : ''}">
     <td class="c0">${r.nr}</td><td class="c1 nm">${esc(r.nume)}${numeNeagra(r.nume).length ? '<span class="romb" role="img" aria-label="Același nume ca în lista neagră" title="Același nume ca în lista neagră">◆</span>' : ''}</td>
     <td class="c2"><span class="an">${r.k}</span>${r.stare === 'renuntat' ? '' : `<span class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(r.ok, 20))}${'<i class="x"></i>'.repeat(Math.min(r.peste, 20))}</span>`}${r.peste ? '<span class="peste">fără loc</span>' : ''}</td><td class="c9">${tipuri(r)}</td>
     <td class="c3">${esc(r.localitate)}</td><td class="c4"><a href="tel:${esc(normTel(r.telefon))}">${esc(r.telefon)}</a>${telGresit(r.telefon) ? '<span class="peste">verifică nr.</span>' : ''}${inNeagra(r.telefon) ? '<span class="romb" role="img" aria-label="Numărul e în lista neagră" title="Numărul e în lista neagră">◆</span>' : ''}</td><td class="c5">${esc(r.de)}${ora(c, r) ? ', ora ' + esc(ora(c, r)) : ''}${dinLista(c.id, r.id) ? '<span class="din">din lista de așteptare</span>' : ''}</td><td class="c6">${esc(r.comentarii)}</td><td class="c7 st">${r.pend ? '<small class="peste" style="margin:0;display:block">se salvează…</small>' : ''}${stare(r)}${r.absent && r.stare !== 'renuntat' ? '<small class="peste" style="margin:0;display:block">nu a venit</small>' : trecut ? '' : schimbat(c, r) ? '<small class="peste" style="margin:0;display:block">detalii schimbate</small>' : r.stare === 'confirmat' && !r.smsLa ? '<small class="peste" style="margin:0;display:block">SMS netrimis</small>' : r.stare === 'inscris' && r.smsLa?.toDate ? `<small>${r.smsLa.toDate().toLocaleDateString('ro-RO', { day:'numeric', month:'short' })}${r.smsDe && r.smsDe !== r.de ? ', ' + esc(r.smsDe) : ''}</small>` : ''}</td>
-    <td class="c8">${c.data <= azi() && r.stare !== 'renuntat' && (trecut || r.stare === 'confirmat') ? `<button class="b" data-a="${esc(r.id)}" aria-pressed="${!!r.absent}" aria-label="Nu a venit: ${esc(r.nume)}">Nu a venit</button> ` : ''}${r.absent && r.stare !== 'renuntat' && !inNeagra(r.telefon) ? `<button class="b n" data-n="${esc(r.id)}" aria-label="Adaugă în lista neagră: ${esc(r.nume)}">◆ Lista neagră</button> ` : ''}${!trecut && r.stare === 'inscris' && r.smsLa ? `<button class="b k" data-k="${esc(r.id)}" aria-label="Confirmă ${esc(r.nume)}">Confirmă</button> ` : ''}${!trecut && !r.absent && deTrimis(c, r) ? `<a class="b" data-sms="${esc(r.id)}" aria-label="Trimite SMS la ${esc(r.nume)}" href="sms:${esc(normTel(r.telefon))}?&amp;body=${encodeURIComponent(smsText(c, r))}">${r.smsLa ? 'SMS nou' : 'SMS'}</a> ` : ''}${trecut ? '' : `<button class="b lat2" data-mu="${esc(r.id)}" aria-label="Mută ${esc(r.nume)}">Mută</button> `}<button class="b cr" data-e="${esc(r.id)}" title="Modifică" aria-label="Modifică ${esc(r.nume)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></td></tr>`).join('')}</tbody></table>`;
+    <td class="c8">${c.data <= azi() && r.stare !== 'renuntat' && (trecut || r.stare === 'confirmat') ? `<button class="b" data-a="${esc(r.id)}" aria-pressed="${!!r.absent}" aria-label="Nu a venit: ${esc(r.nume)}">Nu a venit</button> ` : ''}${r.absent && r.stare !== 'renuntat' && !inNeagra(r.telefon) ? `<button class="b n" data-n="${esc(r.id)}" aria-label="Adaugă în lista neagră: ${esc(r.nume)}">◆ Lista neagră</button> ` : ''}${!trecut && r.stare === 'inscris' && r.smsLa ? `<button class="b k" data-k="${esc(r.id)}" aria-label="Confirmă ${esc(r.nume)}">Confirmă</button> ` : ''}${!trecut && !r.absent && deTrimis(c, r) ? `<a class="b" data-sms="${esc(r.id)}" aria-label="Trimite SMS la ${esc(r.nume)}" href="sms:${esc(normTel(r.telefon))}?&amp;body=${encodeURIComponent(smsText(c, r))}">${r.smsLa ? 'SMS nou' : 'SMS'}</a> ` : ''}${trecut ? '' : `<button class="b lat2" data-mu="${esc(r.id)}" aria-label="Mută ${esc(r.nume)}">Mută</button> `}${inchis ? '' : `<button class="b cr" data-e="${esc(r.id)}" title="Modifică" aria-label="Modifică ${esc(r.nume)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button>`}</td></tr>`).join('')}</tbody></table>`;
   /* foaia de print (A4 în picioare; 130 de animale trebuie să încapă pe cel mult 3 pagini, deci un rând de om, un rând de tabel): alfabetic, fără culori, fără ținte și fără cei care au renunțat */
   const f = $('flt'), a = alfabetic(v).filter(r => f.value === 'renuntat' || r.stare !== 'renuntat'), s = k => a.reduce((n, r) => n + r[k], 0), doar = [mine && 'înscriși de ' + esc(me.nume), f.value && f.selectedOptions[0].text, q0 && 'căutarea ' + esc(q0)].filter(Boolean).join(', ');
   const scurt = t => `<td class="m${t.length < 18 ? ' u' : ''}">${esc(t)}</td>`; // textul scurt stă pe un singur rând
@@ -598,7 +656,7 @@ function drawList(c, x) {
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.id) { inW = false; sel = t.dataset.id; listen(sel); $('q').value = ''; $('flt').value = ''; setMine(false); draw(); if (t.closest('#tabs2')) scrollTo(0, 0); }
+  if (t.dataset.id) { const jos = t.closest('#tabs2'); inW = false; deblocat = null; sel = t.dataset.id; listen(sel); $('q').value = ''; $('flt').value = ''; setMine(false); draw(); if (jos) scrollTo(0, 0); }
   else if (t.dataset.a) { const r = rows[sel].find(r => r.id === t.dataset.a); scrie(schimbaDoc(doc(db, 'campanii', sel, 'inscrieri', r.id), { absent:r.absent ? deleteField() : true }, jr(r.absent ? 'ins-lipsa0' : 'ins-lipsa', r.nume, numeC(cur()), tip(r)))); }
   else if (t.dataset.n) dinInscriere(rows[sel].find(r => r.id === t.dataset.n), cur());
   else if (t.dataset.nm) openN(neagra.get(t.dataset.nm));
@@ -632,6 +690,8 @@ function info() {
   tw.textContent = w ? `Verifică numărul: ${w}.` : '';
   const ng = inNeagra($('itel').value), nn = numeNeagra($('inume').value)[0], np = $('ineg'); np.hidden = !ng && !nn && !!neagra; np.textContent = ng ? `Numărul e în lista neagră: ${ng.motiv}` : nn ? `Același nume ca în lista neagră (${nn.telefon}). Verifică dacă e aceeași persoană.` : 'Lista neagră nu s-a încărcat, deci numărul nu e verificat.';
   $('ineag').hidden = !r || !!inNeagra(r.telefon);
+  const ist = istoric($('itel').value, editI.c), altNume = o => String(cuvinte(o.nume)) === String(cuvinte($('inume').value)) ? '' : `, pe numele ${esc(o.nume)}`; $('iist').hidden = !ist.length;
+  $('iist').innerHTML = !ist.length ? '' : `<b>Numărul acesta a mai fost înscris:</b><ul>${ist.slice(0, 4).map(o => `<li${o.cum === 'lipsa' ? ' class="lipsa"' : ''}>${o.cum === 'lipsa' ? 'nu a venit la' : o.cum === 'confirmat' ? 'a fost la' : 'înscris, dar neconfirmat, la'} ${esc(o.c.loc)}, ${zi(o.c.data)}, cu ${ani(o.k)}${altNume(o)}</li>`).join('')}</ul>${ist.length > 4 ? `și încă ${ist.length - 4 === 1 ? 'o dată' : `de ${ist.length - 4} ori`}` : ''}`;
   const d = digits($('itel').value), acelasi = x => x.id !== r?.id && x.stare !== 'renuntat' && digits(x.telefon) === d, la = d.length < 9 ? null : editI.w ? camps.find(k => k.data >= azi() && (rows[k.id] || []).some(acelasi)) : c;
   const a = la && (rows[la.id] || []).find(acelasi), l = d.length > 8 && !a && listaW().find(acelasi);
   $('idup').hidden = !a && !l; $('idup').textContent = a ? `Numărul acesta e deja înscris${editI.w ? ` la ${la.loc}, ${zi(la.data)}` : ''}: ${a.nume}, ${ani(a.caini + a.pisici)}.` : l ? `Numărul acesta e deja în lista de așteptare: ${l.nume}, ${ani(l.caini + l.pisici)}.${editI.w ? '' : ' Atașează-l mai bine de acolo, ca să nu apară de două ori.'}` : '';
@@ -1000,7 +1060,7 @@ $('cdel').onclick = async () => {
     const s = await getDocsFromServer(collection(db, 'campanii', c.id, 'inscrieri'));
     for (let i = 0; i < s.docs.length; i += 400) { const b = writeBatch(db); s.docs.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit(); }
     if (peSite?.has(c.id)) await scoateDePeSite(c.id);
-    const b = writeBatch(db); b.delete(doc(db, 'campanii', c.id)); await cuJr(b, jr('camp-sters', '', numeC(c), `cu ${s.size} ${de(s.size)}înscrieri`)).commit(); $('dc').close();
+    const b = writeBatch(db); b.delete(doc(db, 'campanii', c.id)); if (arhiva?.has(c.id)) b.delete(doc(db, 'arhiva', c.id)); await cuJr(b, jr('camp-sters', '', numeC(c), `cu ${s.size} ${de(s.size)}înscrieri`)).commit(); $('dc').close();
   } catch (e) { $('cm').textContent = err(e); }
   $('cdel').disabled = false;
 };
