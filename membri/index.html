@@ -107,7 +107,7 @@ td .b.k{background:var(--ok);border-color:var(--ok);color:#fff}td.c8{white-space
 .txt{background:var(--bg);border-radius:12px;padding:11px 14px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 td .b.n{background:var(--ink);border-color:var(--ink);color:#fff}td .b[aria-pressed=true]{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 .st small.peste{color:var(--bad);font-weight:700}.romb{display:inline-block;margin-left:6px;font-size:17px;line-height:1;color:var(--ink);cursor:help}#ntel{font-weight:700;color:inherit}#nl .ech{align-items:flex-start}#nl .ech p{margin:4px 0 0;font-size:15px;white-space:pre-wrap}#nl .ech .b{padding:6px 14px;font-size:14px}#nl .bt{display:flex;flex-direction:column;gap:6px;margin:0}
-/* jurnalul și rapoartele, doar pentru master; „Ceva nu merge”, pentru toți */
+/* jurnalul și rapoartele, pentru master și (doar de citit) administrator; „Ceva nu merge”, pentru toți */
 #dj{width:min(720px,calc(100vw - 20px))}#jl h3{margin:20px 0 2px;font:800 16px var(--h)}.jr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}.jr time{color:var(--soft);font-variant-numeric:tabular-nums}.jr p{margin:0;overflow-wrap:anywhere}.jr small{display:block;font-size:14px;color:var(--soft)}.jr .ros{color:var(--bad);font-weight:700}.jr .tz{display:inline-block;margin-top:4px;padding:1px 9px;border-radius:99px;background:#fff3d6;color:#7a4d00;font-size:13px;font-weight:700}
 .jf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:8px;margin-top:14px}@media (max-width:480px){.jf{grid-template-columns:minmax(0,1fr)}}#jmai{width:100%;margin-top:14px}#rm.bun{background:var(--okbg);color:var(--ok);font-weight:700}#dj .act{position:sticky;bottom:-24px;background:#fff;margin:12px -24px -24px;padding:12px 24px 24px;justify-content:flex-end}
 #dj .cine2{margin-top:14px;border-color:var(--line)}.rp{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}.rp p{margin:4px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}.rp small{color:var(--soft);font-size:14px}.rp .bt{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.rp .bt .b{min-height:44px;padding:6px 14px;font-size:15px}.rp .nou1{margin-left:8px;padding:1px 9px;border-radius:99px;background:var(--red);color:#fff;font-size:12.5px;font-weight:700}
@@ -344,7 +344,7 @@ tr.r.w td{background:#fff}tr.r.w td:first-child{border-left-color:#8c8c93}tr.r.w
   <div class="cine2" role="group" aria-label="Ce vezi"><button type="button" class="b" id="jta" aria-pressed="true">Activitate</button><button type="button" class="b" id="jtr" aria-pressed="false">Rapoarte</button></div>
   <div id="ja"><div class="jf"><input id="jq" type="search" placeholder="Caută nume, campanie" aria-label="Caută în jurnal"><select id="jc" aria-label="Arată după coleg"></select></div>
   <div id="jl"></div><button type="button" class="b" id="jmai" hidden>Arată mai vechi</button></div><div id="jr" hidden></div>
-  <p class="info">Le vezi doar tu. Se păstrează 90 de zile.</p><div class="act"><button type="button" class="b" data-close>Închide</button></div></dialog>
+  <p class="info" id="jinfo"></p><div class="act"><button type="button" class="b" data-close>Închide</button></div></dialog>
 
 <dialog id="dr" aria-labelledby="drt"><form id="fr"><h2 id="drt">Ceva nu merge</h2>
   <label for="rt">Ce nu merge? Scrie cu cuvintele tale</label><textarea id="rt" maxlength="1000" placeholder="De exemplu: am confirmat o persoană și nu s-a salvat."></textarea>
@@ -413,7 +413,7 @@ const umple = (s, c, r) => { const v = { data:zi(c.data), zi:c.data.slice(8) + '
 const smsText = (c, r) => (schimbat(c, r) ? 'NOU! ' : '') + umple(c.sms || SMS, c, r);
 const err = e => e?.code === 'not-found' ? 'Înscrierea a fost ștearsă între timp de un coleg.' : e?.code === 'permission-denied' ? 'Nu ai voie să faci asta. Verifică dacă ești în echipă.' : 'Nu s-a salvat. Verifică internetul și încearcă din nou.';
 
-let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, liberi = [], peSite = null, seLucreaza = new Set(), dupaAfis = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, astept = null, inW = false, editMu = null, cuJurnal = false, rapoarte = [], necazLa = 0, pauza = false, arhiva = null, deblocat = null;
+let me = null, admin = false, master = false, roluri = {}, camps = [], rows = {}, subs = {}, sel = null, team = [], off = [], editI = null, editC = null, ses = 0, mine = false, editS = null, editK = null, neagra = null, liberi = [], peSite = null, seLucreaza = new Set(), dupaAfis = null, editN = null, negOk = '', negVazut = '', numeOk = '', legat = false, pierdut = false, astept = null, inW = false, editMu = null, cuJurnal = false, vedeJurnal = false, rapoarte = [], necazLa = 0, pauza = false, arhiva = null, deblocat = null;
 
 /* ---- cont ---- */
 /* regulile Firestore știu cine e master și cine e administrator; aplicația doar le întreabă */
@@ -440,7 +440,7 @@ onAuthStateChanged(auth, async u => {
     const [m, d, j, ad] = await Promise.all([voie('config', 'admin'), citesteDoc(doc(db, 'membri', mail)), voie('jurnal', 'proba').catch(() => false), voie('config', 'administrator')]);
     const a = !m && d.exists() && ad;
     if (s !== ses) return;
-    master = m; admin = m || a; cuJurnal = j;
+    master = vedeJurnal = m; admin = m || a; cuJurnal = j;
     urma(`Intrat în cont: ${rolul()}`);
     if (!d.exists() && !admin) throw { code:'echipa' };
     me = { mail, nume: d.exists() ? d.data().nume : 'Administrator' };
@@ -483,7 +483,7 @@ $('dg').addEventListener('close', () => { if (history.state?.ghid) history.back(
 addEventListener('popstate', () => { if ($('dg').open && !history.state?.ghid) $('dg').close(); });
 
 /* ---- setări: fiecare își schimbă singur parola ---- */
-$('bset').onclick = () => { $('fp').reset(); $('pmail').value = me.mail; $('pcine').textContent = `${me.nume}, ${me.mail}`; $('pm').textContent = ''; $('pok').hidden = true; $('bjur').hidden = !master; $('dp').showModal(); $('dp').scrollTop = 0; };
+$('bset').onclick = () => { $('fp').reset(); $('pmail').value = me.mail; $('pcine').textContent = `${me.nume}, ${me.mail}`; $('pm').textContent = ''; $('pok').hidden = true; $('bjur').hidden = !vedeJurnal; $('dp').showModal(); $('dp').scrollTop = 0; };
 $('fp').onsubmit = async e => {
   e.preventDefault(); const v = $('pv').value, n = $('pn').value, m = $('pm'), b = $('fp').querySelector('.p'); m.textContent = ''; $('pok').hidden = true;
   if (n !== $('pn2').value) { m.textContent = 'Cele două parole noi nu sunt la fel.'; $('pn2').focus(); return; }
@@ -504,7 +504,7 @@ $('puit').onclick = async () => {
 };
 
 /* ---- date ---- */
-function stop() { gataIncalzit(); off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; neagra = null; astept = null; arhiva = null; deblocat = null; incercate.clear(); inW = false; $('wl').innerHTML = $('wsum').innerHTML = $('wloc').innerHTML = $('wq').value = ''; liberi = []; peSite = null; seLucreaza.clear(); dupaAfis = null; legat = pierdut = reluareaCeruta = false; sel = null; me = null; Object.keys(steme).forEach(k => delete steme[k]); admin = master = cuJurnal = false; roluri = {}; jurnal = []; rapoarte = []; necazLa = 0; $('jl').innerHTML = $('jr').innerHTML = $('jc').innerHTML = $('rtxt').textContent = $('rt').value = ''; semnRap(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = $('nl').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
+function stop() { gataIncalzit(); off.forEach(f => f()); off = []; Object.values(subs).forEach(f => f()); subs = {}; rows = {}; camps = []; team = []; neagra = null; astept = null; arhiva = null; deblocat = null; incercate.clear(); inW = false; $('wl').innerHTML = $('wsum').innerHTML = $('wloc').innerHTML = $('wq').value = ''; liberi = []; peSite = null; seLucreaza.clear(); dupaAfis = null; legat = pierdut = reluareaCeruta = false; sel = null; me = null; Object.keys(steme).forEach(k => delete steme[k]); admin = master = cuJurnal = vedeJurnal = false; roluri = {}; jurnal = []; rapoarte = []; necazLa = 0; $('jl').innerHTML = $('jr').innerHTML = $('jc').innerHTML = $('rtxt').textContent = $('rt').value = ''; semnRap(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = $('sum').innerHTML = $('nl').innerHTML = ''; $('q').value = ''; $('flt').value = ''; setMine(false); }
 const lost = e => { console.error(e); if (!me) return; pierdut = true; sinc(); if (e.code === 'permission-denied') { rows = {}; camps = []; $('list').innerHTML = $('tabs').innerHTML = $('tabs2').innerHTML = $('pr').innerHTML = ''; document.querySelectorAll('dialog[open]').forEach(d => d.close()); } $('gol').hidden = false; $('gol').textContent = e.code === 'permission-denied' ? 'Nu mai ai acces la date. Vorbește cu administratorul.' : 'S-a întrerupt legătura cu baza de date. Reîncarcă pagina.'; $('camp').hidden = $('wait').hidden = true; };
 function start() {
   off.push(onSnapshot(collection(db, 'campanii'), { includeMetadataChanges:true }, s => {
@@ -528,7 +528,8 @@ function start() {
     if (s.metadata.fromCache && !arhiva) return;
     arhiva = new Map(s.docs.map(d => [d.id, d.data()])); draw(); completeazaArhiva(); Object.keys(subs).forEach(arhiveaza);
   }, e => { console.error(e); arhiva = null; if (me) draw(); }));
-  if (master && cuJurnal) off.push(onSnapshot(query(collection(db, 'rapoarte'), orderBy('creatLa', 'desc'), limit(50)), s => { rapoarte = s.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:'estimate' }) })); semnRap(); if ($('dj').open) drawRap(); }, e => console.error(e)));
+  /* administratorul vede jurnalul și rapoartele abia când regulile Firestore (v16) îi dau voie să le citească */
+  if (admin && cuJurnal) off.push(onSnapshot(query(collection(db, 'rapoarte'), orderBy('creatLa', 'desc'), limit(50)), s => { vedeJurnal = true; $('bjur').hidden = false; rapoarte = s.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:'estimate' }) })); semnRap(); if ($('dj').open) drawRap(); }, e => { if (master) console.error(e); else { vedeJurnal = false; $('bjur').hidden = true; } }));
   /* dacă lista neagră nu se poate citi, înscrierile merg mai departe, dar formularul spune că numărul nu e verificat */
   off.push(onSnapshot(collection(db, 'neagra'), s => { neagra = new Map(s.docs.map(d => [d.id, { id:d.id, ...d.data({ serverTimestamps:'estimate' }) }])); drawNeagra(); draw(); }, e => { console.error(e); neagra = null; if (me) { drawNeagra(); draw(); } }));
 }
@@ -1447,25 +1448,26 @@ async function curataJ(col) {
   const s = await getDocsFromServer(query(collection(db, col), where('creatLa', '<', new Date(Date.now() - (ZILE + 1) * 864e5)), limit(400))); if (!s.size) return;
   const b = writeBatch(db); s.docs.forEach(d => b.delete(d.ref)); await b.commit();
 }
-$('bjur').onclick = () => { $('dp').close(); $('jq').value = $('jc').innerHTML = ''; $('jmai').hidden = true; $('dj').showModal(); arataTab(rapoarte.some(r => !r.vazut)); incarcaJ(true); if (cuJurnal) ['jurnal', 'rapoarte'].forEach(c => curataJ(c).catch(e => console.error(e))); };
+$('bjur').onclick = () => { $('dp').close(); $('jq').value = $('jc').innerHTML = ''; $('jmai').hidden = true; $('dj').showModal(); $('jinfo').textContent = master ? 'Le vezi tu și administratorul, care nu le poate schimba. Se păstrează 90 de zile.' : 'Poți doar să le citești. Se păstrează 90 de zile.'; arataTab(rapoarte.some(eNou)); incarcaJ(true); if (master && cuJurnal) ['jurnal', 'rapoarte'].forEach(c => curataJ(c).catch(e => console.error(e))); };
 $('jq').oninput = $('jc').onchange = drawJ; $('jmai').onclick = () => incarcaJ(false);
 
 /* ---- rapoartele primite: cele noi se numără pe rotiță; masterul ia de aici fișierul pe care îl dă lui Claude ---- */
 let vazuteAcum = new Set();
+const eNou = r => master && !r.vazut; // administratorul doar citește, deci la el nu se numără și nu se bifează nimic
 function semnRap() {
-  const n = rapoarte.filter(r => !r.vazut).length, b = $('bset'); b.querySelector('i')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<i aria-hidden="true">${n}</i>`);
+  const n = rapoarte.filter(eNou).length, b = $('bset'); b.querySelector('i')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<i aria-hidden="true">${n}</i>`);
   b.setAttribute('aria-label', n ? `Setări, ${n === 1 ? 'un raport nou' : `${n} ${de(n)}rapoarte noi`}` : 'Setări');
   $('bjurn').textContent = n ? n === 1 ? '1 raport nou' : `${n} ${de(n)}rapoarte noi` : 'Cine ce a făcut'; $('bjurn').className = n ? 'nou2' : ''; $('jtr').textContent = rapoarte.length ? `Rapoarte (${rapoarte.length})` : 'Rapoarte';
 }
 function arataTab(rap) {
   $('ja').hidden = rap; $('jr').hidden = !rap; $('jta').setAttribute('aria-pressed', !rap); $('jtr').setAttribute('aria-pressed', rap); $('dj').scrollTop = 0; if (!rap) return;
-  const noi = rapoarte.filter(r => !r.vazut); vazuteAcum = new Set(noi.map(r => r.id)); drawRap();
+  const noi = rapoarte.filter(eNou); vazuteAcum = new Set(noi.map(r => r.id)); drawRap();
   if (noi.length) { const b = writeBatch(db); noi.forEach(r => b.update(doc(db, 'rapoarte', r.id), { vazut:true })); b.commit().catch(e => console.error(e)); }
 }
 function drawRap() {
   const deschise = new Set([...$('jr').querySelectorAll('details[open]')].map(d => d.dataset.r));
   $('jr').innerHTML = rapoarte.map(r => { const t = r.creatLa.toMillis(), tz = Math.round((t - r.la) / 1000); return `<div class="rp"><b>${esc(r.de)}</b>${vazuteAcum.has(r.id) ? '<span class="nou1">nou</span>' : ''}<br><small>${new Date(r.la).toLocaleString('ro-RO', { day:'numeric', month:'long', hour:'2-digit', minute:'2-digit' })} · ${esc(r.disp)}, v${esc(r.ver)}${tz > 60 ? ` · ajuns după ${durata(tz)}` : ''}</small><p>${esc(r.ce) || '<i>Nu a scris nimic.</i>'}</p>
-    <details data-r="${esc(r.id)}"${deschise.has(r.id) ? ' open' : ''}><summary>Partea tehnică</summary><p class="txt">${esc(r.text)}</p></details><div class="bt"><button type="button" class="b p" data-rf="${esc(r.id)}">Fișier pentru Claude</button><button type="button" class="b d" data-rx="${esc(r.id)}">Șterge</button></div></div>`; }).join('') || `<p style="margin:16px 0">${cuJurnal ? 'Niciun raport. Când cineva din echipă apasă „Ceva nu merge”, îl vezi aici.' : 'Rapoartele nu merg încă. Publică întâi regulile noi (v14) în Firebase, apoi reîncarcă pagina.'}</p>`;
+    <details data-r="${esc(r.id)}"${deschise.has(r.id) ? ' open' : ''}><summary>Partea tehnică</summary><p class="txt">${esc(r.text)}</p></details>${master ? `<div class="bt"><button type="button" class="b p" data-rf="${esc(r.id)}">Fișier pentru Claude</button><button type="button" class="b d" data-rx="${esc(r.id)}">Șterge</button></div>` : ''}</div>`; }).join('') || `<p style="margin:16px 0">${cuJurnal ? 'Niciun raport. Când cineva din echipă apasă „Ceva nu merge”, îl vezi aici.' : 'Rapoartele nu merg încă. Publică întâi regulile noi (v14) în Firebase, apoi reîncarcă pagina.'}</p>`;
 }
 $('jta').onclick = () => arataTab(false); $('jtr').onclick = () => arataTab(true);
 $('jr').onclick = e => {
