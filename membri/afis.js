@@ -10,8 +10,6 @@ const url = f => new URL(`./afis/${f}`, import.meta.url).href;
 const STEME = { slatina:url('stema-slatina.webp') };
 /* orașele și comunele din Olt care au stema în afis/steme/ (fundal transparent, cel mult 260 de puncte); o stemă nouă = imaginea acolo și numele aici */
 for (const n of 'bals|balteni|barasti|barza|bobicesti|brastavatu|bucinisu|carlogani|cezieni|colonesti|corbu|crampoia|curtisoara|deveselu|dobrosloveni|dobroteasa|dobrun|draghiceni|fagetelu|falcoiu|farcasele|ganeasa|ghimpeteni|gostavatu|grojdibodu|ianca|izbiceni|oboga|oporelu|piatra|plesoiu|potcoava|scornicesti|slatioara|teslui|valeni|verguleasa|visina|visina-noua|vitomiresti'.split('|')) STEME[n.replace(/-/g, ' ')] = url(`steme/${n}.webp`);
-/* primăriile care folosesc pe site-ul lor stema județului Olt, ca Oporelu */
-for (const n of 'brancoveni|brebeni|coteana|cungrea|ipotesti|parscoveni|perieti|poboru|priseaca|schitu|soparlita|strejesti|tatulesti|valea mare|vulturesti'.split('|')) STEME[n] = STEME.oporelu;
 /* lista de la câmpul „Primăria”: întâi cele două evidențiate, apoi cele aflate la cel mult 20 km de Slatina sau de Oporelu (plus Balș și Potcoava, 23 km), apoi restul județului */
 const primarii = (comune, orase) => [...comune.split('|').map(n => [n, 'Comunei ']), ...orase.split('|').map(n => [n, n === 'Caracal' ? 'Municipiului ' : 'Orașului '])].sort((a, b) => a[0].localeCompare(b[0], 'ro')).map(([n, fel]) => `Primăria ${fel}${n}`);
 export const PRIMARII = {
@@ -22,6 +20,8 @@ export const PRIMARII = {
 /* „Primăria Municipiului Slatina”, „primaria slatina” și „Slatina” sunt aceeași primărie */
 const DE_PRISOS = /^(primari[ae]i?|municipi(ul|ului|u)|mun|oras(ul|ului)?|comun[ae]i?|com|judet(ul|ului)?|jud|olt)$/;
 export const cheie = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter(w => w && !DE_PRISOS.test(w)).join(' ');
+/* primăriile din listă fără imagine proprie primesc stema județului Olt (aceeași ca la Oporelu), ca să se vadă din ce județ sunt */
+for (const n of [...PRIMARII.sus, ...PRIMARII.aproape, ...PRIMARII.rest]) STEME[cheie(n)] ||= STEME.oporelu;
 export const stemaStiuta = s => STEME[cheie(s)] || '';
 
 /* ---- culori: textul trebuie să se citească pe orice degrade, și pe cele alese de om ---- */
