@@ -8,6 +8,11 @@ const url = f => new URL(`./afis/${f}`, import.meta.url).href;
 
 /* stemele știute de aplicație, pentru toată echipa; cheia e numele localității, ca în cheie() */
 const STEME = { slatina:url('stema-slatina.webp') };
+/* comunele din Olt care au stema în afis/steme/ (fundal transparent, cel mult 260 de puncte); o stemă nouă = imaginea acolo și numele aici */
+for (const n of 'balteni|barasti|barza|bobicesti|brastavatu|bucinisu|carlogani|cezieni|colonesti|corbu|crampoia|curtisoara|deveselu|dobrosloveni|dobroteasa|dobrun|draghiceni|fagetelu|falcoiu|farcasele|ganeasa|ghimpeteni|gostavatu|grojdibodu|ianca|izbiceni|oboga|oporelu|plesoiu|slatioara|teslui|valeni|verguleasa|visina|visina-noua|vitomiresti'.split('|')) STEME[n.replace(/-/g, ' ')] = url(`steme/${n}.webp`);
+/* lista de la câmpul „Primăria” */
+export const ORASE = ['Municipiului Slatina', 'Municipiului Caracal', 'Orașului Balș', 'Orașului Corabia', 'Orașului Drăgănești-Olt', 'Orașului Piatra-Olt', 'Orașului Potcoava', 'Orașului Scornicești'].map(n => 'Primăria ' + n);
+export const COMUNE = 'Baldovinești|Băbiciu|Bălteni|Bărăști|Bârza|Bobicești|Brastavățu|Brâncoveni|Brebeni|Bucinișu|Călui|Cârlogani|Cezieni|Cilieni|Colonești|Corbu|Coteana|Crâmpoia|Cungrea|Curtișoara|Dăneasa|Deveselu|Dobrețu|Dobrosloveni|Dobroteasa|Dobrun|Drăghiceni|Făgețelu|Fălcoiu|Fărcașele|Găneasa|Găvănești|Gârcov|Ghimpețeni|Giuvărăști|Gostavățu|Grădinari|Grădinile|Grojdibodu|Gura Padinii|Ianca|Iancu Jianu|Icoana|Ipotești|Izbiceni|Izvoarele|Leleasca|Mărunței|Mihăești|Milcov|Morunglav|Movileni|Nicolae Titulescu|Obârșia|Oboga|Oporelu|Optași-Măgura|Orlea|Osica de Jos|Osica de Sus|Pârșcoveni|Perieți|Pleșoiu|Poboru|Priseaca|Radomirești|Redea|Rotunda|Rusănești|Sâmburești|Sârbii-Măgura|Scărișoara|Schitu|Seaca|Slătioara|Spineni|Sprâncenata|Stoenești|Stoicănești|Strejești|Studina|Șerbănești|Șopârlița|Ștefan cel Mare|Tătulești|Teslui|Tia Mare|Topana|Traian|Tufeni|Urzica|Valea Mare|Vădastra|Vădăstrița|Văleni|Vâlcele|Verguleasa|Vișina|Vișina Nouă|Vitomirești|Vlădila|Voineasa|Vulpeni|Vulturești'.split('|').map(n => 'Primăria Comunei ' + n);
 /* „Primăria Municipiului Slatina”, „primaria slatina” și „Slatina” sunt aceeași primărie */
 const DE_PRISOS = /^(primari[ae]i?|municipi(ul|ului|u)|mun|oras(ul|ului)?|comun[ae]i?|com|judet(ul|ului)?|jud|olt)$/;
 export const cheie = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter(w => w && !DE_PRISOS.test(w)).join(' ');
@@ -150,7 +155,7 @@ export async function deseneaza(d, scara = 2, cv = document.createElement('canva
   const pete = [new Path2D(PATA_SUS), new Path2D(pataJos(P.contur, P.dreapta ? 24 : 0))];
   c.save(); c.globalAlpha = .1; c.fillStyle = K.text; labute(d.labe, P, !!d.primarie, !!st, pete).forEach(l => labuta(c, ...l)); c.restore();
   for (const p of pete) { umbra(c, p); c.fillStyle = '#fff'; c.fill(p); }
-  c.drawImage(logo, 730, 16, 290, 290);
+  c.drawImage(logo, 700, -9, 350, 350); // imaginea are margini goale: se vede un desen de 236 × 281
 
   /* stânga sus: primăria, stema lângă Smeura, textul dedesubt; fără stemă, Smeura rămâne singură, pe mijloc */
   const M = 260, s = !d.primarie ? 180 : st ? 124 : 146, pri = d.primarie ? incape(c, d.primarie, 30, 400, 72, 1.1) : null;
